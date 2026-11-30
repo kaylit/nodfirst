@@ -1,7 +1,7 @@
 # NodFirst constitution
 
 > Version: 0.2.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
-> Language: framework files in English. Product and spec content may be in any language.
+> Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent.
 What is specific to one project lives in **`project/profile.md`** (the project profile), written by `init` or `adopt` and owned by the project. The profile may add rules and record exceptions with a reason; it never removes a core rule silently.
@@ -100,7 +100,7 @@ Any significant technical choice is written as a short decision record in the pl
 When behaviour changes, the spec changes in the same change set, together with the plan sentences and tests that quote it. A spec that extends another lists its impact on that spec. Outdated specs are defects.
 
 **C12 – Language.**
-Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text and product documentation follow the project language set in the profile. The agent talks to the human in the language the human uses.
+Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text follows the languages set in the profile. Specs and project documents are in English unless the profile names another language; a document's body is in one language only. "What you are approving" is written in the language of the conversation, so the human can approve whatever language the document is in. The agent talks to the human in the language the human uses.
 
 **C13 – Brevity.**
 Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. Every report starts with a summary of at most five lines; details follow. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. A longer document is not a better one.

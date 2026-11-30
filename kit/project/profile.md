@@ -26,7 +26,7 @@ Rules for whoever fills this in:
 ## 2. Way of working
 - **Who approves:** <name, or for Team: role → name for spec, design, plan, tasks, code>
 - **Language of conversation:** <the language the human uses with the agent>
-- **Language of specs and project documents:** <default: the language the human writes in; template headings and IDs stay in English>
+- **Language of specs and project documents:** <default: English; another language only if the human asks>
 - **Git checkpoints:** <none | the agent commits after each approval | the human commits>
 - **Branches and review (Team):** <branch per feature, pull request, required reviewers, CI>
 

@@ -7,6 +7,9 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+### The kit (`kit/`)
+- **Changed** language of specs and project documents: English by default, another language only if the human asks; a document's body stays in one language; "What you are approving" is written in the language of the conversation. Seen in a Guided trial, where documents mixed Italian and English. Existing projects keep the language in their profile. Files: `nodfirst/constitution.md` (C12, header note), `nodfirst/playbooks/init.md`, `project/profile.md`, `README.md`.
+
 ## [0.3.0] — 2026-11-30 — lighter to approve, one page for what the product does
 
 **Updating from 0.2.1:** replace `nodfirst/`; then `/nodfirst-init update`: it creates `project/behaviour.md` from your closed features (you approve it). No profile change; `AGENTS.md` unchanged.

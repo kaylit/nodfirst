@@ -24,7 +24,7 @@
 
 NodFirst turns "build me an app" into a sequence of short documents you can read and approve: **what** you want (spec), **how** it will be built (plan), **small steps** (tasks), then **one step at a time** with tests, and finally an **independent check** of the result. After every phase the agent stops and waits for your nod.
 
-It is plain Markdown: no program to install, no account, works with Claude Code, Cursor, GitHub Copilot, OpenAI Codex and any agent that can read and edit files. The kit is written in English; you can talk to the agent, and write your specs, in any language.
+It is plain Markdown: no program to install, no account, works with Claude Code, Cursor, GitHub Copilot, OpenAI Codex and any agent that can read and edit files. The kit is written in English; you can talk to the agent in any language. Specs are written in English unless you ask for another language, and the short summary you approve is always in yours.
 
 ## Who it is for
 
