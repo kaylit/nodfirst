@@ -20,6 +20,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 - **Added** `specify` suggests `/nodfirst-fix` when the idea changes one existing behaviour; `verify` tries three to five inputs meant to break each security item.
 - **Changed** constitution 0.2.0, Section 4: a component that a dependency already pinned in the plan installs with its own command (for example end-to-end test browsers), into the project or a user cache, with no account, licence, payment or administrator rights, may be installed and is reported; anything else missing still stops the work. Files: `nodfirst/constitution.md`, `nodfirst/playbooks/implement.md` (0.3). Lesson: Shortz fix 002.
 - **Changed** `init update` replaces `AGENTS.md` and `CLAUDE.md` only when `nodfirst/CHANGES.md` says so, and keeps blocks other tools added to them (for example `next dev`). Files: `nodfirst/playbooks/init.md`, `nodfirst/manual.md` (Part 13), `nodfirst/CHANGES.md`. Lesson: Shortz.
+- **Changed** `nodfirst/manual.md` for 0.3 throughout: 4.4 (behaviour page), 6.2, 7.1 (the box; small ideas go to `fix`), 7.5, 7.8, Part 8, Part 12 (drift warning), Part 13 (updates that add project files), Appendices A, B, D, E.
 - **Fixed** `nodfirst/manual.md`: the headings of 7.3 (Design) and 7.8 (Verify) and Part 11 still described them as never used.
 
 ### The repository

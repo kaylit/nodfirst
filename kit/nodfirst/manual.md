@@ -121,7 +121,7 @@ The agent asks about 10-15 questions, **one at a time**, each with a suggested a
 3. It asks who the product is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked.
 4. It checks that your computer has the programs the project needs.
 5. It shows you a summary and **waits for your approval**.
-6. Then it writes the files and installs the commands.
+6. Then it writes the files and installs the commands. Among them is `project/behaviour.md`, a one-page list of what your product does; it starts empty and fills up as features are finished.
 
 **Which kind of project?** NodFirst has **modules**, extra rules for each kind of project:
 
@@ -218,11 +218,12 @@ For every phase: **what it is**, **what you type**, **what you get**, **how to c
 **What it is.** Turning your idea into a precise written description: who uses it, what must happen, what must not, and how we will know it works.
 
 **What you type.** Three ways to start:
-- **A short idea:** `/nodfirst-specify Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks up to 5 questions, then writes the spec.
+- **A short idea:** `/nodfirst-specify Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks up to 5 questions, then writes the spec. If your idea only changes one thing the product already does, the agent tells you that a small fix (Part 8) is enough.
 - **Material you already have** (notes, a brief, screenshots, a Figma link): `/nodfirst-specify Mode C. Material: brief.docx, notes.txt, screens/home.png`. The agent keeps your words, shows where each sentence went, describes each image back to you for confirmation, and tells you what it could not place. See Part 9.
 - **A change to an existing spec** (Mode B): `/nodfirst-specify Mode B on 001: 1. The password must be at least 12 characters, not 8. 2. Remove the "remember me" option.`
 
 **What you get.** `specs/001-name/spec.md`, status *Draft*, with:
+- **What you are approving**, at the top: five lines in everyday words. Start from there (Part 6.2).
 - **User stories** ("As a … I want … so that …").
 - **Requirements** (R1, R2…): what must happen. Each says MUST (obligatory), SHOULD (recommended) or MAY (optional).
 - **Acceptance criteria** (AC1…): concrete examples that prove a requirement ("If the password has 11 characters, the message says…").
@@ -264,7 +265,7 @@ If you wrote the spec in your own format, clarify first asks you to run `specify
 
 ## 7.5 Tasks — the work in small pieces
 **What you type.** `/nodfirst-tasks`
-**Check.** Each task fits in one sentence; every acceptance criterion has a task that tests it; tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed; the last task is a **final verification**.
+**Check.** Each task fits in one sentence; every acceptance criterion has a task that tests it (the agent shows this check in its report); tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed; the last task is a **final verification**.
 
 ## 7.6 Analyze — a second pair of eyes on the documents
 **What you type.** `/nodfirst-analyze`
@@ -297,7 +298,7 @@ For a bug, or a small change to **one behaviour** that touches no stored data st
 ```
 /nodfirst-fix When a list is empty, the "Share" button still appears. It should be hidden.
 ```
-The agent first checks that it is really small (otherwise it recommends the full cycle). It writes a short spec (goal, criteria, the test), waits for your approval, writes a failing test, fixes, runs the checks and reports. When you accept the report, the fix is done. If it touched security (input checks, access, secrets, personal data), the agent asks you to run `/nodfirst-verify` in a new chat first, and you close it with `/nodfirst-verify close`. If in doubt, use the full cycle.
+The agent first checks that it is really small (otherwise it recommends the full cycle). It writes a short spec (goal, criteria, the test), waits for your approval, writes a failing test, fixes, runs the checks and reports. When you accept the report, the fix is done; if it changed what the product does, the agent also updates `project/behaviour.md`. If it touched security (input checks, access, secrets, personal data), the agent asks you to run `/nodfirst-verify` in a new chat first, and you close it with `/nodfirst-verify close`. If in doubt, use the full cycle.
 
 ---
 
@@ -367,6 +368,7 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, new ones ge
 | The agent adds something you did not ask for | it filled a gap on its own | "Remove it and explain why you added it." Note it in `project/lessons.md` |
 | The agent uses technical words | the plain-language rule is not followed | "Explain this in everyday words and say what it changes for users." If it keeps happening, check that the profile says Guided |
 | A task is blocked: a program is missing | the computer lacks something | install what it names (the agent explains how), then run the task again. Never accept "lower the version to continue" |
+| `/nodfirst-next` warns about changes made outside a task or a fix | someone changed the code without the method (a quick fix, another tool) | for each change, `/nodfirst-fix` to describe it and add its test, or ask the agent to update the spec it touches |
 | `analyze` or `verify` finds a contradiction | the documents or the code disagree | fix the document that is wrong (Part 10), run the check again |
 | The plan quotes old numbers after you changed the spec | the plan was not updated | ask for a revision of the plan, using the *Downstream impact* list |
 | A task is huge | it bundles several things | "Split this into tasks of one deliverable each" |
@@ -383,7 +385,7 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, new ones ge
 # Part 13 — Keeping the kit healthy
 
 - **Lessons:** whenever you correct the agent for a reason that could happen again, it proposes a line for `project/lessons.md` (date, what happened, cause, rule added); when you close a feature, it proposes up to three. You say which to keep. If a lesson is general, it can improve NodFirst itself: open an issue or a pull request in the NodFirst repository with the lesson.
-- **Updating NodFirst:** replace the `nodfirst/` folder with the new one. Replace `AGENTS.md` or `CLAUDE.md` only if `nodfirst/CHANGES.md` says so; if another tool wrote something at the end of `AGENTS.md`, the agent puts it back after `/nodfirst-init update`. Do not touch `project/`, `specs/` or `docs/`. Then type `/nodfirst-init update`: the agent checks what changed, proposes additions to your profile (never removals) and refreshes the commands of your tool.
+- **Updating NodFirst:** replace the `nodfirst/` folder with the new one. Replace `AGENTS.md` or `CLAUDE.md` only if `nodfirst/CHANGES.md` says so; if the new version adds a project file (for example `project/behaviour.md` in 0.3), `/nodfirst-init update` drafts it from your documents and asks you to approve it; if another tool wrote something at the end of `AGENTS.md`, the agent puts it back after `/nodfirst-init update`. Do not touch `project/`, `specs/` or `docs/`. Then type `/nodfirst-init update`: the agent checks what changed, proposes additions to your profile (never removals) and refreshes the commands of your tool.
 - **Exceptions:** if a rule of the constitution does not fit your project, the agent records an exception in `project/profile.md` with the reason, and you approve it. The constitution itself is never edited in a project.
 
 ---
@@ -440,6 +442,8 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 - **Task:** one small step of the work.
 - **Test:** a small program that checks one behaviour.
 - **Traceability:** the chain requirement → criterion → plan → task → test.
+- **What you are approving:** the five lines at the top of every document you approve; they say what changes for users, what the agent decided for you, what is left out and the risks.
+- **Behaviour page** (`project/behaviour.md`): one page with what the product does today, one line per requirement; updated every time a feature or fix is closed.
 - **Verification:** the independent check of the finished code against the spec.
 
 ---
@@ -447,10 +451,10 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 # Appendix B — Checklists
 
 **Before approving `init` or `adopt`:** you recognise your project · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time.
-**Before approving a spec:** stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed.
-**Before approving a design:** matches your material · the agent's reading of images confirmed · texts right · states complete · conflicts and gaps decided · nothing the spec does not allow.
-**Before approving a plan:** every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed.
-**Before approving tasks:** small · every criterion tested · your own actions marked · final verification last.
+**Before approving a spec:** the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed.
+**Before approving a design:** the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · texts right · states complete · conflicts and gaps decided · nothing the spec does not allow.
+**Before approving a plan:** the box "What you are approving" names every decision taken for you · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed.
+**Before approving tasks:** the box "What you are approving" names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final verification last.
 **Before accepting a task:** "Before" present · checks and results shown · deviations explained · nothing unrequested added · interpretations agreed.
 **Before closing a feature:** `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "needs a human" checks done by you, or accepted the same way.
 
