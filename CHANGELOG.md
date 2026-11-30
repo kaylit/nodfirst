@@ -24,6 +24,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 - **Fixed** `nodfirst/manual.md`: the headings of 7.3 (Design) and 7.8 (Verify) and Part 11 still described them as never used.
 
 ### The repository
+- **Changed** documentation easier to consult: one overview of maturity (manual Appendix E; `README.md` and `nodfirst/modules/README.md` point to it); manual Appendix B is now **the cycle on one page** (each step: what to type, what to check before you say yes, new chat or not), Appendix C lists all commands; a drawing of the cycle (`media/nodfirst-cycle.svg`) in the README, the home page and the manual's cycle pages on the site; reference pages (constitution, playbooks, modules) say they are written for the agent and link to the manual; the home page leads to the real example and the one-page cycle.
 - **Changed** `README.md` (status, badge), `maintainers/CONTEXT.md` (decisions), `ROADMAP.md`; release notes `maintainers/releases/v0.3.0.md`.
 - **Fixed** the documentation site: tables right after a heading (for example in every project profile and in the Shortz README) were shown as plain text with pipes, and consecutive `**Label:**` / `**Label.**` lines and blockquote lines were joined into one paragraph. GitHub renders them, the site's Markdown converter (kramdown) does not. `maintainers/tools/build_site.py` now adds the missing blank lines to the generated pages only; repository files are unchanged.
 

@@ -5,7 +5,7 @@
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
 **How to read it**
-- In a hurry? Read Part 1, Part 4 and Appendix C (the commands).
+- In a hurry? Read Part 1, Part 4 and Appendix B (the cycle on one page).
 - Want to see what the documents look like? Read Part 14 and the `examples/` folder of the NodFirst repository.
 - First time? Read Parts 1 to 7 in order, then try a small project.
 - Something went wrong? Go to Part 12.
@@ -448,19 +448,29 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 
 ---
 
-# Appendix B — Checklists
+# Appendix B — The cycle on one page
 
-**Before approving `init` or `adopt`:** you recognise your project · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time.
-**Before approving a spec:** the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed.
-**Before approving a design:** the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · texts right · states complete · conflicts and gaps decided · nothing the spec does not allow.
-**Before approving a plan:** the box "What you are approving" names every decision taken for you · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed.
-**Before approving tasks:** the box "What you are approving" names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final verification last.
-**Before accepting a task:** "Before" present · checks and results shown · deviations explained · nothing unrequested added · interpretations agreed.
-**Before closing a feature:** `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "needs a human" checks done by you, or accepted the same way.
+Keep this page at hand. Each row is one step: what to type, and what to check before you approve. Lost? Type `/nodfirst-next`. All commands and their options are in Appendix C.
+
+| Step | What you type | Before you say yes | New chat? |
+|---|---|---|---|
+| Set up (once) | `/nodfirst-init <a few lines>`, or `/nodfirst-adopt` if the code exists | you recognise your project · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
+| Specify | `/nodfirst-specify <idea>` | the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
+| Clarify *(optional)* | `/nodfirst-clarify` | every doubt answered by you · nothing decided in your place |  |
+| Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · texts right · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
+| Plan | `/nodfirst-plan` | the box "What you are approving" names every decision taken for you · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
+| Tasks | `/nodfirst-tasks` | the box "What you are approving" names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final verification last |  |
+| Analyze | `/nodfirst-analyze` | no Critical or High finding left, or accepted by you knowingly |  |
+| Implement | `/nodfirst-implement` (next task) | "Before" present · checks and results shown · deviations explained · nothing unrequested added · interpretations agreed | yes, for each task |
+| Verify | `/nodfirst-verify` | nothing to approve: read the verdict and the "needs a human" list | yes |
+| Close | `/nodfirst-verify close accept F3: <reason>` | `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "needs a human" checks done by you, or accepted the same way |  |
+| Small fix | `/nodfirst-fix <what is wrong>` | the short spec says what you want and names the test · then, the report: the test failed first and passes now |  |
+
+Every document you approve starts with **What you are approving**: read it first (Part 6.2).
 
 ---
 
-# Appendix C — Commands
+# Appendix C — All commands
 
 After `init` or `adopt` your tool knows these commands. Add your words after the command. In Codex, type `$` instead of `/`. In a tool without commands, write "follow `nodfirst/playbooks/<name>.md`".
 

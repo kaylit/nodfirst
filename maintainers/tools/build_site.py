@@ -49,7 +49,7 @@ MANUAL_GROUPS = [
     ("Appendices", "appendices", "Glossary, checklists, the list of commands, where everything is, and the status of each part of the kit.", 14, 99),
 ]
 # Menu titles that would clash with other pages of the site.
-MANUAL_TITLES = {"Examples": "Worked examples", "Commands": "Commands at a glance"}
+MANUAL_TITLES = {"Examples": "Worked examples", "All commands": "All commands and replies"}
 
 PAGES = {}      # site url -> True (for link checking)
 SOURCE_TO_URL = {}  # repository path -> site url
@@ -233,7 +233,8 @@ def home():
     links = (
         "\n## Where to go next\n\n"
         f"- New here? Read [The idea in five minutes]({BASE}/manual/the-idea-in-five-minutes/), then [Starting]({BASE}/manual/starting/).\n"
-        f"- See [what the documents look like]({BASE}/examples/), and how to review a first draft.\n"
+        f"- See a [real feature from start to finish]({BASE}/examples/shortz/), or [a first draft and its review]({BASE}/examples/book-club/).\n"
+        f"- Keep [the cycle on one page]({BASE}/manual/the-cycle-on-one-page/) at hand.\n"
         f"- Look up a [command]({BASE}/reference/playbooks/) or the [rules]({BASE}/reference/constitution/).\n"
         f"- Compare with [GitHub Spec Kit]({BASE}/compare/).\n"
     )
@@ -265,17 +266,35 @@ def manual():
             short = re.sub(r"^(Part \d+|Appendix [A-Z]) — ", "", title)
             url = f"/manual/{slug(short)}/"
             toc.append(f"- [{title}]({BASE}{url})")
-            write_page(url, rewrite_links(drop_rules(body), "kit/nodfirst/manual.md"),
+            page = drop_rules(body)
+            if short in ("The cycle on one page", "The cycle of a feature"):
+                heading, _, rest = page.partition("\n")
+                page = heading + "\n\n" + CYCLE_IMAGE.format(base=BASE) + rest
+            write_page(url, rewrite_links(page, "kit/nodfirst/manual.md"),
                        title=MANUAL_TITLES.get(short, short), parent=g_title, grand_parent="Manual", nav_order=order)
     body = rewrite_links(drop_rules(intro_body), "kit/nodfirst/manual.md") + "\n\n## Contents\n" + "\n".join(toc)
     write_page("/manual/", body, title="Manual", nav_order=2, has_children=True, has_toc=False)
+
+
+MANUAL_FOR = {"init": "starting", "adopt": "starting", "fix": "small-fixes-light-track", "next": "the-cycle-on-one-page"}
+
+
+def for_agents(manual_page):
+    """One line on reference pages: they are the agent's instructions; people start from the manual."""
+    return (f"> This page is written for the agent. For a plain explanation, see the manual: "
+            f"[{manual_page.replace('-', ' ').capitalize()}]({BASE}/manual/{manual_page}/).")
+
+
+CYCLE_IMAGE = "![The NodFirst cycle: set up once; then specify, optional clarify and design, plan, tasks, analyze, implement, verify in a new chat, close. You approve after every step.]({base}/assets/images/nodfirst-cycle.svg)\n\n"
 
 
 def reference():
     write_page("/reference/",
                "# Reference\n\nThe kit's own files, as they are in `kit/nodfirst/`. Agents read these; you can read them too.\n",
                title="Reference", nav_order=3, has_children=True)
-    write_page("/reference/constitution/", rewrite_links(read("kit/nodfirst/constitution.md"), "kit/nodfirst/constitution.md"),
+    cons = read("kit/nodfirst/constitution.md")
+    c_first, _, c_rest = cons.partition("\n")
+    write_page("/reference/constitution/", rewrite_links(c_first + "\n\n" + for_agents("the-idea-in-five-minutes") + "\n" + c_rest, "kit/nodfirst/constitution.md"),
                title="Constitution", parent="Reference", nav_order=1)
 
     # Playbooks: an index table from the command list, then one page each.
@@ -289,7 +308,8 @@ def reference():
         src = f"kit/nodfirst/playbooks/{name}.md"
         body = read(src)
         first, _, rest = body.partition("\n")
-        intro = (f"\n\n**Command:** `/nodfirst-{name}` (in Codex: `$nodfirst-{name}`). "
+        intro = (f"\n\n{for_agents(MANUAL_FOR.get(name, 'the-cycle-of-a-feature'))}"
+                 f"\n\n**Command:** `/nodfirst-{name}` (in Codex: `$nodfirst-{name}`). "
                  f"Without commands, tell your agent: follow `nodfirst/playbooks/{name}.md`.\n")
         write_page(f"/reference/playbooks/{name}/", rewrite_links(first + intro + rest, src),
                    title=LABELS[name], parent="Playbooks", grand_parent="Reference", nav_order=i)
@@ -301,7 +321,8 @@ def reference():
             continue
         src = f"kit/nodfirst/modules/{p.name}"
         title = read(src).splitlines()[0].replace("# Module: ", "")
-        write_page(f"/reference/modules/{p.stem}/", rewrite_links(read(src), src),
+        m_first, _, m_rest = read(src).partition("\n")
+        write_page(f"/reference/modules/{p.stem}/", rewrite_links(m_first + "\n\n" + for_agents("modules-and-kinds-of-project") + "\n" + m_rest, src),
                    title=title, parent="Modules", grand_parent="Reference", nav_order=i)
 
     write_page("/reference/templates/",

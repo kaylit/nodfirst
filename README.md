@@ -56,10 +56,8 @@ To see what the documents look like, and how to review a first draft, open [`exa
 
 ## The cycle
 
-```
-init / adopt → specify → (clarify) → (design) → plan → tasks → analyze → implement → verify
-                  ▲ your nod      ▲ your nod        ▲ your nod  ▲ your nod  ▲ each task  ▲ new chat
-```
+![The NodFirst cycle: set up once with init or adopt; then for each feature specify, optional clarify and design, plan, tasks, analyze, implement one task at a time, verify in a new chat, close. You approve after every step.](media/nodfirst-cycle.svg)
+
 `/nodfirst-next` tells you at any moment where you are and what to type next. Small fixes take the light track: `/nodfirst-fix`.
 
 ## What makes it different
@@ -90,19 +88,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.3.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). What has been used for real, and what has not:
-
-| Part | State |
-|---|---|
-| `init` (interview and profile), `specify` (new and revise), `plan`, `tasks`, `analyze`, `implement` | used on three projects |
-| Working profile Solo, Git checkpoints, command files for Cursor, `design`, `verify` | used on one project (Shortz) |
-| `fix`, `init update`, closing a feature after `verify` | used once (Shortz, on 0.2.0) |
-| Working profiles Guided and Team, command files for other tools, `adopt`, `next` | new, not yet used |
-| "What you are approving" box, `project/behaviour.md`, drift warning in `next` (0.3) | new, not yet used |
-| `specify` from your material, `clarify`, `design-system` | written, not yet used |
-| Module `library` | proven (sandbox) · module `web`: partly proven, on two projects |
-| Module `backend` | used once (Shortz), line-by-line review still to do |
-| Modules `mobile`, `desktop` | written from standard practice, not yet used |
+Version **0.3.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Every part says honestly whether it has been used for real: the overview is in the manual, [Appendix E — Status of this kit](https://kaylit.github.io/nodfirst/manual/status-of-this-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 
