@@ -1,6 +1,6 @@
 # Playbook: Specify
 
-**Version:** 0.2 (Modes A and B tested on two projects, Mode A on a third; Mode C, the summary box and `behaviour.md` not yet proven)
+**Version:** 0.3 (Modes A and B tested on two projects, Mode A on two more; summary box used once; Mode C and `behaviour.md` not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), or the text and files you wrote or collected (Mode C), in any language.
 **Output:** `specs/NNN-feature-name/spec.md`, status `Draft`.
@@ -26,6 +26,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
    - Every requirement is testable and has an ID and a story.
    - **Every MUST requirement has at least one criterion that would fail if the requirement were removed.** Listing it in "Covers" is not proof.
    - Every criterion cites at least one requirement. Every edge case maps to a requirement or criterion.
+   - For an action that can be repeated quickly (double click, double submit, reload), the criterion says what happens **and which messages must not appear**.
    - **No two criteria contradict each other.** For every token that several criteria mention (a number, a form, singular/plural, a limit), read them side by side.
    - **Machine identifiers** (reason codes, enum values, field names) are in English; user-facing text follows the project language.
    - A "must not contain or repeat" check is vacuous for empty input: say what holds instead.

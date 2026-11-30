@@ -1,6 +1,6 @@
 # Playbook: Verify
 
-**Version:** 0.4 (try-to-break inputs and `behaviour.md` at closure new in 0.4; used on one project: three runs on a full feature, one on a light fix; closing used twice; re-run rule not yet proven)
+**Version:** 0.5 (severity by impact and closing with open tasks new in 0.5; used on two projects: four runs on full features, one partial, one on a light fix; closing used three times; re-run rule not yet proven)
 **Purpose:** an independent check that the finished code does what the approved spec says, nothing more and nothing less, and respects the plan and the constitution (C14). It complements `analyze`, which checks the documents before the code exists.
 **Prompt:** `/nodfirst-verify` (or mention `nodfirst/playbooks/verify.md`), **in a new chat**, ideally with another model or another agent than the one that implemented the feature. To close the feature afterwards: `/nodfirst-verify close` followed by the findings you accept, each with a reason (any chat).
 **Output:** `specs/NNN-feature-name/verification.md` (the only file you may create or overwrite). Nothing else changes, except the lines named in "Closing the feature" when the human closes it.
@@ -30,7 +30,11 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
 4. **Plan and constitution:** decisions of the plan respected (data model, interfaces, dependencies with their pinned versions); constitution rules C1-C14 and the exceptions in the profile.
 5. **Security and privacy review** (C6) of the feature's code, using the spec's "Security and privacy" section, the plan's security table and the active modules' checklists (for web: OWASP Top 10; for a backend: OWASP API Security Top 10). At least: input validation at the boundary, access checks on the trusted side for every protected operation, secrets in code or config, personal data in logs or messages, messages that echo input, dependencies with known high-severity vulnerabilities if an audit tool exists. For each security item, try three to five inputs meant to get through it (from the code and tests; run them where the project allows) and report each one that would. Write what you checked and what you could not check.
 6. **Accessibility** (C7, if there is a UI): what automated checks report, and what needs a person (keyboard and screen reader pass) — the latter goes to "Needs a human".
-7. **Severity** of each finding, as in `analyze`: **Critical** (missing or contradicting behaviour, a security hole, a constitution violation), **High** (partial, untested, unrequested behaviour), **Medium** (stale text, weak test), **Low** (cosmetic).
+7. **Severity** of each finding, by what it means for the people who use the product:
+   - **Critical:** a security or privacy hole; a constitution violation; required behaviour missing or contradicted; data lost or corrupted in normal use.
+   - **High:** in normal use, a user is blocked, gets a wrong result, or is misled about what happened (for example told an action failed when it succeeded); a requirement only partly met or not tested.
+   - **Medium:** unrequested behaviour that changes no result or data; a defect reachable only with unusual input or hand-edited data; a weak test; a gate weakened by a setting; stale text.
+   - **Low:** cosmetic, naming, file layout.
    **On a re-run,** list every finding of the previous run as *closed*, *still open* or *reclassified*; a change of severity or kind needs a reason (new evidence, or the previous run misapplied this scale). Do not reclassify only to change the verdict.
 8. **Write `verification.md`:**
    - Header: feature, date, run number, who verified (model or agent, and "independent: yes/no"), quality command and result.
@@ -46,12 +50,12 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
 
 ## Closing the feature (only when the human decides)
 After the verification, the human decides; you never do (C2). Either **fix** (the findings become tasks or change requests, then `verify` runs again) or **close**. Even a `verified` feature is finished only when the human closes it. The human closes with `/nodfirst-verify close …` or in words (for example "close feature 001, accept F3 and F7"). Closing does not need a new chat: it records a decision and checks nothing. Then:
-1. **Every Critical or High finding left, and every open item under Needs a human, is named by the human as accepted** (or, for a Needs-a-human item, reported as done), each with a reason and a follow-up (a roadmap item, a later feature, or "none"). Ask for whatever is missing. Anything the human does not name stays open, and the feature is not closed. Before recording an accepted Critical or security finding, say in one sentence what it means for the people who use the product (Guided profile: in everyday words).
+1. **Open tasks.** If tasks of the feature are not done, list them and ask whether they become a follow-up, a later feature, or are dropped. **Every Critical or High finding left, and every open item under Needs a human, is named by the human as accepted** (or, for a Needs-a-human item, reported as done), each with a reason and a follow-up (a roadmap item, a later feature, or "none"). Ask for whatever is missing. Anything the human does not name stays open, and the feature is not closed. Before recording an accepted Critical or security finding, say in one sentence what it means for the people who use the product (Guided profile: in everyday words).
 2. **Record the decision,** changing nothing else:
    - `verification.md`: a final section **Closure** with closed by, date (as the human gives them), the verdict at closure (unchanged), and a table finding or check → reason → follow-up (for a feature with nothing left: "Nothing left open");
-   - `project/behaviour.md`: add, change or remove the lines of the requirements this feature or fix changed (one line each, ID first, under its area; withdrawn requirements disappear);
+   - `project/behaviour.md`: add, change or remove the lines of the requirements this feature or fix changed (one line each, ID first, under its area; withdrawn requirements disappear). **With tasks still open** (a partial verification), write only the requirements whose tasks are done, and say in the area heading what is still open;
    - `project/profile.md`, Section 0: `Active feature: none`, if it names this feature;
-   - `project/roadmap.md`, if the feature has a line there (light fixes do not): at the end of the feature's line, `– closed <date> (verified)` or `– closed <date> (findings accepted: F…)`; each follow-up the human wants on the roadmap, as a new feature line.
+   - `project/roadmap.md`, if the feature has a line there (light fixes do not): at the end of the feature's line, `– closed <date> (verified)` or `– closed <date> (findings accepted: F…)`; each follow-up the human wants on the roadmap, as one line under **Follow-ups** (`- <what> – from verification NNN`); only a follow-up the human calls a feature gets a numbered line.
 3. **Lessons.** Propose up to three entries for `project/lessons.md` from this feature: findings the human accepted, corrections the human made along the way, rules that were vague. Write only those the human accepts.
 4. **Git checkpoints:** commit those files with the message `feature NNN closed`.
 

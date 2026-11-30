@@ -1,6 +1,6 @@
 # Playbook: Tasks
 
-**Version:** 0.2 (summary box new in 0.2; tested on three projects, including a revision after verification)
+**Version:** 0.3 (grouping, size check and set-up defaults new in 0.3; tested on four projects, including a revision after verification)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
 **Prompt:** `/nodfirst-tasks` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`.
@@ -16,7 +16,7 @@ The spec and the plan are `Approved`, with no open questions. If not, stop and s
 You are planning the work, not doing it. Follow `nodfirst/constitution.md`, especially C1, C4, C5, C8 and C9.
 
 1. **Derive tasks** from the plan, in dependency order, applying the "Tasks" checklist of every active module:
-   - **Phase 1: setup and foundation.** Scaffolding and configuration; the runtimes and tools the plan lists, each checked; the environment (for example installed dependencies in an isolated environment); **a smoke test so the test runner is proven before any task that depends on it**; the **single quality-gate command** and Section 5 (Commands) of `project/profile.md`; CI if the project has one; migrations and how they run in production; shared helpers. Keep it minimal.
+   - **Phase 1: setup and foundation.** Scaffolding and configuration; the runtimes and tools the plan lists, each checked; the environment (for example installed dependencies in an isolated environment); **a smoke test so the test runner is proven before any task that depends on it**; the **single quality-gate command** and Section 5 (Commands) of `project/profile.md`; CI if the project has one; migrations and how they run in production; shared helpers. **Keep it minimal:** with a small stack, one set-up task. The set-up lists the tools' default settings that weaken a gate (for example a type checker that is not in strict mode) for the human to decide, and ignores operating-system and editor files (for example `.DS_Store`).
    - **Phase 2: one group per user story**, each a vertical slice that delivers something demonstrable. Start with the smallest slice that proves the architecture. Pure logic comes before anything that needs infrastructure.
    - **Phase 3: hardening** only for what the earlier tasks do not cover.
 2. **Shape each task:**
@@ -25,7 +25,7 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - Cites the R and AC it covers, the files or areas, and the quality gates in "done when".
    - **Depends on:** the tasks it needs, or "—". **Requires human action:** anything outside the repository (accounts, consoles, secrets, installing a runtime). The agent stops and asks; it never pretends.
    - **Versions:** exact pins, verified on the registry with the date; if a version is less than 7 days old, read its release notes and record the result in the task's notes.
-   - **One deliverable per task.** Two forms with different rules, regular expressions or limits are two tasks, even when they look similar (for example "in N days" and "in N weeks" in a date parser).
+   - **One deliverable per task, sized by what it proves.** Criteria of the same screen or the same rule that share code and tests go in one task. Two forms with different rules, regular expressions or limits are two tasks, even when they look similar (for example "in N days" and "in N weeks" in a date parser).
    - **If the feature changes behaviour that existing tests cover, the first task updates those tests** and stays green before and after the change; the code change follows.
    - A temporary stub is allowed only if the task says so and names the task that replaces it.
    - If an AC is split across tasks, say which part each task covers.
@@ -35,6 +35,7 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - No task mixes more than one deliverable; nothing vague ("implement authentication").
    - Order respects dependencies, **tests included**: a test that needs a user, a page or an endpoint depends on the task that builds it (seeded data is fine until then, repeated with the real flow later). Test infrastructure comes before the first task that needs it. Anything created for one task but used by an earlier one is moved before its user.
    - Plain characters in the file, never HTML entities.
+   - **Size:** more than 12 tasks for a feature with one screen, or more than 20 for any feature, means merge or say why in "What you are approving".
    - Nothing contradicts the plan or the spec; otherwise write a **change request** and stop. Report plan gaps the same way; never invent a mechanism.
 5. **Stop.** Show "What you are approving" first; then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
 

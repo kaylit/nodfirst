@@ -1,12 +1,12 @@
 <!--
-TASKS TEMPLATE v0.2 — copy to specs/NNN-feature-name/tasks.md
+TASKS TEMPLATE v0.3 — copy to specs/NNN-feature-name/tasks.md
 Rules:
 - Derive tasks from the approved spec and plan. Do not add behavior that is not in the spec (C1, C3).
 - Each task is small: one coherent change that leaves the project building, linted, typed and tested (C9).
 - Tests come first or together with the code, never after "later" (C5).
 - Every task cites requirement IDs (R) and acceptance criteria (AC). Every R and AC must be covered by at least one task (C4).
 - Order tasks by dependency, tests included (a test cannot depend on something built later). Prefer vertical slices that can be demonstrated.
-- One deliverable per task: two forms with different rules or limits are two tasks.
+- One deliverable per task: criteria of the same screen or rule that share code and tests go together; two forms with different rules or limits are two tasks.
 - If the feature changes behaviour already covered by tests, the task that updates those tests comes first and stays green before and after.
 - "Done when" must be provable inside the task.
 - Every task has "Depends on". Add "Requires human action" when the task needs something outside the repository.
@@ -23,7 +23,7 @@ Rules:
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words (C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. The human may approve from this box alone. -->
+<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section. The human may approve from this box alone. -->
 
 ## Legend
 - `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (add a note)

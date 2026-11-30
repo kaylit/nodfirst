@@ -1,6 +1,6 @@
 # Playbook: Plan
 
-**Version:** 0.2 (summary box new in 0.2; tested on three projects, including a change request after verification)
+**Version:** 0.3 (lightest-first and grouped Guided choices new in 0.3; tested on four projects, including a change request after verification)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`.
@@ -25,6 +25,8 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - Research current information (versions, maintenance, limits, pricing). Never rely on memory; cite sources and write "verified on <date>". Standard-library facts you rely on are verified too (for example a constant or a limit).
    - **Release age:** when a choice is not urgent and the version was published in the last 7 days, read its release notes and say what you found; prefer the previous stable release unless the new one is needed.
    - Present 2-3 options with pros and cons against the criteria in the profile's open decisions (Section 11), and your recommendation. For foundational decisions check each option against the requirement IDs it touches; a requirement an option cannot satisfy is a **spec change request**.
+   - **Lightest first.** The first option is the simplest that meets the spec and the quality gates (for a small static page: plain HTML, CSS and a script, or one build tool); a framework or extra tool needs a reason tied to a requirement.
+   - **Guided profile:** group the choices the human cannot judge (language version, framework, test tools) into one proposal, one line of reason each, approved together; ask separately only for choices with a cost, an account, or an effect users will see.
    - Order decisions by dependency. Wait for the human's decision. Never choose on their behalf (C3).
    - Record each decision as context, options, decision, consequences (C10). Give an example of use from the caller's side when the decision shapes a public interface.
    - Pin container image tags and tool versions; never `latest`.

@@ -1,6 +1,6 @@
 # Playbook: Next (where are we, what now?)
 
-**Version:** 0.4 (not yet proven)
+**Version:** 0.4 (used in one trial: state report and drift warning, which found a hand-made commit and the test it broke; light-track states not yet proven)
 **Purpose:** read the project files and tell the human, in a few lines, where the project stands and what to do next. Safe to run at any time.
 **Prompt:** `/nodfirst-next` (or mention `nodfirst/playbooks/next.md`), or simply ask "where are we?".
 **Output:** a short answer in the chat. **No file changes.**

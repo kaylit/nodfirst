@@ -1,6 +1,6 @@
 # Playbook: Analyze
 
-**Version:** 0.1 (tested on six runs, three projects)
+**Version:** 0.2 (language and size checks new in 0.2; tested on eight runs, four projects)
 **Purpose:** a read-only consistency check across constitution, spec, design (if any), plan and tasks, before implementation starts. It can be run again after any revision.
 **Prompt:** `/nodfirst-analyze` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.
@@ -26,11 +26,12 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
    - **Vacuous assertions:** a check such as "the message does not contain the input" is empty for empty input; a test that cannot fail is a finding.
    - **Dependencies and order:** each task's tests only use work done by earlier tasks; test infrastructure exists before the first task that needs it; environment and tool prerequisites are listed.
    - **Constitution:** C1-C14 and the exceptions recorded in the profile.
+   - **Language (C12):** the body of each document is in the language the profile names; only headings, labels and IDs may differ.
    - **Security items** of the spec each have a mechanism and a test.
 5. **Severity:**
    - **Critical:** a behaviour that is **not specified or not tested**; a contradiction between spec, plan and tasks that would make two correct implementations differ; a constitution violation; a security item with no mechanism.
    - **High:** a requirement with no proving criterion (the behaviour is tested only by chance or only in tasks); a criterion with no test; a task with no source; an unverified decision stated as fact; an unjustified dependency.
-   - **Medium:** stale or inconsistent text between documents while the behaviour is still specified and tested; ambiguity; tasks too large; stale approval stamp.
+   - **Medium:** stale or inconsistent text between documents while the behaviour is still specified and tested; ambiguity; tasks too large, or too many for the feature (tasks playbook, size check); a document body in the wrong language; stale approval stamp.
    - **Low:** wording, order, duplication, cosmetic.
 6. **For every finding** give: ID, severity, where (file and item), what is wrong, the smallest fix and the file that must change (a spec fix is a change request).
 7. **Verdict:** `ready to implement` only with no Critical and no High (a High the human has accepted is listed with that decision). Otherwise `not ready`, with the minimal path.

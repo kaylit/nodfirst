@@ -1,5 +1,5 @@
 <!--
-SPEC TEMPLATE v0.2 — copy to specs/NNN-feature-name/spec.md
+SPEC TEMPLATE v0.3 — copy to specs/NNN-feature-name/spec.md
 Rules for whoever fills this in (human or agent):
 - Describe WHAT users need and WHY. No technology, no code, no database or framework names.
 - Content may be written in the project language (profile). Keep headings and IDs as they are.
@@ -19,7 +19,7 @@ Rules for whoever fills this in (human or agent):
 - **Last updated:** YYYY-MM-DD
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words (C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. The human may approve from this box alone. -->
+<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section. The human may approve from this box alone. -->
 
 ## 1. Goal
 <!-- 2-3 sentences: what problem this solves, for whom, and why now. -->

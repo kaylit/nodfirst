@@ -1,6 +1,6 @@
 # Playbook: Init (new project)
 
-**Version:** 0.3 (`behaviour.md` new in 0.3; "after a kit update" used once; interview and profile tested on three projects; Solo profile, Git checkpoints and command install for Cursor used on one; Guided and Team profiles, other tools not yet proven)
+**Version:** 0.4 (opening sentence, plain proving-ground question, one-feature v1 and Follow-ups new in 0.4; "after a kit update" used once; interview and profile tested on four projects; Solo profile, Git checkpoints and command install for Cursor used on one; Guided profile and command install for Claude Code used once, in a trial; Team profile and other tools not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nodfirst-init` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nodfirst-init update`.
 **Output:** `project/profile.md` filled in, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
@@ -15,14 +15,14 @@
 
 ## Instructions for the agent
 
-Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working profile is chosen (step 3), speak as in the **Guided** profile: everyday words, one question at a time.
+Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working profile is chosen (step 3), speak as in the **Guided** profile: everyday words, one question at a time. **Open with one sentence** that says what will happen: a quick look at the folder, then how the human wants to work, then questions about the project (at most 15), then a summary to approve.
 
 1. **Check preconditions.**
    - `nodfirst/constitution.md` exists. If not, stop and tell the human to copy the kit (manual, Part 4).
    - **Existing code.** If the repository already contains application code (not only the kit), say so and recommend `adopt` instead. Continue only if the human confirms this is a new project.
    - If `project/profile.md` already has project content, ask whether to continue, replace or amend. Never overwrite silently.
-   - **Residue audit (mandatory).** List every file that is not part of the kit and was not created by the human for this project (for example lesson logs, notes, specs or decision records of another project). Ask, for each group, whether to keep, reset or delete. Do not delete anything without the answer. If the human says this is a proving ground or sandbox, propose a clean slate for `project/lessons.md` and for notes of another project.
-2. **Restate the project** in 3-4 sentences with your assumptions. Wait for correction. Ask whether the project also serves to test or improve the kit (a proving ground) or is only a product.
+   - **Residue audit (mandatory).** List every file that is not part of the kit and was not created by the human for this project (for example lesson logs, notes, specs or decision records of another project). Ask, for each group, whether to keep, reset or delete. Do not delete anything without the answer. If the human says this is a proving ground or sandbox, propose a clean slate for `project/lessons.md` and for notes of another project. If the folder holds only the kit as shipped, say nothing about residues.
+2. **Restate the project** in 3-4 sentences with your assumptions. Wait for correction. Ask whether the project also serves to test or improve the kit (a proving ground) or is only a product; in everyday words, for example "Are you also using this project to give feedback to the people who make NodFirst? If not, I keep no notes for them." Default: only a product.
 3. **Choose the working profile** (constitution, Section 2). Explain the three in one line each and propose one from what you know:
    - **Guided:** "You decide and approve; I explain everything in everyday words and ask one thing at a time."
    - **Solo:** "You are a developer working alone: shorter documents, technical language, fewer pauses."
@@ -49,7 +49,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 7. **Draft `project/profile.md`** from its skeleton (`project/profile.md` as shipped), keeping the section numbers: current state; product summary (modules, accepted unproven modules, proving ground); way of working; v1 scope; technical profile ("DECIDE" for undecided rows); commands (TBD until scaffolding); quality gates (numbered, checkable, starting from the active modules' typical gates); design system rules (only with a UI); data, privacy and security; feedback loop (only for a proving ground); exceptions (for example C7 and end-to-end tests for a library); open decisions (each with *when* it will be decided). Write the kit version from `nodfirst/VERSION` in the header. Cite rule IDs instead of repeating them; every "MUST" must be checkable.
 8. **Show a summary and stop for approval** (C2): working profile, Git, decisions, assumptions, open decisions, exceptions, machine check, residue decisions, and the **modules not yet proven** with their warning.
 9. **After approval, create the supporting files:**
-   - `project/roadmap.md`, in this shape: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), ordered so that prerequisites come first and, among the rest, the riskiest first; **Open decisions** (ID and when, pointing to the profile, Section 11). Keep it under one page.
+   - `project/roadmap.md`, in this shape: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), ordered so that prerequisites come first and, among the rest, the riskiest first; **Follow-ups** (empty at first: accepted findings and open checks from verifications, one line each); **Open decisions** (ID and when, pointing to the profile, Section 11). Keep it under one page. **Size:** when the whole first version fits one screen and a few rules, propose one feature; split only into parts a person could use on their own, and say in one line what splitting costs (each feature is a full round of approvals).
    - `project/lessons.md`: keep the empty log unless the human chose to keep entries.
    - `project/behaviour.md`: keep the empty skeleton; it fills as features close.
    - `specs/` and `docs/decisions/` with `.gitkeep`.

@@ -1,6 +1,6 @@
 # NodFirst constitution
 
-> Version: 0.2.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
+> Version: 0.3.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
 > Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent.
@@ -43,7 +43,7 @@ The profile chooses one way of working. Profiles change **tone, length and batch
 | Language | everyday words; every technical term explained once; one question at a time | technical words allowed; questions may be grouped (at most 3 per message) | technical; questions may be grouped |
 | Documents | template sections that do not apply keep their heading with `N/A – reason` and nothing else | same, plus short reports (summary first, details only on request) | same as Solo |
 | Approvals | the human approves each phase | the human approves each phase; for a **light-track** change, may approve the spec and let the agent implement in the same session (the implementation report is still accepted separately) | each phase approved by the role named in the profile (for example product for the spec, engineering for the plan); approver and date recorded in the file |
-| Implement | one task, then stop | may run "until T<n>" when the human says so | one task or "until T<n>"; one branch and one pull request per feature |
+| Implement | one task, then stop, even when asked for more (the agent offers the Solo profile instead) | may run "until T<n>" when the human says so | one task or "until T<n>"; one branch and one pull request per feature |
 | Git | strongly recommended: the agent creates a checkpoint commit after each approval, with the human's agreement given once in the profile | as the profile says | required: branch per feature, pull request, the quality command in CI |
 
 The default profile is **Guided**.
@@ -103,7 +103,7 @@ When behaviour changes, the spec changes in the same change set, together with t
 Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text follows the languages set in the profile. Specs and project documents are in English unless the profile names another language; a document's body is in one language only. "What you are approving" is written in the language of the conversation, so the human can approve whatever language the document is in. The agent talks to the human in the language the human uses.
 
 **C13 – Brevity.**
-Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. Every report starts with a summary of at most five lines; details follow. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. A longer document is not a better one.
+Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. A report in the conversation is a summary of at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); technical choices take one line that points to the section where they are. A longer document is not a better one.
 
 **C14 – Independent verification.**
 The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution.
@@ -113,12 +113,12 @@ The agent that wrote the code does not certify it alone. Before a feature is cal
 - Read this constitution, `project/profile.md`, `AGENTS.md`, and the relevant `spec.md`, `plan.md` and `tasks.md` before changing anything.
 - Work on one task at a time. State which task and which requirement IDs you address.
 - Report deviations, blockers and discovered gaps instead of working around them. When something the task needs is missing (a runtime, a tool, a permission), stop and say so; never lower a constraint to continue. One exception: a component that a dependency already pinned in the plan installs with its own command (for example the browsers of an end-to-end test tool), into the project or the user's cache, with no account, licence, payment or administrator rights, may be installed; say so in the report.
-- Do not edit approved specs or plans to fit the code. Write a change request.
+- **Change requests.** An approved spec, design, plan or tasks file is never edited first, whether the work shows it is wrong or the human changes their mind. Propose a change request in the conversation: what changes and why, the files, tasks and tests it touches, and which approvals it resets (Guided: in everyday words, with the count of documents and tasks). Only after the human accepts it, edit the files, add a line to each file's change log, and ask for the approvals again.
 - Never read, print or commit secrets. Never run destructive commands without explicit human approval.
 - Do not modify files outside the scope of the current task.
 - Before declaring a task done, run the quality gates (profile) and report the result honestly: what was done, what was not run, and the interpretations you chose.
 - **Git** follows the profile. When git is used: never push, force-push, rewrite history or delete branches unless the human asks; a checkpoint commit contains the files of the phase or task just approved, plus any change to Section 0 of the profile, with a message that names it (for example `spec 002 approved`). The **first** checkpoint (after `init` or `adopt`) also contains the kit itself (`AGENTS.md`, `CLAUDE.md`, `nodfirst/`), so every saved copy holds the rules it was made with; so does the first checkpoint after a kit update. When git is not used, never mention commits.
-- **The human may not be technical.** Unless the profile says Solo or Team, explain in everyday words, say what each option means for the people who will use the product, and explain a technical term in one short sentence the first time you use it.
+- **The human may not be technical.** Unless the profile says Solo or Team, explain in everyday words, say what each option means for the people who will use the product, and explain a technical term in one short sentence the first time you use it. Do this by default, not only when asked: no file paths, tool names or IDs in a Guided message unless they help the human decide.
 
 ## 5. Governance
 
