@@ -1,5 +1,5 @@
 <!--
-PLAN TEMPLATE v0.1 — copy to specs/NNN-feature-name/plan.md
+PLAN TEMPLATE v0.2 — copy to specs/NNN-feature-name/plan.md
 Rules:
 - The plan answers HOW. It may only start from a spec with status Approved.
 - Never contradict the spec. If the plan needs a different behavior, stop and change the spec first (C1).
@@ -13,6 +13,9 @@ Rules:
 - **Spec:** `specs/NNN-feature-name/spec.md`
 - **Status:** Draft | Approved
 - **Last updated:** YYYY-MM-DD
+
+## What you are approving
+<!-- Write it last. At most five lines, in everyday words (C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. The human may approve from this box alone. -->
 
 ## 1. Summary
 <!-- 3-5 sentences: the approach in plain words. -->

@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.2.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.3.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
@@ -178,6 +178,8 @@ At the end of each phase you read a file and a short report. If it is right, you
 The agent then records it in the file (and, with Git, saves a copy). **Only you can approve.** If the agent ever marks something approved by itself, stop and tell it so.
 
 ## 6.2 How to read what the agent gives you
+Every document you approve (spec, design, plan, tasks) starts with **What you are approving**: at most five lines in everyday words. Read that first; it is often enough to decide. The details below are for when something in the box surprises you.
+
 Every report starts with a **summary of at most five lines**. Then, in this order:
 1. **Interpretations:** *the most important part.* Every place where the agent had to choose between two readings of what you wrote. If you disagree with a choice, say so now.
 2. **Open questions and gaps:** what is still unclear. Answer them.
@@ -285,7 +287,7 @@ If you wrote the spec in your own format, clarify first asks you to run `specify
 - *not verified*: at least one serious problem in the code (Critical or High);
 - *partly verified*: no serious problem found, but some checks only you can do are still open (they are in the list "Needs a human": tell the agent the result of each);
 - *verified*: no serious problem, and nothing left for you to check.
-**What you do.** You decide. Either the problems become new tasks or spec changes and verify runs again, or you **close** the feature knowingly: you name each problem you accept, why, and what will be done about it later (`/nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature`). The agent writes your decision in the file and never changes the verdict to fit it. The feature is finished when you close it, even when it is *verified*.
+**What you do.** You decide. Either the problems become new tasks or spec changes and verify runs again, or you **close** the feature knowingly: you name each problem you accept, why, and what will be done about it later (`/nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature`). The agent writes your decision in the file, updates `project/behaviour.md` (what the product does today), and never changes the verdict to fit it. The feature is finished when you close it, even when it is *verified*.
 
 ---
 
@@ -506,6 +508,7 @@ project/                 YOUR PROJECT – never touched by updates
   profile.md             active feature, way of working, scope, commands, quality checks, exceptions
   lessons.md             what went wrong and which rule was added
   roadmap.md             next features (created by init)
+  behaviour.md           what the product does today, one line per requirement (updated at every closing)
   design-system.md       (created when needed)
 specs/001-name/          spec.md · design.md · plan.md · tasks.md · analysis.md · verification.md · design/ (images)
 docs/decisions/          decision records
@@ -526,6 +529,7 @@ docs/decisions/          decision records
 | Working profiles Guided and Team, command files for other tools | new in 0.1, not yet used |
 | `fix`, `init update`, closing a feature after `verify` | used once |
 | `adopt`, `next` | new, not yet used |
+| "What you are approving" box, `project/behaviour.md`, drift warning in `next` | new in 0.3, not yet used |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects |

@@ -1,12 +1,12 @@
 # Playbook: Implement
 
-**Version:** 0.3 (tested on three features, forty-seven tasks)
+**Version:** 0.4 (tested on three features, forty-seven tasks; design reading and one-line notes new in 0.4)
 **Purpose:** carry out one task of an approved task list: tests first, minimal code, quality gates, honest report.
 **Prompt:** `/nodfirst-implement` (or mention `nodfirst/playbooks/implement.md`) (next task) or add `T5` (a named task).
 **Output:** the code and tests of the task, and `tasks.md` updated.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `plan.md`, `tasks.md`.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `plan.md`, `tasks.md`, and `design.md` when the task touches screens or user-facing text.
 
 ## Preconditions
 - Spec, plan and tasks are `Approved`. If an analysis exists, it has no Critical or High left (or the human accepted them).
@@ -21,7 +21,7 @@ Follow `AGENTS.md`, `nodfirst/constitution.md` and `project/profile.md`, especia
 2. **Tests first.** Write or extend the tests the task lists. Run them and show that they fail for the right reason, unless the task is pure setup. If the task's test runner is installed by a later task, say which command you used meanwhile.
 3. **Implement the minimum** that passes the tests and satisfies "done when". No extra features, no refactoring outside the task, no dependency, licence, metadata or configuration that the plan or tasks do not name (C8, C3). A tool warning alone is not a reason to add one.
 4. **Run the quality gates** with the commands in `project/profile.md`, Section 5 (read the project files if it says TBD). Fix failures. Never weaken, skip or delete a test to make a gate pass. If you must change an earlier task's test because the behaviour legitimately changed (for example a stub is replaced), say so and keep what the test verified.
-5. **Update the records:** mark the task `[x]` in `tasks.md`. If the scaffolding task created the project, fill Section 5 (Commands) of `project/profile.md`. If the work shows that the spec or plan is wrong or incomplete, **stop and write a change request**; do not edit the spec or plan yourself and do not work around them.
+5. **Update the records:** mark the task `[x]` in `tasks.md`, with at most one note line (`Note: …`); put the details in the task's commit message, or in the report without git. If the scaffolding task created the project, fill Section 5 (Commands) of `project/profile.md`. If the work shows that the spec or plan is wrong or incomplete, **stop and write a change request**; do not edit the spec or plan yourself and do not work around them.
 6. **Report in this form** (a report without "Before" is incomplete, unless the task is setup):
    - **Task** and what it covers.
    - **Before:** which tests failed and why.

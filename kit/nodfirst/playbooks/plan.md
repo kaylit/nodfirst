@@ -1,6 +1,6 @@
 # Playbook: Plan
 
-**Version:** 0.1 (tested on three projects, including a change request after verification)
+**Version:** 0.2 (summary box new in 0.2; tested on three projects, including a change request after verification)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`.
@@ -47,7 +47,7 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - No decision without the human's confirmation; no unverified fact stated as certain.
    - Machine identifiers are English; user-facing text follows the project language.
    - Nothing adds behaviour the spec does not describe (C1).
-6. **Stop.** Show decisions taken, decisions pending, assumptions, spec change requests, open questions and **interpretations**. Do not create tasks or code (C2).
+6. **Stop.** Show "What you are approving" first; then decisions taken, decisions pending, assumptions, spec change requests, open questions and **interpretations**. Do not create tasks or code (C2).
 
 ## Checklist for every project (core)
 State where state lives; how failures surface to callers; what is logged; what the tests run against; tools and versions. Project-kind checklists (security mechanisms for web, text parsing and public APIs for libraries, and so on) are in the modules listed in the profile.

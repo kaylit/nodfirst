@@ -7,12 +7,23 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.3.0] — 2026-11-30 — lighter to approve, one page for what the product does
+
+**Updating from 0.2.1:** replace `nodfirst/`; then `/nodfirst-init update`: it creates `project/behaviour.md` from your closed features (you approve it). No profile change; `AGENTS.md` unchanged.
+
 ### The kit (`kit/`)
+- **Added** "What you are approving": every spec, design, plan and tasks file proposed for approval starts with at most five lines in everyday words (what changes for users, decisions taken for the human, what is left out, risks), shown first at every Stop. Answers the most common criticism of spec-driven tools (too much Markdown to review) and lets a non-technical human approve knowingly. Files: constitution (C13), `nodfirst/templates/*` (v0.2), `nodfirst/playbooks/specify.md`, `design.md`, `plan.md`, `tasks.md` (0.2), `nodfirst/manual.md` (6.2).
+- **Added** `project/behaviour.md`: one page with what the product does today, one line per requirement in force, updated at every closing (`verify` 0.4, `fix` 0.3), created by `init` and `adopt` (0.3, 0.2), drafted by `init update` for existing projects. `specify` (0.2) reads it instead of skimming every old spec. Inspired by OpenSpec's separation of current specs and changes, without a CLI.
+- **Added** drift warning in `next` (0.4): commits since the last closing that change code or tests and are not a task or fix commit.
+- **Changed** lighter `tasks.md`: no traceability table in the file (shown in the report; `analyze` keeps the matrix); at most one note line per done task, details in the commit message (`tasks` 0.2, `implement` 0.4, tasks template v0.2). About 10% fewer tokens over a feature like Shortz 001.
+- **Fixed** `implement` (0.4) did not read `design.md`: it now does for tasks that touch screens or user-facing text.
+- **Added** `specify` suggests `/nodfirst-fix` when the idea changes one existing behaviour; `verify` tries three to five inputs meant to break each security item.
 - **Changed** constitution 0.2.0, Section 4: a component that a dependency already pinned in the plan installs with its own command (for example end-to-end test browsers), into the project or a user cache, with no account, licence, payment or administrator rights, may be installed and is reported; anything else missing still stops the work. Files: `nodfirst/constitution.md`, `nodfirst/playbooks/implement.md` (0.3). Lesson: Shortz fix 002.
 - **Changed** `init update` replaces `AGENTS.md` and `CLAUDE.md` only when `nodfirst/CHANGES.md` says so, and keeps blocks other tools added to them (for example `next dev`). Files: `nodfirst/playbooks/init.md`, `nodfirst/manual.md` (Part 13), `nodfirst/CHANGES.md`. Lesson: Shortz.
 - **Fixed** `nodfirst/manual.md`: the headings of 7.3 (Design) and 7.8 (Verify) and Part 11 still described them as never used.
 
 ### The repository
+- **Changed** `README.md` (status, badge), `maintainers/CONTEXT.md` (decisions), `ROADMAP.md`; release notes `maintainers/releases/v0.3.0.md`.
 - **Fixed** the documentation site: tables right after a heading (for example in every project profile and in the Shortz README) were shown as plain text with pipes, and consecutive `**Label:**` / `**Label.**` lines and blockquote lines were joined into one paragraph. GitHub renders them, the site's Markdown converter (kramdown) does not. `maintainers/tools/build_site.py` now adds the missing blank lines to the generated pages only; repository files are unchanged.
 
 ## [0.2.1] — 2026-11-26 — light track, end to end

@@ -19,6 +19,8 @@ Status: `[ ]` to do · `[~]` in progress · `[x]` done.
 - [~] **First `mobile`, `desktop` or `backend` project:** review the module line by line; change its state. *`backend` used on Shortz; line-by-line review still to do.*
 
 ## Backlog
+- [ ] Reading less of spec and plan in `implement` (only the parts a task cites): set aside in 0.3 (small savings, risk of missed rules); reconsider with real usage numbers from a coding tool.
+- [ ] Enforcement hooks for coding tools (optional snippets that block edits before approval): write only after a real project shows a skipped gate.
 - [ ] Optional document checker (stdlib-only script, or CI action): IDs, traceability, leftover `TBD` or `[NEEDS CLARIFICATION]` in approved files, statuses. Decided for 0.1: Markdown only; re-evaluate after real use.
 - [ ] Command files for more tools (Gemini CLI, Windsurf, others) once their formats are checked.
 - [ ] Module for features built on AI models (prompts, models, evaluation, safety). Write only after a real project needs it.
@@ -27,6 +29,7 @@ Status: `[ ]` to do · `[~]` in progress · `[x]` done.
 - [ ] Manual in other languages (decision so far: English only).
 
 ## Done
+- [x] 0.3.0: "What you are approving" box, `project/behaviour.md`, drift warning in `next`, lighter `tasks.md`, `design.md` in `implement`; tool and `AGENTS.md` decisions from Shortz.
 - [x] 0.2.1: light track end to end (how a fix finishes, `verify` on a light fix), `CHANGES.md` for `init update`; first real use of `fix`, `init update` and closing.
 - [x] 0.2.0: lessons from Shortz (closing a feature, Needs-a-human checks and exact verdicts, re-run rule, lessons in every project), maturity states updated, real example.
 - [x] `examples/`: a small **real** feature (spec, plan, tasks, analysis, verification) with "why it is done this way" notes, taken from a real run: `examples/shortz/`.

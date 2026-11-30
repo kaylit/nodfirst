@@ -2,9 +2,13 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
-## Next version (not yet released)
+## 0.3.0
 - **Replace:** `nodfirst/`.
 - **Profile:** no change.
+- **New project file `project/behaviour.md`** (what the product does today, one line per requirement in force, ID first, grouped by area). `init update` creates it: draft it from the specs of the features and fixes already closed, show it, and write it when the human approves. From now on it is updated at every closing, and `specify` reads it instead of skimming every old spec.
+- **"What you are approving":** every spec, design, plan and tasks file proposed for approval starts with this box (at most five lines, everyday words). Documents already approved stay as they are.
+- **`tasks.md`:** no traceability table in the file (the check is shown in the report; `analyze` keeps the matrix) and at most one note line per done task (details in the commit). A feature in progress may keep its existing table and notes.
+- **`implement`** reads `design.md` for tasks that touch screens or user-facing text. **`specify`** suggests `/nodfirst-fix` when the idea changes one existing behaviour. **`verify`** tries a few inputs meant to break each security item. **`next`** warns about commits since the last closing that are not a task or a fix (drift).
 - **Tools:** a component that a dependency already pinned in the plan installs with its own command (for example the browsers of an end-to-end test tool) may be installed by the agent, which says so in the report. Anything else missing still stops the work.
 - **`init update`:** replaces `AGENTS.md` and `CLAUDE.md` only when this file says so, and keeps blocks other tools added to them.
 

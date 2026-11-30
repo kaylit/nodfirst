@@ -1,6 +1,6 @@
 # Playbook: Tasks
 
-**Version:** 0.1 (tested on three projects, including a revision after verification)
+**Version:** 0.2 (summary box new in 0.2; tested on three projects, including a revision after verification)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
 **Prompt:** `/nodfirst-tasks` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`.
@@ -30,16 +30,16 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - A temporary stub is allowed only if the task says so and names the task that replaces it.
    - If an AC is split across tasks, say which part each task covers.
    - `[P]` only when two tasks share no files and no dependency. No task without a source in the spec or plan (C1). No git or commit instructions unless `project/profile.md` says git is used.
-3. **Fill the traceability table:** every active R and AC in at least one task; every plan decision implemented by some task; every AC has a named test. **A requirement with no criterion that proves it is reported as a spec change request**, not patched inside a task. Every documentation requirement has a test that keeps the documentation true.
+3. **Check traceability** (in the report; the file has no traceability table): every active R and AC in at least one task; every plan decision implemented by some task; every AC has a named test. **A requirement with no criterion that proves it is reported as a spec change request**, not patched inside a task. Every documentation requirement has a test that keeps the documentation true.
 4. **Check:**
    - No task mixes more than one deliverable; nothing vague ("implement authentication").
    - Order respects dependencies, **tests included**: a test that needs a user, a page or an endpoint depends on the task that builds it (seeded data is fine until then, repeated with the real flow later). Test infrastructure comes before the first task that needs it. Anything created for one task but used by an earlier one is moved before its user.
    - Plain characters in the file, never HTML entities.
    - Nothing contradicts the plan or the spec; otherwise write a **change request** and stop. Report plan gaps the same way; never invent a mechanism.
-5. **Stop.** Show tasks per phase, the traceability result, assumptions, change requests and **interpretations**. Ask for review. Do not implement.
+5. **Stop.** Show "What you are approving" first; then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
 
 ## Revising existing tasks
-Apply only the requested changes, keep untouched tasks identical, update dependencies, traceability and totals (also when the spec's criteria changed, so test names and covers match the current text), and show two lists (changes and interpretations).
+Apply only the requested changes, keep untouched tasks identical, update dependencies and totals, re-check traceability (also when the spec's criteria changed, so test names and covers match the current text), and show two lists (changes and interpretations).
 
 ## Do not
 - Write code or run commands, add behaviour, libraries or decisions the plan does not contain, or mark the tasks `Approved`.

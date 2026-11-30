@@ -103,7 +103,7 @@ When behaviour changes, the spec changes in the same change set, together with t
 Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text and product documentation follow the project language set in the profile. The agent talks to the human in the language the human uses.
 
 **C13 – Brevity.**
-Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. Every report starts with a summary of at most five lines; details follow. A longer document is not a better one.
+Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. Every report starts with a summary of at most five lines; details follow. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. A longer document is not a better one.
 
 **C14 – Independent verification.**
 The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution.

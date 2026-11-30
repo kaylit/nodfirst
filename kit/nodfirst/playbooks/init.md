@@ -1,9 +1,9 @@
 # Playbook: Init (new project)
 
-**Version:** 0.2 ("after a kit update" used once; interview and profile tested on three projects; Solo profile, Git checkpoints and command install for Cursor used on one; Guided and Team profiles, other tools not yet proven)
+**Version:** 0.3 (`behaviour.md` new in 0.3; "after a kit update" used once; interview and profile tested on three projects; Solo profile, Git checkpoints and command install for Cursor used on one; Guided and Team profiles, other tools not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nodfirst-init` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nodfirst-init update`.
-**Output:** `project/profile.md` filled in, `project/roadmap.md`, `project/lessons.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
+**Output:** `project/profile.md` filled in, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
 
 ## Context to read (do not ask the human to attach it)
 `AGENTS.md`, `nodfirst/constitution.md`, `nodfirst/VERSION`, `nodfirst/CHANGES.md` (for an update), `project/profile.md`, `nodfirst/modules/README.md` and the modules it lists, `nodfirst/adapters/README.md`, and the list of files in the repository.
@@ -51,6 +51,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 9. **After approval, create the supporting files:**
    - `project/roadmap.md`, in this shape: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), ordered so that prerequisites come first and, among the rest, the riskiest first; **Open decisions** (ID and when, pointing to the profile, Section 11). Keep it under one page.
    - `project/lessons.md`: keep the empty log unless the human chose to keep entries.
+   - `project/behaviour.md`: keep the empty skeleton; it fills as features close.
    - `specs/` and `docs/decisions/` with `.gitkeep`.
    - **Commands for the human's tool.** Ask which coding tool the human uses (Claude Code, Cursor, GitHub Copilot, Codex, other). Follow `nodfirst/adapters/README.md` to copy the matching command files. For another tool, say that the playbooks work by mentioning their file, and show one example.
    - Record the approval in the profile header (Status `Approved`, name, date as the human gave them).
@@ -61,7 +62,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 ## After a kit update (`/nodfirst-init update`)
 Use when the human has replaced the `nodfirst/` folder with a newer version.
 1. Compare `nodfirst/VERSION` with the version in the profile header. Read `nodfirst/CHANGES.md` for every version between the two, and list what it says to replace (for example `AGENTS.md`): if a listed file still differs from the new kit, tell the human. Ask what changed only if `CHANGES.md` is missing.
-2. Compare the profile with the skeleton description in this playbook (step 7): list new sections or fields the new version expects. Propose the additions; never remove or rewrite the human's content.
+2. Compare the profile with the skeleton description in this playbook (step 7): list new sections or fields the new version expects. Propose the additions; never remove or rewrite the human's content. Create the project files that `CHANGES.md` says the new version adds (for example `project/behaviour.md`), drafting their content from the existing documents as it says; never overwrite an existing one.
 3. Re-copy the command files for the human's tool (`nodfirst/adapters/README.md`), replacing only files whose name starts with `nodfirst-`.
    **Kit files outside `nodfirst/`** (`AGENTS.md`, `CLAUDE.md`) are replaced only when `CHANGES.md` says so. Before replacing one, keep every block another tool added to it (for example between `<!-- BEGIN:… -->` and `<!-- END:… -->` lines) and put it back at the end; list what you kept.
 4. List any playbook or rule that changed in a way that affects work in progress (a feature between phases). Do not change existing specs, plans or tasks.

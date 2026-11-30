@@ -1,5 +1,5 @@
 <!--
-TASKS TEMPLATE v0.1 — copy to specs/NNN-feature-name/tasks.md
+TASKS TEMPLATE v0.2 — copy to specs/NNN-feature-name/tasks.md
 Rules:
 - Derive tasks from the approved spec and plan. Do not add behavior that is not in the spec (C1, C3).
 - Each task is small: one coherent change that leaves the project building, linted, typed and tested (C9).
@@ -11,6 +11,8 @@ Rules:
 - "Done when" must be provable inside the task.
 - Every task has "Depends on". Add "Requires human action" when the task needs something outside the repository.
 - Plain characters, no HTML entities.
+- The traceability check (every R and AC → task → test) is done before approval and shown in the report, not written here: `analyze` keeps the matrix.
+- A done task gets at most one note line (`Note: …`); details go in the task's commit message.
 - Remove all <!-- comments -->.
 -->
 
@@ -19,6 +21,9 @@ Rules:
 - **Spec:** `specs/NNN-feature-name/spec.md`
 - **Plan:** `specs/NNN-feature-name/plan.md`
 - **Status:** Draft | Approved
+
+## What you are approving
+<!-- Write it last. At most five lines, in everyday words (C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. The human may approve from this box alone. -->
 
 ## Legend
 - `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (add a note)
@@ -51,12 +56,6 @@ Rules:
 <!-- Edge cases from the spec, accessibility pass, security checks from the plan, offline/error states, documentation updates. -->
 
 - [ ] **T-n** 
-
-## Traceability check
-<!-- Fill before approval. No empty cell allowed. -->
-| Requirement / AC | Tasks | Test |
-|------------------|-------|------|
-| R1 / AC1 | T1, T2 | |
 
 ## Notes / blockers
 - 

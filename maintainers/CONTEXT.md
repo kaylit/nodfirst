@@ -22,6 +22,9 @@ Three working profiles: **Guided** (people who do not write code), **Solo** (a d
 - **Secrets:** never read, printed or committed.
 - **Versions:** NodFirst starts at 0.1.0 on 2026-11-26. `0.x` until the criteria in `ROADMAP.md` are met.
 - **Proven state is honest:** anything not used on a real project is marked "not yet proven" (playbook version line, module `State` line and banner), and `init` asks the human to confirm before using such a module.
+- **Light to approve (0.3):** every document proposed for approval opens with "What you are approving" (five lines, everyday words); the human may approve from it. Details stay below for whoever wants them.
+- **One page for today's behaviour (0.3):** `project/behaviour.md`, updated at every closing; no CLI, no delta files, no archive step (compared with OpenSpec and Spec Kit, November 2026).
+- **Context and tokens:** reduce only where it costs nothing in rigour (short task notes, no duplicated tables). Reading less of spec or plan in `implement` was considered and set aside: measured savings were small (cents per feature) against the risk of missed rules.
 - **Sandbox first, then real use:** rules are added only with the defect that justified them (see `lessons-origin.md`).
 
 ## How it was built

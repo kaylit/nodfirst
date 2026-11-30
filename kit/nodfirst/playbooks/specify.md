@@ -1,12 +1,12 @@
 # Playbook: Specify
 
-**Version:** 0.1 (Modes A and B tested on two projects, Mode A on a third; Mode C not yet proven)
+**Version:** 0.2 (Modes A and B tested on two projects, Mode A on a third; Mode C, the summary box and `behaviour.md` not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), or the text and files you wrote or collected (Mode C), in any language.
 **Output:** `specs/NNN-feature-name/spec.md`, status `Draft`.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`; the goals of existing specs (skim); in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
 
 ## Instructions for the agent
 
@@ -14,7 +14,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 
 ### Mode A: new spec
 
-1. **Understand the idea.** Restate it in 2-3 sentences and list your assumptions. Do not write the spec yet.
+1. **Understand the idea.** Restate it in 2-3 sentences and list your assumptions. Do not write the spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nodfirst-fix` is enough and stop, unless the human prefers the full track.
 2. **Ask before writing.** Ask only questions that would change the spec materially, one at a time (Solo and Team profiles: up to three per message), with your proposed default. At most 5. Prefer: who the user is, what is in/out of scope, what happens on failure, what is critical. Do not ask about technology.
 3. **Create** `specs/NNN-feature-name/spec.md` (next free three-digit number, short kebab-case name). Fill the template (optional sections that do not apply: keep the heading with `N/A – reason`), number everything (`US`, `R`, `AC`). Keep the template's section numbers; a section that does not apply stays with `N/A – reason` and nothing else (C13). Set `Active feature` in `project/profile.md`, Section 0, to the new folder and say so in the report.
 4. **Mark unknowns** as `[NEEDS CLARIFICATION: question]` and an entry in "Open questions". Do not guess product behaviour (C3).
@@ -34,7 +34,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
    - Nothing in "Out of scope" contradicts a requirement.
    - **Extension of another spec:** if this spec adds to or changes behaviour that another spec defines (a closed list, an out-of-scope item, an example in a criterion), fill "Impact on existing specs" with each affected item and each test that will need updating. Do not edit the other spec; refer to its items with the feature prefix (001-R5). Parallel table rows or criteria use the same wording.
    - **No `[NEEDS CLARIFICATION]` marker remains in a spec proposed for approval:** resolve it, or turn it into an explicit deferral to the plan with the reason.
-8. **Stop.** Show: goal, number of requirements and criteria, open questions, assumptions, decisions you took on the human's behalf. Do not start any other phase (C2).
+8. **Stop.** Show "What you are approving" first; then goal, number of requirements and criteria, open questions, assumptions, decisions you took on the human's behalf. Do not start any other phase (C2).
 
 ### Mode B: revise an existing spec
 
@@ -47,7 +47,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 7. **Stop.** Show three lists:
    - **Changes:** what changed, with IDs added, changed or withdrawn.
    - **Interpretations:** every ambiguity in the change request, the reading you chose and the alternative. Never resolve an ambiguity silently.
-   - **Downstream impact:** the other specs, the sections of the plan (test strategy, security table, change log) and the tasks (mapping, traceability) that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
+   - **Downstream impact:** the other specs, the sections of the plan (test strategy, security table, change log) and the tasks (mapping, tests) that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
 
 ### Mode C: adopt material the human wrote or collected
 
