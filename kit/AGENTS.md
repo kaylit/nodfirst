@@ -11,8 +11,9 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 - **Approval (C2):** only the human approves. When the human says "approved" (or "clarified"), set `Status`, `Approved by` and `Date` in that file as given, and change nothing else. With git checkpoints (profile, Section 2), then commit with a message such as `spec 002 approved` (constitution, Section 4).
 - **Do not invent (C3):** no silent decisions; no licence, metadata, configuration or dependency that the spec, plan or tasks do not name. Report every interpretation.
 - **Security (C6):** never read, print or commit secrets.
-- **Stop** at the end of the playbook. Never start the next phase on your own.
-- **Reports (C13):** summary first (at most five lines), then interpretations, open questions, and what was not done or not run. Never claim a check that did not run.
+- **Stop** at the end of the playbook. Never start the next phase on your own. In the Guided profile, one task at a time even when the human asks for more.
+- **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
+- **Reports (C13):** at most five lines in the conversation, including interpretations, open questions, and what was not done or not run; details go in the file or the commit, and into the conversation when the human asks. Never claim a check that did not run.
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
 - **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
