@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-1B4A7A">
+    <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
   </p>
@@ -43,6 +43,7 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
    A web app where a small gym books classes. Italian and English.
    ```
    For a project that already has code, use `nodfirst/playbooks/adopt.md` instead.
+   You install nothing yourself: the short commands do not exist yet, which is why the first message names the file.
 3. Answer the questions (or say "your suggestion"). At the end the agent installs the commands for your tool, and from then on:
    ```
    /nodfirst-specify   /nodfirst-clarify  /nodfirst-design   /nodfirst-plan
@@ -88,7 +89,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.3.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Every part says honestly whether it has been used for real: the overview is in the manual, [Appendix E — Status of this kit](https://kaylit.github.io/nodfirst/manual/status-of-this-kit/).
+Version **0.4.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Version 0.4.0 comes from the first run of the Guided profile, with the maintainer playing a non-technical person; a run by a real one is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Appendix E — Status of this kit](https://kaylit.github.io/nodfirst/manual/status-of-this-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

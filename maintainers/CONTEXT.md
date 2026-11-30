@@ -23,6 +23,8 @@ Three working profiles: **Guided** (people who do not write code), **Solo** (a d
 - **Versions:** NodFirst starts at 0.1.0 on 2026-11-26. `0.x` until the criteria in `ROADMAP.md` are met.
 - **Proven state is honest:** anything not used on a real project is marked "not yet proven" (playbook version line, module `State` line and banner; one overview table, manual Appendix E), and `init` asks the human to confirm before using such a module.
 - **Light to approve (0.3):** every document proposed for approval opens with "What you are approving" (five lines, everyday words); the human may approve from it. Details stay below for whoever wants them.
+- **Guided means short and plain (0.4):** reports of five lines in every profile, the approval box only with what the human can judge, one task at a time even under pressure, change requests before any edit of an approved file; specs in English by default, the box in the human's language. From the BuddySplit trial (`trials/`).
+- **Size follows the product (0.4):** one feature when v1 fits one screen, the lightest stack first, grouped tasks with a size check.
 - **One page for today's behaviour (0.3):** `project/behaviour.md`, updated at every closing; no CLI, no delta files, no archive step (compared with OpenSpec and Spec Kit, November 2026).
 - **Context and tokens:** reduce only where it costs nothing in rigour (short task notes, no duplicated tables). Reading less of spec or plan in `implement` was considered and set aside: measured savings were small (cents per feature) against the risk of missed rules.
 - **Sandbox first, then real use:** rules are added only with the defect that justified them (see `lessons-origin.md`).

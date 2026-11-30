@@ -28,3 +28,4 @@ Tell users which files changed (the changelog lists them). They replace `nodfirs
 - `tools/build_adapters.py`: regenerates `kit/nodfirst/adapters/` (standard library only).
 - `tools/build_site.py`: generates the documentation site (`.site-build/`) from README, manual, kit, examples and project files; run by `.github/workflows/pages.yml` on every push to `main`. The site's configuration and colours are in `site/`. It fails if a page links to a site page that does not exist.
 - `releases/`: release notes, one file per version, to paste into the GitHub release.
+- `trials/`: notes of trial runs (a maintainer playing a user); confirmed items move to `lessons-origin.md`.

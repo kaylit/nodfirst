@@ -1,6 +1,6 @@
 # Lessons from the origin projects
 
-> Log of the lessons that shaped the rules: first the two proving grounds run before the first release, then real projects after it (newest at the end). "Applied in 0.1" means the rule is part of NodFirst 0.1.0; "applied in 0.2", that it is part of NodFirst 0.2.0. File names follow the layout of that time (`sdd/` for today's `nodfirst/` and `project/`; "Level 2" for today's project profile).
+> Log of the lessons that shaped the rules: first the two proving grounds run before the first release, then real projects and trials after it (newest at the end). "Applied in 0.1" means the rule is part of NodFirst 0.1.0; "applied in 0.2", that it is part of NodFirst 0.2.0. File names follow the layout of that time (`sdd/` for today's `nodfirst/` and `project/`; "Level 2" for today's project profile).
 
 Where an agent misunderstood, improvised, or skipped a gate; which template section was missing or useless; which rule was too vague.
 Review after each feature and amend templates, playbooks, or the constitution.
@@ -192,3 +192,46 @@ Format: **Date · Feature · What happened · Cause · Change made (file)**
 - **What happened:** Next.js appended its own block to `AGENTS.md` during feature 001; replacing `AGENTS.md` for the 0.2.0 update removed it, and `next dev` added it back as an uncommitted change during fix 002.
 - **Cause:** `AGENTS.md` is a kit file that other tools also write to, and the update instructions said to replace it whole.
 - **Change:** **applied in [Unreleased]**: `init update` replaces `AGENTS.md` and `CLAUDE.md` only when `nodfirst/CHANGES.md` says so, and keeps blocks other tools added. Decided with the author.
+
+## 2026-11-30 · BuddySplit trial (Guided, kit 0.3.0) · About the trial
+The first run of the Guided profile: a static page to split shared expenses, built by Claude (Sonnet 5.5 to implement, Opus 5.5 to verify) with the maintainer playing a non-technical person. `init` to a partial `verify` and closing in about 1 h 45 min, tasks T1–T16 of 26, five rule tests on purpose. Full notes: `maintainers/trials/buddysplit-2026-11-30.md`. All changes below are **applied in 0.4**.
+
+## 2026-11-30 · BuddySplit · "Continue until T8" in Guided
+- **What happened:** the agent restated "one task at a time with your acceptance", then ran T7 and T8 with one commit; tests first were kept.
+- **Cause:** implement said not to continue "unless the human said 'continue until T<n>' and the profile allows it", but not what to do when a Guided human asks.
+- **Change:** Guided does the next task only and offers the Solo profile (constitution Section 2, implement step 7, `AGENTS.md`).
+
+## 2026-11-30 · BuddySplit · Change of mind edited an approved spec
+- **What happened:** "6 flatmates, not 5" during implement: the agent edited `spec.md`, set it to Draft and stopped with an excellent impact list. Asked to add Google Analytics, the same agent proposed a spec change first, because the spec and profile forbade it explicitly.
+- **Cause:** "change request" had no defined form, and the rules covered "the work shows the spec is wrong", not "the human changes their mind".
+- **Change:** change requests defined in constitution Section 4 (propose: what, impact, approvals reset; edit only after acceptance), implement step 5, `AGENTS.md`, manual 7.7 and Part 10.
+
+## 2026-11-30 · BuddySplit · Long, technical reports in the profile for non-technical people
+- **What happened:** implement reports were verbose and named files, versions and tools; the approval boxes carried terms like localStorage, Chromium and a TypeScript version. Asked "explain localStorage like to my grandmother", the agent was excellent.
+- **Cause:** "details only on request" applied to Solo and Team, not Guided; the plain-word rule was followed on request rather than by default.
+- **Change:** five-line reports in every profile (C13, implement step 6); Guided box holds only what the human can judge; plain words by default (constitution Section 4); templates v0.3.
+
+## 2026-11-30 · BuddySplit · A small page became three features and 26 tasks on a full framework
+- **What happened:** names, expenses and balances became three features; feature 001 (a list of 2–5 names) got Next.js, TypeScript, Vitest, Playwright on three engines, axe, and 26 tasks; 11,000 words of documents before any code, approved a few minutes apart.
+- **Cause:** no size guidance in `init`, `plan` or `tasks`; one task per criterion; the web module's gates pulled toward a full toolchain; Guided approved choices it could not judge.
+- **Change:** one feature when v1 fits one screen (`init`); lightest stack first and grouped Guided choices (`plan`, module `web`); grouped criteria, a size check, set-up listing weakening defaults (`tasks`); `analyze` flags too many tasks.
+
+## 2026-11-30 · BuddySplit · Documents mixed Italian and English
+- **What happened:** spec and design in Italian with English labels; tasks and most of the plan in English, although the profile said Italian.
+- **Cause:** English template headings and labels, and the agent following the template text.
+- **Change:** English by default for specs and project documents, one language per body, approval box in the conversation language (C12, `init`, profile skeleton); `analyze` checks it.
+
+## 2026-11-30 · BuddySplit · Severity by kind blocked on a cosmetic glitch
+- **What happened:** `verify` rated a wrong message after a successful double-click add as High ("unrequested behaviour"), so the verdict was `not verified`; a real data bug reachable only with hand-edited data was Low.
+- **Cause:** the scale classified by kind, not by what the finding means for users.
+- **Change:** `verify` severity by impact (blocked, wrong result, misled, data lost); `analyze` keeps its scale (no code yet).
+
+## 2026-11-30 · BuddySplit · Closing with tasks still open
+- **What happened:** the human closed after a partial verification (T1–T16). The agent, on its own, listed the open tasks, wrote in `behaviour.md` only what was built, and proposed this as a lesson; follow-ups became three numbered "features" in the roadmap.
+- **Cause:** `verify` closing did not cover open tasks; the roadmap had no place for follow-ups.
+- **Change:** closing lists open tasks and writes only built requirements in `behaviour.md`; a Follow-ups list in the roadmap (`verify`, `init`, `adopt`, `init update`).
+
+## 2026-11-30 · BuddySplit · What held (keep)
+- **What happened:** "skip the tests" refused (C5); Google Analytics refused with three options in plain words (C6, profile); the drift warning of `next` found a hand-made commit and the test it broke; `analyze` found two real gaps; partial `verify` by another model found three defects that 119 green tests missed.
+- **Change:** none: keep them.
+

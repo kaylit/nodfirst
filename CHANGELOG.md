@@ -7,8 +7,26 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.4.0] — 2026-11-30 — the Guided profile, tried
+
+**Updating from 0.3.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`: it adds a Follow-ups list to your roadmap. No profile change.
+
+From the first run of the Guided profile (BuddySplit, a static page to split shared expenses; the maintainer playing a non-technical person, kit 0.3.0, from `init` to closing, sixteen tasks and five rule tests). Notes: `maintainers/trials/buddysplit-2026-11-30.md`.
+
 ### The kit (`kit/`)
-- **Changed** language of specs and project documents: English by default, another language only if the human asks; a document's body stays in one language; "What you are approving" is written in the language of the conversation. Seen in a Guided trial, where documents mixed Italian and English. Existing projects keep the language in their profile. Files: `nodfirst/constitution.md` (C12, header note), `nodfirst/playbooks/init.md`, `project/profile.md`, `README.md`.
+- **Changed** reports: at most five lines in the conversation in every profile (what works now, checks with the number of tests, what the human must do, deviations); details in the commit or the file, and on request. The Guided profile had the longest reports. Files: constitution (C13), `nodfirst/playbooks/implement.md` (0.5), `fix.md` (0.4), `AGENTS.md`.
+- **Changed** Guided profile: one task at a time even when the human asks for more; the agent offers the Solo profile instead. Under "I'm in a hurry, continue until T8" the agent had run two tasks with one commit. Files: constitution (Section 2), `implement.md`, `AGENTS.md`.
+- **Added** change requests as a defined step: when an approved spec, design, plan or tasks file must change, also because the human changed their mind, the agent proposes what changes, what it touches and which approvals it resets, and edits only after the human accepts. Asked for "6 flatmates instead of 5", the agent had edited the approved spec first. Files: constitution (Section 4), `implement.md`, `AGENTS.md`.
+- **Changed** "What you are approving" and the Guided tone: the box is in the language of the conversation and, in Guided, holds only what the human can judge; technical choices take one line. Plain words by default, not only on request. Files: constitution (C12, C13, Section 4), `nodfirst/templates/*` (v0.3).
+- **Changed** language of specs and project documents: English by default, another language on request; one language per document body. Files: constitution (C12), `nodfirst/playbooks/init.md` (0.4), `project/profile.md`.
+- **Changed** size: `init` proposes one feature when the first version fits one screen; `plan` (0.3) proposes the lightest stack first and, in Guided, groups the choices the human cannot judge into one proposal; `tasks` (0.3) groups criteria of the same screen or rule, checks the size (more than 12 tasks for one screen, or 20 for any feature, must be merged or explained), and its set-up task lists tool defaults that weaken a gate and ignores operating-system files; module `web` (0.2) has a small-static-page note. The trial produced three features and 26 tasks for a list of names, on a full framework.
+- **Changed** `verify` (0.5): severity by what a finding means for users; closing with open tasks lists them as follow-ups and writes in `behaviour.md` only what was built. **Added** a Follow-ups list in the roadmap (`init`, `adopt`, `verify`).
+- **Changed** `init`: opens with one sentence on what will happen; asks the proving-ground question in everyday words and skips the residue question when the folder holds only the kit. `specify` (0.3): quick repeated actions say which messages must not appear. `analyze` (0.2): checks document language and task count.
+- **Changed** manual (0.4.0): Parts 2, 4.3, 4.4, 6.2, 7.4, 7.5, 7.7, 7.8, 10, 12, glossary, Appendix B and E.
+
+### The repository
+- **Changed** `README.md`: you install nothing yourself; language of specs; status.
+- **Added** `maintainers/trials/buddysplit-2026-11-30.md` (trial notes); lessons in `maintainers/lessons-origin.md`.
 
 ## [0.3.0] — 2026-11-30 — lighter to approve, one page for what the product does
 

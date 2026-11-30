@@ -2,6 +2,16 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.4.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
+- **Profile:** no change. The new default language of specs (English) applies to new projects only; yours keeps the language its profile names.
+- **Roadmap:** `init update` adds an empty **Follow-ups** list to `project/roadmap.md` and proposes moving there any numbered line that is a follow-up of a verification rather than a feature (the human approves).
+- **Reports:** at most five lines in the conversation in every profile; details in the commit or the file, and on request.
+- **Guided profile:** one task at a time even when the human asks for more (the agent offers the Solo profile instead); the approval box holds only what the human can judge.
+- **Change requests:** an approved spec, design, plan or tasks file is never edited first, even when the human changes their mind: the agent proposes the change and its impact and edits after the human accepts.
+- **`verify`:** severity by what a finding means for users (a wrong message after a successful action is Medium, not High); closing with tasks still open lists them as follow-ups and writes in `behaviour.md` only what was built.
+- **`tasks`:** criteria of the same screen or rule go together; above 12 tasks for one screen (20 for any feature) the agent merges or says why; the set-up task lists tool defaults that weaken a gate and ignores operating-system files. **`plan`** proposes the lightest stack first. Documents already approved stay as they are.
+
 ## 0.3.0
 - **Replace:** `nodfirst/`.
 - **Profile:** no change.
