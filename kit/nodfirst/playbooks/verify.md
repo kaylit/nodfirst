@@ -32,8 +32,8 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
 6. **Accessibility** (C7, if there is a UI): what automated checks report, and what needs a person (keyboard and screen reader pass) — the latter goes to "Needs a human".
 7. **Severity** of each finding, by what it means for the people who use the product:
    - **Critical:** a security or privacy hole; a constitution violation; required behaviour missing or contradicted; data lost or corrupted in normal use.
-   - **High:** in normal use, a user is blocked, gets a wrong result, or is misled about what happened (for example told an action failed when it succeeded); a requirement only partly met or not tested.
-   - **Medium:** unrequested behaviour that changes no result or data; a defect reachable only with unusual input or hand-edited data; a weak test; a gate weakened by a setting; stale text.
+   - **High:** in normal use, a user is blocked, gets a wrong result, or is misled about the result (for example told something was saved when it was not); a requirement only partly met or not tested.
+   - **Medium:** unrequested behaviour that changes no result or data (for example a wrong message next to a result the user can see is correct); a defect reachable only with unusual input or hand-edited data; a weak test; a gate weakened by a setting; stale text.
    - **Low:** cosmetic, naming, file layout.
    **On a re-run,** list every finding of the previous run as *closed*, *still open* or *reclassified*; a change of severity or kind needs a reason (new evidence, or the previous run misapplied this scale). Do not reclassify only to change the verdict.
 8. **Write `verification.md`:**
