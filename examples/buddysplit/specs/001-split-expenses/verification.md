@@ -54,7 +54,7 @@ Code paths are in `src/`; tests in `tests/`. "met" means the code was read and a
 ### Previous findings (run 1)
 | ID | New state | Reason |
 |---|---|---|
-| F1 | closed | T13: name form and "Aggiungi spesa" hidden while the notice is shown (`ui/people.js`, `ui/expenses.js`); stored text stays untouched after reload; e2e test line 102 in both engines. Design row updated (CR1). |
+| F1 | closed | T13: name form and "Add expense" hidden while the notice is shown (`ui/people.js`, `ui/expenses.js`); stored text stays untouched after reload; e2e test line 102 in both engines. Design row updated (CR1). |
 | F2 | closed | T14: `rules.js` `hasNoVisibleText` rejects zero-width-only, lone combining accent and control characters; unit cases added. Residual cases found in this run are a new finding (F4), not a reopening: they are other characters. |
 | F3 | still open | `package.json` `version` and `description` unchanged. Low. |
 
@@ -62,7 +62,7 @@ Code paths are in `src/`; tests in `tests/`. "met" means the code was read and a
 | ID | Severity | Kind | Where | What is wrong | Smallest fix and where it belongs |
 |---|---|---|---|---|---|
 | F4 | Medium | partial (unusual input) | `src/rules.js` `hasNoVisibleText`, `nameKey` | Probed with Node: a name of only U+2800 (Braille blank) or U+3164 (Hangul filler) is accepted and looks blank; "An\u200Bna" (zero-width space inside) is accepted next to "Anna", so two names look identical (R3 intent). Reachable only by pasting unusual characters. | New task: treat known blank-looking characters as invisible and strip format characters (`\p{Cf}`) in `nameKey`; add unit cases. |
-| F5 | Low | stale text | `src/ui/people.js`, `ui/expenses.js` with `messages.it.js` `people.empty`, `expenses.needPeople` | While the unreadable-data notice is shown, the empty states still say "Aggiungi la prima per cominciare" / "Aggiungi prima almeno una persona", but the form is hidden. The notice above explains what to do, so nobody is blocked. | Accept, or a small task: hide or change the empty text while `unreadable` is true. |
+| F5 | Low | stale text | `src/ui/people.js`, `ui/expenses.js` with `messages.it.js` `people.empty`, `expenses.needPeople` | While the unreadable-data notice is shown, the empty states still say "Add la prima per cominciare" / "Add prima almeno una persona", but the form is hidden. The notice above explains what to do, so nobody is blocked. | Accept, or a small task: hide or change the empty text while `unreadable` is true. |
 
 Security (C6) checked: text written only as text (no `innerHTML`, no `eval`); strict content policy (no external sources, no connections); stored record validated whole with exact keys, plain-object check, safe integer ids, links, limits, duplicates, order; refused storage caught; no secrets; no console output in a session (tested); messages are fixed catalogue strings that never contain input; `npm audit` clean. Try-to-break inputs run with Node against `parseAmount`, `validateRecord`, `validateName` (results above); only F2 got through. Run 2: same probes repeated against T14 code; zero-width, combining-only, U+0000, NBSP, soft hyphen, BOM, LRM now rejected; U+2800, U+3164 and an inner zero-width space get through (F4). Not checked: behaviour of real Safari private mode (M8).
 
@@ -73,7 +73,7 @@ From `specs/001-split-expenses/manual-checks.md`; record the result on each line
 - [ ] M1 iPhone (Safari): full flow (3 people, 2 expenses, edit, delete, result, reload, reset), one thumb, no sideways scroll, nothing cut off. Pass: all steps work.
 - [ ] M2 Android (Chrome): same steps as M1.
 - [ ] M3 Light and dark on the phone: text, notices and the panel readable in both.
-- [ ] M4 VoiceOver or TalkBack: every field and button read ("Togli Anna"), errors read, "Persona aggiunta", "Spesa salvata", "Spesa cancellata" heard, focus stays inside panel and questions.
+- [ ] M4 VoiceOver or TalkBack: every field and button read ("Remove Anna"), errors read, "Persona aggiunta", "Expense saved", "Spesa cancellata" heard, focus stays inside panel and questions.
 - [ ] M5 Timing on a mid-range phone, normal mobile connection: usable (can type a name) in under 3 seconds.
 - [ ] M6 Largest text size on the phone: nothing lost, buttons readable.
 - [x] M7 Safari on a computer, keyboard only (Option+Tab for buttons): whole flow without mouse. **Result: ok** (Luca Lanzano, 2026-12-02)

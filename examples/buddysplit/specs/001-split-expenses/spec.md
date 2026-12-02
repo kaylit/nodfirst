@@ -5,11 +5,11 @@
 - **Last updated:** 2026-12-02
 
 ## What you are approving
-- Una sola schermata: aggiungi i coinquilini, registra le spese (descrizione, importo, chi ha pagato, chi le divide in parti uguali) e vedi subito chi deve quanto a chi, con il minor numero possibile di pagamenti.
-- Puoi modificare o cancellare una spesa; una persona che compare in una spesa non si può togliere; "Azzera tutto" cancella i dati dopo una conferma.
-- Decisioni prese per te: i centesimi che avanzano vanno uno ciascuno alle prime persone della spesa; limiti 12 persone, 500 spese, importo massimo 99.999,99 €; anche la cancellazione di una spesa chiede conferma.
-- Fuori dalla prima versione: divisioni non uguali, altre valute, condivisione tra telefoni, esportazione, uso senza connessione. I dati restano solo su questo telefono e in questo browser.
-- Rischio noto: se cancelli i dati del browser, i conti si perdono.
+- One screen: add the housemates, record the expenses (description, amount, who paid, who shares them equally) and see at once who owes whom, with the fewest possible payments.
+- You can edit or delete an expense; a person who appears in an expense cannot be removed; "reset all" deletes the data after a confirmation.
+- Decisions taken for you: leftover cents go one each to the first people of the expense; limits 12 people, 500 expenses, maximum amount 99,999.99 €; deleting an expense also asks for confirmation.
+- Out of the first version: unequal splits, other currencies, sharing between phones, export, offline use. Data stays only on this phone and in this browser.
+- Known risk: speed on the phone is only roughly measured on the computer. Where to publish is still to be decided (D2) and is not needed for this plan.
 
 ## 1. Goal
 Let flatmates who share costs record who paid what and see, at any time, each person's balance and the smallest set of payments that settles everyone. It works for one group on one phone, with no account and no server, so that nobody has to keep the running totals by hand.
@@ -48,7 +48,7 @@ Terms: a **balance** is what a person paid minus the sum of their shares of all 
 | R19 | People and expenses MUST be saved in the browser after every change and be present again when the page is reopened. | US5 |
 | R20 | On opening, the saved data MUST be validated. If it is unreadable or breaks any rule above (limits, names, amounts, unknown people in an expense), the app MUST NOT use any of it, MUST say so, and MUST offer to start from empty. | US5 |
 | R21 | If the browser does not allow saving, the app MUST say so clearly and keep working until the page is closed. | US5 |
-| R22 | The user MUST be able to delete all people and expenses with one "Azzera tutto" action, after a confirmation that says the data cannot be recovered. | US5 |
+| R22 | The user MUST be able to delete all people and expenses with one "Reset all" action, after a confirmation that says the data cannot be recovered. | US5 |
 | R23 | Repeating a submit quickly (double tap, Enter pressed twice) MUST create the item once. | US1, US2 |
 | R24 | After a rejected input, the app MUST keep what the user already typed. | US1, US2 |
 | R25 | Names and descriptions MUST be shown as plain text, never interpreted as markup or commands, and messages MUST NOT repeat the rejected input. | US1, US2 |
@@ -89,7 +89,7 @@ Terms: a **balance** is what a person paid minus the sum of their shares of all 
 | AC26 | Given people and expenses were entered, when the page is reloaded or reopened, then they are all present, in the same order, with the same values. | R19 | |
 | AC27 | Given saved data that is not readable, or an expense with an unknown payer, or 13 people, then the app shows none of it, shows a message and offers to start empty; when the user accepts, the screen is empty and works. | R20 | |
 | AC28 | Given the browser refuses saving, then a message says so, and the user can still add people and expenses and see results until the page is closed. | R21 | |
-| AC29 | Given data, when the user chooses "Azzera tutto" and confirms, then no people and no expenses remain, also after reload; when the user does not confirm, then nothing changes. The confirmation says the data cannot be recovered. | R22 | |
+| AC29 | Given data, when the user chooses "Reset all" and confirms, then no people and no expenses remain, also after reload; when the user does not confirm, then nothing changes. The confirmation says the data cannot be recovered. | R22 | |
 | AC30 | Given a form, when it is submitted twice in quick succession (double tap, Enter twice), then exactly one person or one expense is created, and no error message such as "already exists" appears. | R23 | |
 | AC31 | Given an invalid expense (for example amount "abc") with description, payer and sharers filled, when the user saves, then the message is shown and description, payer and sharers still hold what was typed. | R24 | |
 | AC32 | Given a name or description such as `<b>x</b>` or `<img src=x onerror=alert(1)>`, then it is shown literally as text, nothing is executed, and no error message repeats it. | R25 | |
@@ -106,7 +106,7 @@ Terms: a **balance** is what a person paid minus the sum of their shares of all 
 - **F4. Reset and start again** (R22): the only way to clear data; it is destructive.
 
 ## 6. UI behavior
-One screen with three areas, in this order: **People** (list, add, remove), **Expenses** (list, add, edit, delete), **Result** (balances and payments), plus "Azzera tutto". Detail is left to the design phase if needed.
+One screen with three areas, in this order: **People** (list, add, remove), **Expenses** (list, add, edit, delete), **Result** (balances and payments), plus "Reset all". Detail is left to the design phase if needed.
 - **Empty:** see R27, AC34.
 - **Loading:** the saved data is read when the page opens; no loading state is visible (nothing is fetched). If reading fails: R20.
 - **Error:** every rejection says what to correct (R2-R4, R6, R8-R10, R12) next to the field concerned and is available to assistive technology (W2); R20, R21 have their own notice.

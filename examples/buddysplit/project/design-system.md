@@ -60,10 +60,10 @@
 | List row that opens something | `.row--action` (a button) | Whole expense row is one target |
 | Choice list | `.choices`, `.choices__legend`, `.choice` | A fieldset with a legend; each choice is a label of at least 44 px |
 | Notice | `.notice`, `.notice__icon` | Icon and text, not colour only |
-| Full-screen panel | `.panel`, `.panel__form`, `.panel__bar`, `.panel__title`, `.panel__body`, `.panel__footer` | A native dialog: full screen at 360 px, a centred box of `--page-width` from 640 px; "Annulla" and the title on top, "Salva" at the bottom; the browser traps focus and returns it |
+| Full-screen panel | `.panel`, `.panel__form`, `.panel__bar`, `.panel__title`, `.panel__body`, `.panel__footer` | A native dialog: full screen at 360 px, a centred box of `--page-width` from 640 px; "Cancel" and the title on top, "Save" at the bottom; the browser traps focus and returns it |
 | Dialog box | `.dialog`, `.dialog__buttons` | Question first; the safe button comes first in reading order |
 | Counter text | `.muted` | Plain text such as "3 di 12" |
-| Balance sign | `.balance__sign` | "+" or "−" before the words "deve ricevere" / "deve dare" |
+| Balance sign | `.balance__sign` | "+" or "−" before the words "is owed" / "owes" |
 | Helper | `.visually-hidden`, `.area`, `.page` | Hidden text for screen readers; area box; page column |
 
 ## Specimen

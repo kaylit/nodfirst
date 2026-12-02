@@ -32,7 +32,7 @@
 - 001-R19 People and expenses saved in the browser after every change, back on reopening.
 - 001-R20 Saved data validated on opening; if broken, none is used, the app says so and offers to start empty.
 - 001-R21 If saving is not allowed, the app says so and keeps working until closed.
-- 001-R22 "Azzera tutto" deletes everything after a confirmation that it cannot be recovered.
+- 001-R22 "Reset all" deletes everything after a confirmation that it cannot be recovered.
 
 ## Whole page
 - 001-R23 A quick repeated submit creates the item once.

@@ -5,11 +5,11 @@
 - **Last updated:** 2026-12-02
 
 ## What you are approving
-- La pagina è fatta di pochi file semplici, senza framework né server; i conti sono calcolati in centesimi interi e il numero di pagamenti è davvero il minimo possibile.
-- I dati restano nel browser; una regola della pagina impedisce ogni richiesta verso l'esterno e ogni script esterno.
-- Strumenti di test con versioni esatte (Node, Playwright 1.65.1, axe-core, ESLint 10.15.0): gratuiti, nessun account. Un solo comando, `npm run check`, esegue tutti i controlli. Si installano nella cartella del progetto e in quella dei browser di prova; non toccano il resto del computer.
+- The page is made of a few simple files, without framework or server. Amounts are computed in whole cents, and the number of payments is the minimum possible.
+- Data stays in the browser; a page rule blocks every request outside and every external script.
+- Test tools with exact versions (Node, Playwright 1.65.1, axe-core, ESLint 10.15.0): free, no account needed. One command, `npm run check`, runs all the checks. They install in the project folder and the test browsers' folder, and do not touch the rest of the computer.
 - Restano a te due controlli che l'automatico non fa: provare la pagina su un telefono vero e un controllo con lettore dello schermo (vedi sezioni 8 e 11).
-- Rischio noto: la velocità sul telefono è misurata solo in modo approssimato sul computer. Dove pubblicare è ancora da decidere (D2) e non serve per questo piano.
+- Known risk: speed on the phone is only roughly measured on the computer. Where to publish is still to be decided (D2) and is not needed for this plan.
 
 ## 1. Summary
 The page is plain HTML, CSS and ES modules, served as static files. A pure calculation module (money in integer cents, validation, equal split with remainder rule, balances, exact minimum payments) has no knowledge of the screen and is tested alone. A storage module saves one versioned record in the browser and validates it fully on load. The interface module writes names and descriptions only as text. A strict content policy in the page forbids external scripts and every network request. Quality is enforced by one local command that runs lint, unit tests, end-to-end tests in Chromium and WebKit, accessibility checks and the dependency audit.
@@ -156,7 +156,7 @@ Unit tests run with Node's test runner on the pure modules (fast); end-to-end te
 | AC27 | unit + e2e | Unreadable text, unknown payer, 13 people, wrong version, wrong types: none is shown, message and offer shown; accepting leaves a working empty page. |
 | AC28 | e2e | Storage made to refuse writes: notice shown, adding and results still work. |
 | AC29 | e2e | Reset with confirmation: empty, also after reload; without confirmation nothing changes; the confirmation text says the data cannot be recovered. |
-| AC30 | e2e | Double tap on "Aggiungi" and on "Salva", and Enter twice: exactly one item; no "already exists" or "empty" message appears. |
+| AC30 | e2e | Double tap on "Add" and on "Save", and Enter twice: exactly one item; no "already exists" or "empty" message appears. |
 | AC31 | e2e | Invalid amount with other fields filled: message shown and all fields keep their values. |
 | AC32 | e2e | Name and description `<b>x</b>` and `<img src=x onerror=...>` appear literally; a flag set by the script would stay unset; no message repeats them. |
 | AC33 | unit + e2e | `formatAmount` gives "12,50 €" form; a scan of the rendered text in all states finds no text outside the catalogue and no English text. |

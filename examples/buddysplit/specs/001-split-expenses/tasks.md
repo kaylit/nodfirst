@@ -5,12 +5,12 @@
 - **Status:** Approved
 
 ## What you are approving
-- 12 attività, da fare una alla volta: preparazione degli strumenti, i calcoli, il salvataggio, lo stile, poi le parti della pagina (persone, spese, risultato, azzeramento) e un ultimo controllo.
-- Ogni attività comincia dai test e finisce solo quando `npm run check` è tutto verde. Dopo ognuna mi fermo e ti mostro il risultato.
-- Un solo momento tuo: l'attività 6 (stile della pagina), dove guardi la pagina e dici se colori e misure ti vanno. I controlli su un telefono vero e con il lettore dello schermo restano per la verifica finale.
-- Decisioni mie: nei test le prove automatiche non ripetono i tentativi (così un test instabile non passa di nascosto), e il controllo di stile del codice usa l'insieme standard di regole di ESLint.
-- Revisione dopo la verifica: due attività nuove (T13, T14), quindi 14 in tutto, oltre il limite di 12 per una schermata: sono correzioni piccole e separate, chieste da te, e non toccano le attività già fatte.
-- Il progetto non ha un controllo dei tipi (è JavaScript semplice): le regole del kit lo prevedono solo dove serve, e non è nei controlli del profilo.
+- 12 tasks, one at a time: tool setup, the calculations, saving, the style, then the parts of the page (people, expenses, result, reset) and a final check.
+- Each task starts with its tests and ends only when `npm run check` is fully green. After each one I stop and show you the result.
+- One moment for you: task 6 (page style), where you look at the page and say whether colours and sizes suit you. Checks on a real phone and with a screen reader stay for the final verification.
+- My decisions: in tests, automatic checks do not retry (so a flaky test cannot pass silently), and the code style check uses ESLint's standard rule set.
+- Review after verification: two new tasks (T13, T14), so 14 in all, above the limit of 12 per screen. They are small, separate corrections, requested by you, and they do not touch the tasks already done.
+- The project has no type check (it is plain JavaScript): the kit asks for one only where it is needed, and it is not in the profile's checks.
 
 ## Legend
 - `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (add a note)
@@ -86,9 +86,9 @@
   - **Covers:** R7-R12 (UI), R23 (expenses), R24, R25 (descriptions), R27 (no expenses), R30 · AC8, AC11 (e2e), AC16 (e2e), AC30 (expense part), AC31, AC32 (descriptions), AC34 (no expenses), AC37 (e2e), AC12 (display only: the expense shows with its values)
   - **Depends on:** T3, T7
   - **Files / areas:** `src/ui/expense-panel.js`, `src/ui/expenses.js`, `tests/e2e/expense-add.spec.js`
-  - **Tests:** e2e in both browsers: the AC8 flow; no sharer, no payer, bad amount and bad description each rejected with their message and values kept; all people ticked at first, payer not chosen; 501st expense rejected (prepared record); double tap on "Salva" gives one expense and no error; description with markup shown literally; focus moves into the panel and returns; Escape and "Annulla" close; axe on the panel.
+  - **Tests:** e2e in both browsers: the AC8 flow; no sharer, no payer, bad amount and bad description each rejected with their message and values kept; all people ticked at first, payer not chosen; 501st expense rejected (prepared record); double tap on "Save" gives one expense and no error; description with markup shown literally; focus moves into the panel and returns; Escape and "Cancel" close; axe on the panel.
   - **Done when:** all pass; `npm run check` passes.
-  - **Note:** the panel is a native dialog (focus trap and Escape come from the browser; focus is given back explicitly because Safari does not focus clicked buttons); expense rows are plain rows until T9 makes them open the panel; "Spesa salvata" is announced; adds the panel component to `project/design-system.md`.
+  - **Note:** the panel is a native dialog (focus trap and Escape come from the browser; focus is given back explicitly because Safari does not focus clicked buttons); expense rows are plain rows until T9 makes them open the panel; "Expense saved" is announced; adds the panel component to `project/design-system.md`.
 
 ### US3 - Fix a mistake
 - [x] **T9** Edit and delete an expense
@@ -104,8 +104,8 @@
   - **Covers:** R15, R16, R17, R18, R27 (result) · AC21, AC22, AC23, AC24 (e2e part), AC25
   - **Depends on:** T4, T9
   - **Files / areas:** `src/ui/result.js`, `tests/e2e/result.spec.js`
-  - **Tests:** e2e: the AC21 and AC22 examples shown with the right wording ("deve ricevere", "deve dare", "è in pari", the payment rows), the "all even" message, an update after every add, edit, delete and person removal without reload; the result is a polite live region; axe.
-  - **Note:** with no people the area shows only "Tutti i conti sono pari."; a person at zero shows "è in pari" with no sign; the tap shield of T9 now swallows only the second tap of a double tap (`event.detail`), so a quick new tap on the same spot is not lost.
+  - **Tests:** e2e: the AC21 and AC22 examples shown with the right wording ("is owed", "owes", "is even", the payment rows), the "all even" message, an update after every add, edit, delete and person removal without reload; the result is a polite live region; axe.
+  - **Note:** with no people the area shows only "Everyone is even."; a person at zero shows "is even" with no sign; the tap shield of T9 now swallows only the second tap of a double tap (`event.detail`), so a quick new tap on the same spot is not lost.
 
 ### US5 - Keep and clear the data
 - [x] **T11** Notices, reset and reopening
@@ -132,7 +132,7 @@
   - **Covers:** R20 · AC27
   - **Depends on:** T11; design change CR1 (accepted 2026-12-02)
   - **Files / areas:** `tests/e2e/persistence.spec.js` (first: the test "using the page without answering replaces the unreadable data" becomes the opposite), `src/main.js`, `src/ui/people.js`, `src/ui/expenses.js`
-  - **Tests:** e2e in both browsers: with unreadable stored data, the name field, "Aggiungi" and "Aggiungi spesa" are not offered while the notice is shown; after a reload the stored text is still the unreadable one; after "Ricomincia da zero" and confirmation the page is empty and works; without confirmation nothing changes; axe on the notice state.
+  - **Tests:** e2e in both browsers: with unreadable stored data, the name field, "Add" and "Add expense" are not offered while the notice is shown; after a reload the stored text is still the unreadable one; after "Start again" and confirmation the page is empty and works; without confirmation nothing changes; axe on the notice state.
   - **Done when:** all pass and the new test fails against the current code; `npm run check` passes.
   - **Note:** the form of the people area and the add-expense button are hidden while the notice is shown; the old test "using the page without answering replaces the data" was turned into its opposite.
 
@@ -149,7 +149,7 @@
 - Tools' default settings that could weaken a gate, listed for the human: ESLint uses its standard recommended rule set (no stricter rules); Playwright runs with no automatic retries, so an unstable test fails instead of passing on a second try; no type checker exists (plain JavaScript). Change any of these by asking.
 
 ## Change requests
-- **CR1 (design, for T13):** in `design.md`, the row "Notice: unreadable data" adds: while the notice is shown, the name field, "Aggiungi" and "Aggiungi spesa" are not offered; the only way on is "Ricomincia da zero" with confirmation. Impact: one row of the design; spec unchanged (R20 already says to offer starting empty). Accepted by the human on 2026-12-02 and applied to `design.md`.
+- **CR1 (design, for T13):** in `design.md`, the row "Notice: unreadable data" adds: while the notice is shown, the name field, "Add" and "Add expense" are not offered; the only way on is "Start again" with confirmation. Impact: one row of the design; spec unchanged (R20 already says to offer starting empty). Accepted by the human on 2026-12-02 and applied to `design.md`.
 
 ## Open questions
 (none)
