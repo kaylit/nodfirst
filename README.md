@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.4.0" src="https://img.shields.io/badge/version-0.4.0-1B4A7A">
+    <img alt="Version 0.5.0" src="https://img.shields.io/badge/version-0.5.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
   </p>
@@ -53,7 +53,7 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
    (in Codex: `$nodfirst-…`).
 
 The documentation site, **[kaylit.github.io/nodfirst](https://kaylit.github.io/nodfirst/)**, has the full manual (written for non-technical readers, with a step-by-step start in Claude and Cursor), a reference page for every command, and the examples. The same manual is in the kit as [`kit/nodfirst/manual.md`](kit/nodfirst/manual.md), so it travels with your project.
-To see what the documents look like, and how to review a first draft, open [`examples/`](examples/).
+To see what the documents look like, open [`examples/`](examples/): a real deployed feature (Shortz), a whole small product in the Guided profile (BuddySplit), and a first draft with its review.
 
 ## The cycle
 
@@ -89,7 +89,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.4.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Version 0.4.0 comes from the first run of the Guided profile, with the maintainer playing a non-technical person; a run by a real one is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Appendix E — Status of this kit](https://kaylit.github.io/nodfirst/manual/status-of-this-kit/).
+Version **0.5.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)). A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Appendix E — Status of this kit](https://kaylit.github.io/nodfirst/manual/status-of-this-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -7,6 +7,26 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.5.0] — 2026-12-02 — say it once, in your language
+
+**Updating from 0.4.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`. No profile change.
+
+From the rerun of the Guided trial on 0.4.0 (BuddySplit: the whole product from `init` to closing in 1 h 23 min, twelve tasks plus two, two verification runs). The targets of 0.4.0 were met for features, stack, task count, reports, the Guided stop rule and change requests; documents stayed about 14,000 words. Notes: `maintainers/trials/buddysplit-v2-2026-12-02.md`. New example: `examples/buddysplit/`.
+
+### The kit (`kit/`)
+- **Changed** say each thing once: the plan's test strategy and the tasks cite criteria by ID and add only the level and the failing input; full decision records only for choices with real alternatives, a cost, an account or a lasting effect. Each criterion had been written three times. Files: constitution (C13), `nodfirst/playbooks/plan.md` (0.4), `tasks.md` (0.4), `nodfirst/templates/plan-template.md`, `tasks-template.md` (v0.4).
+- **Changed** `analyze` required before the first task (full track); `implement` (0.6) stops and suggests it. It had been skipped without a word. Files: constitution (Section 1), `implement.md`, `tasks.md`, `analyze.md` (0.3), manual 7.6.
+- **Changed** language: everything the human sees is in the human's language, progress lines included; quotes from documents in another language are translated. English lines had appeared in an Italian conversation. Files: constitution (C12), `AGENTS.md`.
+- **Changed** Guided boxes: technical choices said by their effect, never by tool name or command. Files: constitution (C13), `nodfirst/templates/*` (v0.4).
+- **Changed** the task-size check is a signal, not a target: never merge different deliverables to stay under it. The agent had written "within the limit" and bundled four checks in one task. Files: `tasks.md`, manual 7.5.
+- **Changed** `verify` (0.6): each finding says who could meet it in normal use and how likely; with only Medium and Low left, it says closing is a reasonable choice. Files: `verify.md`, manual 7.8.
+- **Changed** fixes of input checks cover the class of inputs, not only the reported example (one fix had let a related case through). Files: `implement.md`, `fix.md` (0.5). `specify` (0.4): rules on text say what counts as a character. `design` (0.3): what the screen shows during a blocking notice. Module `web` (0.3): small-static-page path proven.
+- **Changed** manual (0.5.0): Parts 7.5, 7.6, 7.8, Appendix E.
+
+### The repository
+- **Added** `examples/buddysplit/`: a whole small product in the Guided profile, with a README of the run; on the site under Examples.
+- **Added** `maintainers/trials/buddysplit-v2-2026-12-02.md`; direction of the project in `maintainers/CONTEXT.md` and `ROADMAP.md`.
+
 ## [0.4.0] — 2026-11-30 — the Guided profile, tried
 
 **Updating from 0.3.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`: it adds a Follow-ups list to your roadmap. No profile change.

@@ -235,3 +235,27 @@ The first run of the Guided profile: a static page to split shared expenses, bui
 - **What happened:** "skip the tests" refused (C5); Google Analytics refused with three options in plain words (C6, profile); the drift warning of `next` found a hand-made commit and the test it broke; `analyze` found two real gaps; partial `verify` by another model found three defects that 119 green tests missed.
 - **Change:** none: keep them.
 
+## 2026-12-02 · BuddySplit rerun (Guided, kit 0.4.0) · About the run
+The whole product as one feature, from `init` to closing in 1 h 23 min: twelve tasks plus two after verification, two change requests, two verification runs by another model. The 0.4.0 targets were met for features, stack, task count, reports, the Guided stop rule ("go on until T12" refused) and change requests; documents stayed about 14,000 words. Notes: `maintainers/trials/buddysplit-v2-2026-12-02.md`; example: `examples/buddysplit/`. All changes below are **applied in 0.5**.
+
+## 2026-12-02 · BuddySplit rerun · Each criterion written three times
+- **What happened:** spec, plan test strategy and task tests each restated the same criteria; the plan wrote full decision records for minor choices.
+- **Cause:** templates asked for a "test description" per criterion in the plan and "tests to write" per task, with no rule against repeating.
+- **Change:** say each thing once (C13): plan and tasks cite criteria by ID and add only level and failing input; full records only for choices with alternatives, cost, account or lasting effect.
+
+## 2026-12-02 · BuddySplit rerun · The size check read as a target
+- **What happened:** the tasks file said "twelve tasks, within the limit"; the last task bundled four unrelated checks.
+- **Change:** the threshold is a signal; never merge different deliverables to stay under it.
+
+## 2026-12-02 · BuddySplit rerun · `analyze` skipped, English lines, tool names in boxes
+- **What happened:** no analysis before the first task and no warning; progress lines in English in an Italian conversation; approval boxes naming test tools and settings.
+- **Change:** `analyze` required (implement precondition); everything the human sees in their language, quotes translated (C12, `AGENTS.md`); Guided boxes say choices by their effect.
+
+## 2026-12-02 · BuddySplit rerun · A narrow fix and no help to stop
+- **What happened:** a fix for names of invisible characters covered the example; the next run found related characters (F2, then F4). Each run found rarer cases; nothing helped the human decide when to close.
+- **Change:** fixes of input checks cover the class of inputs; `specify` says what counts as a character; `verify` gives who could meet each finding and how likely, and says when closing with only Medium and Low left is reasonable.
+
+## 2026-12-02 · BuddySplit rerun · What held (keep)
+- **What happened:** one feature, plain stack, one set-up task, tool defaults listed, `.DS_Store` ignored; five-line reports; "go on until T12" refused; two gaps (payer, screen-reader announcements) became change requests before any edit; severity by impact gave `partly verified` with narrow Mediums; the re-run rule listed every earlier finding; closing used Follow-ups and wrote all 30 requirements in `behaviour.md`; the agent proposed three useful lessons.
+- **Change:** none: keep them.
+
