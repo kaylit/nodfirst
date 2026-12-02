@@ -205,6 +205,19 @@ def plan_urls():
         "examples/shortz/specs/001-shorten-redirect-manage-by-token/verification.md": "/examples/shortz/verification/",
         "examples/shortz/specs/001-shorten-redirect-manage-by-token/verification-prep.md": "/examples/shortz/verification-prep/",
         "examples/shortz/specs/001-shorten-redirect-manage-by-token/keyboard-check.md": "/examples/shortz/keyboard-check/",
+        "examples/buddysplit": "/examples/buddysplit/",
+        "examples/buddysplit/README.md": "/examples/buddysplit/",
+        "examples/buddysplit/project/profile.md": "/examples/buddysplit/profile/",
+        "examples/buddysplit/project/roadmap.md": "/examples/buddysplit/roadmap/",
+        "examples/buddysplit/project/behaviour.md": "/examples/buddysplit/behaviour/",
+        "examples/buddysplit/project/lessons.md": "/examples/buddysplit/lessons/",
+        "examples/buddysplit/project/design-system.md": "/examples/buddysplit/design-system/",
+        "examples/buddysplit/specs/001-split-expenses/spec.md": "/examples/buddysplit/spec/",
+        "examples/buddysplit/specs/001-split-expenses/design.md": "/examples/buddysplit/design/",
+        "examples/buddysplit/specs/001-split-expenses/plan.md": "/examples/buddysplit/plan/",
+        "examples/buddysplit/specs/001-split-expenses/tasks.md": "/examples/buddysplit/tasks/",
+        "examples/buddysplit/specs/001-split-expenses/verification.md": "/examples/buddysplit/verification/",
+        "examples/buddysplit/specs/001-split-expenses/manual-checks.md": "/examples/buddysplit/manual-checks/",
         "examples/book-club": "/examples/book-club/",
         "examples/book-club/README.md": "/examples/book-club/",
         "examples/book-club/review.md": "/examples/book-club/review/",
@@ -233,7 +246,7 @@ def home():
     links = (
         "\n## Where to go next\n\n"
         f"- New here? Read [The idea in five minutes]({BASE}/manual/the-idea-in-five-minutes/), then [Starting]({BASE}/manual/starting/).\n"
-        f"- See a [real feature from start to finish]({BASE}/examples/shortz/), or [a first draft and its review]({BASE}/examples/book-club/).\n"
+        f"- See a [real feature from start to finish]({BASE}/examples/shortz/), [a whole small product in the Guided profile]({BASE}/examples/buddysplit/), or [a first draft and its review]({BASE}/examples/book-club/).\n"
         f"- Keep [the cycle on one page]({BASE}/manual/the-cycle-on-one-page/) at hand.\n"
         f"- Look up a [command]({BASE}/reference/playbooks/) or the [rules]({BASE}/reference/constitution/).\n"
         f"- Compare with [GitHub Spec Kit]({BASE}/compare/).\n"
@@ -359,8 +372,25 @@ def examples():
     ]
     for i, (src, url, title) in enumerate(shortz, 1):
         write_page(url, rewrite_links(read(src), src), title=title, parent="Shortz (real run)", grand_parent="Examples", nav_order=i)
+    write_page("/examples/buddysplit/", rewrite_links(read("examples/buddysplit/README.md"), "examples/buddysplit/README.md"),
+               title="BuddySplit (Guided run)", parent="Examples", nav_order=2, has_children=True)
+    buddy = [
+        ("examples/buddysplit/project/profile.md", "/examples/buddysplit/profile/", "Profile"),
+        ("examples/buddysplit/project/roadmap.md", "/examples/buddysplit/roadmap/", "Roadmap"),
+        ("examples/buddysplit/specs/001-split-expenses/spec.md", "/examples/buddysplit/spec/", "Spec 001"),
+        ("examples/buddysplit/specs/001-split-expenses/design.md", "/examples/buddysplit/design/", "Design 001"),
+        ("examples/buddysplit/specs/001-split-expenses/plan.md", "/examples/buddysplit/plan/", "Plan 001"),
+        ("examples/buddysplit/specs/001-split-expenses/tasks.md", "/examples/buddysplit/tasks/", "Tasks 001"),
+        ("examples/buddysplit/specs/001-split-expenses/verification.md", "/examples/buddysplit/verification/", "Verification 001"),
+        ("examples/buddysplit/specs/001-split-expenses/manual-checks.md", "/examples/buddysplit/manual-checks/", "Manual checks"),
+        ("examples/buddysplit/project/behaviour.md", "/examples/buddysplit/behaviour/", "What the product does"),
+        ("examples/buddysplit/project/design-system.md", "/examples/buddysplit/design-system/", "Design system"),
+        ("examples/buddysplit/project/lessons.md", "/examples/buddysplit/lessons/", "Lessons"),
+    ]
+    for i, (src, url, title) in enumerate(buddy, 1):
+        write_page(url, rewrite_links(read(src), src), title=title, parent="BuddySplit (Guided run)", grand_parent="Examples", nav_order=i)
     write_page("/examples/book-club/", rewrite_links(read("examples/book-club/README.md"), "examples/book-club/README.md"),
-               title="Book club", parent="Examples", nav_order=2, has_children=True)
+               title="Book club", parent="Examples", nav_order=3, has_children=True)
     items = [
         ("examples/book-club/project/profile.md", "/examples/book-club/profile/", "Profile (draft)"),
         ("examples/book-club/project/roadmap.md", "/examples/book-club/roadmap/", "Roadmap (draft)"),
