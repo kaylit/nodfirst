@@ -9,11 +9,20 @@ Status: `[ ]` to do · `[~]` in progress · `[x]` done.
 - [ ] A team uses the Team profile on one feature, with approvals by role and a pull request.
 - [ ] All playbooks and modules marked "not yet proven" have been used once, or are removed.
 
+## Direction (decided 2026-12-02; reasons in `maintainers/CONTEXT.md`)
+Validate first, then build, in this order:
+- [~] **Validate:** rerun BuddySplit with 0.4.0 (does size follow the product?) *— done 2026-12-02: yes for features, stack and tasks; documents still about 14,000 words; fixes in 0.5.0* — and one real non-technical person on an idea of their own, trying the guided acceptance check by hand. Build the moves below only if they confirm the direction.
+- [ ] **1. Guided acceptance check ("Try it yourself").** At the end of `verify`, turn the acceptance criteria into plain steps the human runs on the real product ("open the page, type Anna twice, you should see…"), marked yes or no; a "no" becomes a fix. Grows from today's "Needs a human"; becomes the central moment of a feature.
+- [ ] **2. Fewer documents, more questions.** The spec becomes the record of the interview; the box is the only part the human must read. Measure and publish lines of Markdown per line of code.
+- [ ] **3. Proportion by default.** One question at the start of each request routes to `fix`, a short cycle or the full cycle; approvals stay where the human can judge (what, costs and data, result). Answers the remarks heard so far: a minimal feature split into too many tasks; time spent managing approvals.
+- [ ] **4. Life after v1.** A plain-language phase to put the product online and keep it running: accounts and who owns them, monthly cost, where the data is and how to restore it, what to do when it breaks, how to update. `behaviour.md` is the start of the product's handbook.
+- [ ] **5. Measured honesty.** For each version, a public sheet per real run: time, approvals, lines of documents and code, defects found by `verify` that tests missed.
+
 ## Next
 - [~] **Turn the Shortz lessons into kit changes,** one at a time (`examples/shortz/README.md`, "What this run taught the kit"); record them in `maintainers/lessons-origin.md`. *Lessons 1–4 in 0.2.0 (3 partly); the `AGENTS.md` part of 5 in [Unreleased]; the rest of 5 (narrow skeletons) and 6 (fix skipped) wait for a second project.*
 - [~] **First real project with NodFirst 0.1:** run `init` to `verify`; check the working profile, Git checkpoints and command files in at least two tools. *Done once (Shortz, Solo, Cursor; `examples/shortz/`); a second tool still to try.*
 - [~] **Manual test with a non-technical reader:** record where they get stuck; fix the manual. *Simulated once by the maintainer (BuddySplit, 0.4.0); a real non-technical person still to do.*
-- [ ] **Rerun BuddySplit with 0.4.0** as a short example for `examples/`: one feature, English specs, light stack; compare with the targets in `maintainers/trials/buddysplit-2026-11-30.md`.
+- [x] **Rerun BuddySplit with 0.4.0** as a short example for `examples/`: one feature, English specs, light stack; compare with the targets in `maintainers/trials/buddysplit-2026-11-30.md`.
 - [ ] **Try `adopt`** on an existing code base.
 - [~] **Try `verify` with a different model** from the one that implemented; compare its findings with a human review. *Three runs on Shortz (Grok 4.7 High after Cursor Auto); human review comparison still to do.*
 - [ ] **Try `clarify`, `design`, `design-system` and `specify` Mode C** on a real feature, with images and a design-tool file. *`design` used on Shortz.*
@@ -30,6 +39,7 @@ Status: `[ ]` to do · `[~]` in progress · `[x]` done.
 - [ ] Manual in other languages (decision so far: English only).
 
 ## Done
+- [x] 0.5.0: from the BuddySplit rerun: say each thing once in plan and tasks, `analyze` required, everything in the human's language, Guided boxes by effect, task size as a signal, likelihood and when-to-close in `verify`, class-of-input fixes; BuddySplit example.
 - [x] 0.4.0: from the first Guided trial: five-line reports, Guided stop rule, change requests before edits, plain-word boxes in the conversation language, English specs by default, lightest stack and grouped tasks, severity by impact, closing with open tasks, Follow-ups.
 - [x] 0.3.0: "What you are approving" box, `project/behaviour.md`, drift warning in `next`, lighter `tasks.md`, `design.md` in `implement`; tool and `AGENTS.md` decisions from Shortz.
 - [x] 0.2.1: light track end to end (how a fix finishes, `verify` on a light fix), `CHANGES.md` for `init update`; first real use of `fix`, `init update` and closing.

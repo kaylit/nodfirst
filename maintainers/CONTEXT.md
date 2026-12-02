@@ -6,6 +6,14 @@ Read this first, then `README.md` (this folder), `../ROADMAP.md` and `../CHANGEL
 ## What NodFirst is
 A Spec-Driven Development kit that works with any AI coding agent: a constitution (core rules and working profiles), playbooks (one per phase), templates, modules (rules by kind of project), command files for coding tools, and a manual. The human decides and approves; the agent writes, checks, reports and stops at every gate.
 
+## Direction (decided with the author, 2026-12-02)
+**NodFirst is the method for people who cannot read the code but must be able to trust what the agent built.** The product is trust, not specs: documents are a means; what counts is the answer to three questions a non-technical person asks: *did it build what I wanted? does it work? what happens when it breaks?*
+- **Why this place:** among developer kits the field is taken (Spec Kit: ecosystem and integrations; OpenSpec: the light, tool-agnostic option; Kiro: the integrated IDE). Most people who build with AI agents are not developers, and they hit a wall on bugs, security and maintenance after the first 80%. Evidence so far (late 2026) does not show that spec documents alone reduce defects; executable checks, criteria that become tests, interviews before building and verification by a person do. NodFirst's own runs agree: independent `verify` found what green tests missed (Shortz, BuddySplit); volume of documents was the weak point.
+- **Second audience:** the freelancer or small agency building for a non-technical client: the approval box and the guided acceptance check become the contract with the client.
+- **Do not:** compete on integrations, extensions, a CLI or an IDE; add phases or documents (every change should reduce what the human reads); claim that specs reduce defects (claim verification).
+- **Main risk:** non-technical people may prefer integrated app builders that add approvals and version restore. Validate with real non-technical users before building the direction out.
+- Moves and order: `ROADMAP.md`, section "Direction".
+
 ## Who it is for
 Three working profiles: **Guided** (people who do not write code), **Solo** (a developer alone), **Team** (several people with review). It must be replicable, clear and short: one-line prompts or commands, rules live in the playbooks ("Context to read"), examples help.
 
