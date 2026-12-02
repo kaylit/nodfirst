@@ -1,6 +1,6 @@
 # Playbook: Plan
 
-**Version:** 0.3 (lightest-first and grouped Guided choices new in 0.3; tested on four projects, including a change request after verification)
+**Version:** 0.4 (say-once and short decision records new in 0.4; lightest-first used once; tested on five projects, including a change request after verification)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`.
@@ -28,14 +28,14 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - **Lightest first.** The first option is the simplest that meets the spec and the quality gates (for a small static page: plain HTML, CSS and a script, or one build tool); a framework or extra tool needs a reason tied to a requirement.
    - **Guided profile:** group the choices the human cannot judge (language version, framework, test tools) into one proposal, one line of reason each, approved together; ask separately only for choices with a cost, an account, or an effect users will see.
    - Order decisions by dependency. Wait for the human's decision. Never choose on their behalf (C3).
-   - Record each decision as context, options, decision, consequences (C10). Give an example of use from the caller's side when the decision shapes a public interface.
+   - Record each decision as context, options, decision, consequences (C10) **when it had real alternatives, a cost, an account or a lasting effect**; any other choice takes one line (choice and reason). Give an example of use from the caller's side when the decision shapes a public interface.
    - Pin container image tags and tool versions; never `latest`.
    **Security checks for every mechanism:** apply the active modules' checklists (for web: client-controlled values, who can read and write each client-side mechanism, cookie lifetime and attributes, keyed hashes for low-entropy identifiers, library defaults, counters and windows).
    - The constitution check lists **every** rule and states compliance. Keep the template's text for the C2 row; never write the approval status of the plan.
 3. **Write `plan.md`** from the template:
    - Map every handoff item to a mechanism or an open question.
    - Security and privacy: for each point of the spec, the mechanism and how it is tested.
-   - **Test strategy:** every criterion gets a level and a description naming the inputs that would make the test fail. Name the test infrastructure (runner, fixtures, services) and where it comes from.
+   - **Test strategy:** every criterion gets a level and the input that would make the test fail, cited by its ID; do not restate the criterion (C13, say each thing once). Name the test infrastructure (runner, fixtures, services) and where it comes from.
    - Interfaces cite the requirement IDs. Dependencies are justified (C8).
    - User-facing texts the plan fixes (messages, labels) are proposed in a table and approved before the plan is approved.
    - **Technical context lists the tools and runtimes** needed on the machine, each with its verification command.

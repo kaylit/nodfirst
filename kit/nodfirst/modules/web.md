@@ -1,8 +1,8 @@
 # Module: Web application
 
-> **PARTLY PROVEN.** Used on two real projects and one trial: the first up to its first implement tasks, the second (Shortz, 2026-11-26) from `init` to `verify` and deployment, the trial (BuddySplit, a static page, 2026-11-30) up to a partial `verify` and closing. The items under "Not yet proven" have never been used: `init` says so and asks for confirmation.
+> **PARTLY PROVEN.** Used on two real projects and one trial: the first up to its first implement tasks, the second (Shortz, 2026-11-26) from `init` to `verify` and deployment, the trial (BuddySplit, a static page) twice: up to a partial `verify` (2026-11-30), then from `init` to closing with the whole product (2026-12-02). The items under "Not yet proven" have never been used: `init` says so and asks for confirmation.
 
-**Version:** 0.2
+**Version:** 0.3
 **Scope:** projects with a browser UI: websites, web apps, installable web apps (PWA), with or without a server side (sign-in, stored data, hosting). Framework-neutral: server-rendered, single-page or mixed.
 **State:** partly proven on two real projects (see the end). Rules not tied to them are written from standard practice and marked *not yet proven* in the final section.
 
@@ -47,5 +47,6 @@ Rendering model, database and hosting, ORM, authentication, UI component library
 ## Proven and not yet proven
 - **Proven (first project, partly):** spec with security and privacy section, plan with the handoff list and the security checklist (five review rounds), tasks with dependencies and human-action marking, analysis, and the first implement tasks (scaffolding, text catalogue, test runner).
 - **Proven (Shortz, one feature end to end):** end-to-end tests of the critical flows, automated accessibility checks, tasks that need human action in consoles (database account, hosting, secrets), database-backed tests, the design phase, performance targets (W8), security headers and pinned, audited dependencies (W9), error pages (W10), forms (W11). `verify` found real gaps against W3 (reduced motion), W4 (time zone) and W9 (a loose content-security policy): the rules caught them; see `examples/shortz/` in the NodFirst repository.
+- **Proven (BuddySplit rerun, 2026-12-02, fourteen tasks):** the small-static-page path (plain HTML, CSS and JavaScript, no build, Node's test runner), a strict content policy with no network requests, storage validated in full on load.
 - **Proven (BuddySplit trial, static page, sixteen tasks):** W7 with two engines in the gate (Chromium and WebKit; Firefox recorded as an exception because the test tool's Firefox did not start on the machine), a design system created inside a task, storage in the browser only, try-to-break inputs on stored data.
 - **Not yet proven:** W7 with all three engine families in the gate, a keyboard and screen-reader pass done by a person, offline and installable behaviour (W6), the design system (`design-system` playbook), right-to-left and translated layouts (W4).

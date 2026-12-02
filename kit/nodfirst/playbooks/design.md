@@ -1,6 +1,6 @@
 # Playbook: Design
 
-**Version:** 0.2 (summary box new in 0.2; used on one project, one feature; not yet with images or a design-tool file)
+**Version:** 0.3 (blocking-notice check new in 0.3; used on two projects, one feature each; not yet with images or a design-tool file)
 **Purpose:** for a feature with a user interface, describe what users see and do: flows, screens, states, components, copy, and accessibility. The human may provide a written description, images, links to design tools (for example Figma), or any mix.
 **Prompt:** `/nodfirst-design` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
@@ -43,6 +43,7 @@ You are describing the interface, not building it. Follow `nodfirst/constitution
    - Messages do not leak what the spec says must not leak.
    - Touch targets, contrast and states comply with the constitution and the active modules.
    - Every item in "Sources" is used or explicitly set aside.
+   - For every notice that blocks part of the screen, the design says what the rest shows meanwhile (empty states, hidden forms, disabled actions).
 7. **Stop.** Show "What you are approving" first, then a summary, the **conflicts**, the **gaps**, and the list of **interpretations**. Ask for review. Do not start the plan.
 
 ## Do not

@@ -1,5 +1,5 @@
 <!--
-PLAN TEMPLATE v0.3 — copy to specs/NNN-feature-name/plan.md
+PLAN TEMPLATE v0.4 — copy to specs/NNN-feature-name/plan.md
 Rules:
 - The plan answers HOW. It may only start from a spec with status Approved.
 - Never contradict the spec. If the plan needs a different behavior, stop and change the spec first (C1).
@@ -15,7 +15,7 @@ Rules:
 - **Last updated:** YYYY-MM-DD
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section. The human may approve from this box alone. -->
+<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section, said by their effect ("a test that sometimes fails is not retried, so problems are not hidden"), never by tool name or command. The human may approve from this box alone. -->
 
 ## 1. Summary
 <!-- 3-5 sentences: the approach in plain words. -->
@@ -69,8 +69,8 @@ Rules:
 - 
 
 ## 8. Test strategy
-<!-- Map every acceptance criterion to a test level (C4, C5). -->
-| AC | Level (unit / integration / e2e / manual) | Test description |
+<!-- Map every acceptance criterion to a test level (C4, C5). Do not restate the criterion: cite its ID and add only the level and the input that would make the test fail (C13, say each thing once). -->
+| AC | Level (unit / integration / e2e / manual) | Fails if |
 |----|-------------------------------------------|------------------|
 | AC1 | | |
 

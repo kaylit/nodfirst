@@ -1,6 +1,6 @@
 # Playbook: Verify
 
-**Version:** 0.5 (severity by impact and closing with open tasks new in 0.5; used on two projects: four runs on full features, one partial, one on a light fix; closing used three times; re-run rule not yet proven)
+**Version:** 0.6 (likelihood line and when-to-close hint new in 0.6; severity by impact, closing with open tasks and the re-run rule used once; used on two projects and a rerun: six runs on full features, one partial, one on a light fix; closing used four times)
 **Purpose:** an independent check that the finished code does what the approved spec says, nothing more and nothing less, and respects the plan and the constitution (C14). It complements `analyze`, which checks the documents before the code exists.
 **Prompt:** `/nodfirst-verify` (or mention `nodfirst/playbooks/verify.md`), **in a new chat**, ideally with another model or another agent than the one that implemented the feature. To close the feature afterwards: `/nodfirst-verify close` followed by the findings you accept, each with a reason (any chat).
 **Output:** `specs/NNN-feature-name/verification.md` (the only file you may create or overwrite). Nothing else changes, except the lines named in "Closing the feature" when the human closes it.
@@ -43,10 +43,10 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
      - `partly verified`: no Critical or High finding, and some items under Needs a human are still open;
      - `verified`: no Critical or High finding, and nothing under Needs a human is open.
    - Table: requirement / criterion → status → code → test.
-   - Findings: ID, severity, kind, where, what is wrong, the smallest fix and where it belongs (a new task, a spec change request, a plan revision).
+   - Findings: ID, severity, kind, where, what is wrong, **who could meet it in normal use and how likely** (one line, everyday words), the smallest fix and where it belongs (a new task, a spec change request, a plan revision).
    - **Needs a human:** checks that could not be done from here, each as a checkbox line the human can follow (what to do, where, what counts as a pass). When the human reports a result, record it on the line (result, who, date, as given); a failed check becomes a finding of the next run.
    - On a re-run: the previous findings with their new state (step 7).
-9. **Stop.** Show the summary and the verdict. In the Guided profile, explain the verdict in everyday words. Do not fix anything: fixes become tasks appended to `tasks.md` by the `tasks` playbook (revision), or change requests, and then `verify` runs again; or the human closes the feature with the findings accepted (below).
+9. **Stop.** Show the summary and the verdict. In the Guided profile, explain the verdict in everyday words. **When only Medium and Low findings remain**, say in one line that closing with them accepted is a reasonable choice, and that each further run tends to find rarer cases; the human decides. Do not fix anything: fixes become tasks appended to `tasks.md` by the `tasks` playbook (revision), or change requests, and then `verify` runs again; or the human closes the feature with the findings accepted (below).
 
 ## Closing the feature (only when the human decides)
 After the verification, the human decides; you never do (C2). Either **fix** (the findings become tasks or change requests, then `verify` runs again) or **close**. Even a `verified` feature is finished only when the human closes it. The human closes with `/nodfirst-verify close …` or in words (for example "close feature 001, accept F3 and F7"). Closing does not need a new chat: it records a decision and checks nothing. Then:

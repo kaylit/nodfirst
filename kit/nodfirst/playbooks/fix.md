@@ -1,6 +1,6 @@
 # Playbook: Fix (light track)
 
-**Version:** 0.4 (used on one project, one security-relevant fix; `behaviour.md` update new in 0.3; five-line report new in 0.4)
+**Version:** 0.5 (used on one project, one security-relevant fix; `behaviour.md` update new in 0.3; five-line report new in 0.4; class-of-input fixes new in 0.5)
 **Purpose:** a bug fix, or a small change to one behaviour, without the full cycle (constitution, Section 1, light track).
 **Prompt:** `/nodfirst-fix` (or mention `nodfirst/playbooks/fix.md`) and, below it, what is wrong or what should change, in your own words.
 **Output:** `specs/NNN-short-name/spec.md` with `Track: Light`, a test, the change, and the records updated.
@@ -23,6 +23,7 @@ Follow `nodfirst/constitution.md`, especially C1, C2, C5 and C11.
    - Apply the edits to the existing spec, if any, and record the approval.
    - **Test first:** write the test that reproduces the bug or describes the change; run it and show it fails for the right reason (C5).
    - Make the smallest change that passes; run the single quality command (profile, Section 5).
+   - A fix of a check on input covers the class of inputs, not only the reported example, and its test names the class.
    - Report as `implement` does: at most five lines in the conversation (what works now, gates with the number of tests, what the human must do, deviations and interpretations); Before, tests added, files and each gate in the commit message, and on request.
 6. **Short verification:** re-read the criteria of the light spec against the code and the test, and list any other behaviour the change could affect, with the tests that cover it. Say whether the fix is **security-relevant** (it touches input validation, access checks, secrets, request metadata, logging of personal data, or an accepted security finding).
 7. **Stop.** When the human accepts the report:

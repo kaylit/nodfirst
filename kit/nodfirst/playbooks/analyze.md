@@ -1,6 +1,6 @@
 # Playbook: Analyze
 
-**Version:** 0.2 (language and size checks new in 0.2; tested on eight runs, four projects)
+**Version:** 0.3 (required before the first task from 0.3; language and size checks not yet used; tested on eight runs, four projects)
 **Purpose:** a read-only consistency check across constitution, spec, design (if any), plan and tasks, before implementation starts. It can be run again after any revision.
 **Prompt:** `/nodfirst-analyze` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.

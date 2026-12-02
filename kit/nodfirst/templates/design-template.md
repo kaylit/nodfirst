@@ -1,5 +1,5 @@
 <!--
-DESIGN TEMPLATE v0.3 — OPTIONAL. Copy to specs/NNN-feature-name/design.md only for features with a user interface.
+DESIGN TEMPLATE v0.4 — OPTIONAL. Copy to specs/NNN-feature-name/design.md only for features with a user interface.
 Rules:
 - Comes after Clarify and before Plan. It describes what users see and do, not how it is built.
 - Use the tokens and components of project/design-system.md. Do not invent new visual rules here; propose changes to the design system instead.
@@ -14,7 +14,7 @@ Rules:
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section. The human may approve from this box alone. -->
+<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section, said by their effect ("a test that sometimes fails is not retried, so problems are not hidden"), never by tool name or command. The human may approve from this box alone. -->
 
 ## 0. Sources
 <!-- Every item the human provided. Role: authoritative (follow it) | inspiration (borrow ideas). -->

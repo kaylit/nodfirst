@@ -1,5 +1,5 @@
 <!--
-TASKS TEMPLATE v0.3 — copy to specs/NNN-feature-name/tasks.md
+TASKS TEMPLATE v0.4 — copy to specs/NNN-feature-name/tasks.md
 Rules:
 - Derive tasks from the approved spec and plan. Do not add behavior that is not in the spec (C1, C3).
 - Each task is small: one coherent change that leaves the project building, linted, typed and tested (C9).
@@ -23,7 +23,7 @@ Rules:
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section. The human may approve from this box alone. -->
+<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section, said by their effect ("a test that sometimes fails is not retried, so problems are not hidden"), never by tool name or command. The human may approve from this box alone. -->
 
 ## Legend
 - `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (add a note)
@@ -38,7 +38,7 @@ Rules:
   - **Depends on:** —
   - **Requires human action:** <only if needed>
   - **Files / areas:** 
-  - **Tests:** <tests to write, with level>
+  - **Tests:** <AC IDs and level; only what the plan does not already say (for example the failing input chosen here)>
   - **Done when:** <observable result + quality gates pass>
 
 ## Phase 2 — Story slices

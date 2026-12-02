@@ -2,6 +2,15 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.5.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
+- **Profile and project files:** no change.
+- **`analyze` is required** before the first task of a full-track feature: `implement` stops and suggests it if `analysis.md` is missing or older than the last change to spec, plan or tasks. A feature already being implemented without one: run `/nodfirst-analyze` before the next task, or continue and say so at `verify`.
+- **Say each thing once:** the plan's test strategy and the tasks cite criteria by ID and add only the level and the failing input; a full decision record only for choices with real alternatives, a cost, an account or a lasting effect. Documents already approved stay as they are.
+- **Language:** everything the human sees is in the human's language, including progress lines; quotes from documents in another language are translated.
+- **Guided boxes:** technical choices said by their effect, never by tool name.
+- **Tasks:** the size check is a signal, not a target. **`verify`:** each finding says who could meet it and how likely; with only Medium and Low left, it says closing is a reasonable choice. **Fixes of input checks** cover the class of inputs. **`specify`:** rules on text say what counts as a character. **`design`:** what the screen shows during a blocking notice.
+
 ## 0.4.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
 - **Profile:** no change. The new default language of specs (English) applies to new projects only; yours keeps the language its profile names.

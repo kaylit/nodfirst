@@ -1,6 +1,6 @@
 # NodFirst constitution
 
-> Version: 0.3.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
+> Version: 0.4.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
 > Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent.
@@ -23,7 +23,7 @@ Phases, in order. Each phase produces a file and ends with **human approval**.
 4. **Design** *(optional, features with a UI)* → `specs/NNN-name/design.md`
 5. **Plan** → `specs/NNN-name/plan.md` (how: architecture, data, contracts, risks)
 6. **Tasks** → `specs/NNN-name/tasks.md` (small, ordered, verifiable)
-7. **Analyze** → `specs/NNN-name/analysis.md`: read-only consistency check of spec, plan, tasks and constitution
+7. **Analyze** → `specs/NNN-name/analysis.md`: read-only consistency check of spec, plan, tasks and constitution; required before the first task (full track)
 8. **Implement** → one task at a time
 9. **Verify** → `specs/NNN-name/verification.md`: an independent check of the finished code against spec, plan and constitution
 
@@ -100,10 +100,10 @@ Any significant technical choice is written as a short decision record in the pl
 When behaviour changes, the spec changes in the same change set, together with the plan sentences and tests that quote it. A spec that extends another lists its impact on that spec. Outdated specs are defects.
 
 **C12 – Language.**
-Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text follows the languages set in the profile. Specs and project documents are in English unless the profile names another language; a document's body is in one language only. "What you are approving" is written in the language of the conversation, so the human can approve whatever language the document is in. The agent talks to the human in the language the human uses.
+Framework files, identifiers in code and machine-readable values (error codes, enum values, field names) are in English. User-facing text follows the languages set in the profile. Specs and project documents are in English unless the profile names another language; a document's body is in one language only. "What you are approving" is written in the language of the conversation, so the human can approve whatever language the document is in. The agent talks to the human in the language the human uses: everything the human can see, including short progress lines between steps. When quoting a document written in another language, translate the quote; keep only IDs, file names and exact user-facing texts as they are.
 
 **C13 – Brevity.**
-Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. A report in the conversation is a summary of at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); technical choices take one line that points to the section where they are. A longer document is not a better one.
+Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`; do not repeat in one document what another already says, refer to it. A report in the conversation is a summary of at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every spec, design, plan and tasks file proposed for approval starts with **What you are approving**: at most five lines in everyday words, so the human can approve without reading the details. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); technical choices take one line that points to the section where they are, and each is said by its effect, not by a tool name ("a test that sometimes fails is not retried, so problems are not hidden", not "Playwright retries: 0"). **Say each thing once:** a later document cites an earlier one by ID and adds only what is new. A longer document is not a better one.
 
 **C14 – Independent verification.**
 The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution.

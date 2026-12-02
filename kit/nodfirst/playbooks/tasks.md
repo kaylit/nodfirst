@@ -1,6 +1,6 @@
 # Playbook: Tasks
 
-**Version:** 0.3 (grouping, size check and set-up defaults new in 0.3; tested on four projects, including a revision after verification)
+**Version:** 0.4 (size signal and say-once tests new in 0.4; grouping and set-up defaults used once; tested on five projects, including two revisions after verification)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
 **Prompt:** `/nodfirst-tasks` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`.
@@ -21,7 +21,7 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - **Phase 3: hardening** only for what the earlier tasks do not cover.
 2. **Shape each task:**
    - One coherent change that leaves the project building, linted, typed and tested (C9).
-   - **Tests first**, listed in the task (C5). The task's "done when" must be **provable inside the task**; it never relies on a later task to show that it works.
+   - **Tests first**, listed in the task (C5), by AC ID and level; do not restate the criterion or the plan's test description, add only what the task decides (C13). The task's "done when" must be **provable inside the task**; it never relies on a later task to show that it works.
    - Cites the R and AC it covers, the files or areas, and the quality gates in "done when".
    - **Depends on:** the tasks it needs, or "—". **Requires human action:** anything outside the repository (accounts, consoles, secrets, installing a runtime). The agent stops and asks; it never pretends.
    - **Versions:** exact pins, verified on the registry with the date; if a version is less than 7 days old, read its release notes and record the result in the task's notes.
@@ -35,9 +35,9 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - No task mixes more than one deliverable; nothing vague ("implement authentication").
    - Order respects dependencies, **tests included**: a test that needs a user, a page or an endpoint depends on the task that builds it (seeded data is fine until then, repeated with the real flow later). Test infrastructure comes before the first task that needs it. Anything created for one task but used by an earlier one is moved before its user.
    - Plain characters in the file, never HTML entities.
-   - **Size:** more than 12 tasks for a feature with one screen, or more than 20 for any feature, means merge or say why in "What you are approving".
+   - **Size signal, not a target:** more than 12 tasks for a feature with one screen, or more than 20 for any feature, means look again: merge tasks that split one deliverable, or say why in "What you are approving". Never merge different deliverables to stay under it, and never write "within the limit" as a reason: a hardening task with several unrelated checks is several tasks.
    - Nothing contradicts the plan or the spec; otherwise write a **change request** and stop. Report plan gaps the same way; never invent a mechanism.
-5. **Stop.** Show "What you are approving" first; then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
+5. **Stop.** Show "What you are approving" first (after approval, the next step is `/nodfirst-analyze`, required before the first task); then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
 
 ## Revising existing tasks
 Apply only the requested changes, keep untouched tasks identical, update dependencies and totals, re-check traceability (also when the spec's criteria changed, so test names and covers match the current text), and show two lists (changes and interpretations).

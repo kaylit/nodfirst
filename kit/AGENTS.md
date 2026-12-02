@@ -15,6 +15,7 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 - **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
 - **Reports (C13):** at most five lines in the conversation, including interpretations, open questions, and what was not done or not run; details go in the file or the commit, and into the conversation when the human asks. Never claim a check that did not run.
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
+- **Language (C12):** everything the human sees is in the human's language, including short progress lines between steps; translate quotes from documents written in another language (keep IDs, file names and exact user-facing texts).
 - **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
 

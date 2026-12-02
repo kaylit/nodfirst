@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.4.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.5.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
@@ -265,10 +265,10 @@ If you wrote the spec in your own format, clarify first asks you to run `specify
 
 ## 7.5 Tasks — the work in small pieces
 **What you type.** `/nodfirst-tasks`
-**Check.** Each task fits in one sentence; a feature with one screen needs about a dozen tasks (above 12, or above 20 for any feature, the agent must merge them or tell you why in the box); every acceptance criterion has a task that tests it (the agent shows this check in its report); tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed; the last task is a **final verification**.
+**Check.** Each task fits in one sentence; a feature with one screen usually needs about a dozen tasks. Above 12 (or 20 for any feature) the agent looks again and merges tasks that split one piece of work, or tells you why in the box. The number is a signal, not a target: a task that bundles unrelated checks to stay under it should be split; every acceptance criterion has a task that tests it (the agent shows this check in its report); tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed; the last task is a **final verification**.
 
 ## 7.6 Analyze — a second pair of eyes on the documents
-**What you type.** `/nodfirst-analyze`
+**What you type.** `/nodfirst-analyze`, after approving the tasks. **Required** before the first task: `implement` stops and asks for it if it is missing.
 **What happens.** A read-only check that spec, plan and tasks agree with each other and with the rules. It writes `analysis.md` with findings by severity: **Critical** (something unspecified or untested), **High** (a requirement not properly proven, or documents that contradict each other), lower levels for wording.
 **What you do.** Ask the agent to fix findings in the right file, then run analyze again. Start building only when no Critical or High finding is left, or you have accepted them knowingly.
 
@@ -289,7 +289,9 @@ If you wrote the spec in your own format, clarify first asks you to run `specify
 - *not verified*: at least one serious problem in the code (Critical or High: a security hole, lost data, missing behaviour, or people blocked, given a wrong result or misled about it);
 - *partly verified*: no serious problem found, but some checks only you can do are still open (they are in the list "Needs a human": tell the agent the result of each);
 - *verified*: no serious problem, and nothing left for you to check.
+Each problem says in one line who could meet it in normal use and how likely, so you can judge it without reading code.
 **What you do.** You decide. Either the problems become new tasks or spec changes and verify runs again, or you **close** the feature knowingly: you name each problem you accept, why, and what will be done about it later (`/nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature`). The agent writes your decision in the file, updates `project/behaviour.md` (what the product does today), puts each follow-up in the **Follow-ups** list of the roadmap, and never changes the verdict to fit it. The feature is finished when you close it, even when it is *verified*.
+**When to stop.** Each new run tends to find rarer cases. When only medium and minor problems are left, the agent says that closing with them accepted is a reasonable choice; you decide.
 **Stopping early.** You may verify before all tasks are done: the agent asks, and the verification says it is partial. If you then close the feature, the open tasks become follow-ups or a later feature, and `project/behaviour.md` lists only what was actually built.
 
 ---
@@ -545,15 +547,16 @@ docs/decisions/          decision records
 |---|---|
 | `init` interview and profile, `specify` (Modes A and B), `plan`, `tasks`, `analyze`, `implement` | proven on two projects before the first release, used on a third after it |
 | Working profile Solo, Git checkpoints, command files for Cursor | used on one real project |
-| `design`, `verify`, closing a feature after `verify` | used on one real project and one trial (closing three times, once after a partial verification) |
-| Working profile Guided, command files for Claude Code, `next` with its drift warning, "What you are approving" box, `project/behaviour.md` | used once, in a trial (the maintainer playing a non-technical person); not yet used by one |
+| `design`, `verify` (with its re-run rule), closing a feature after `verify` | used on one real project and two trial runs (closing four times, once after a partial verification) |
+| Working profile Guided, command files for Claude Code, `next` with its drift warning, "What you are approving" box, `project/behaviour.md` | used twice, in trial runs (the maintainer playing a non-technical person); not yet used by one |
 | Working profile Team, command files for other tools | new in 0.1, not yet used |
 | `fix`, `init update` | used once |
 | `adopt` | new, not yet used |
-| Five-line reports, change requests before edits, severity by impact in `verify`, grouped tasks with a size check, Follow-ups in the roadmap, lightest stack first | new in 0.4 (from the trial), not yet used |
+| Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
+| Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, class-of-input fixes | new in 0.5, not yet used |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
-| Module `web` | partly proven, on two projects and one trial |
+| Module `web` | partly proven, on two projects and two trial runs |
 | Module `backend` | used once, not yet reviewed line by line |
 | Modules `mobile`, `desktop` | written from standard practice, not yet used |
 | AI-feature module | not written |
