@@ -8,7 +8,7 @@
 - The page is made of a few simple files, without framework or server. Amounts are computed in whole cents, and the number of payments is the minimum possible.
 - Data stays in the browser; a page rule blocks every request outside and every external script.
 - Test tools with exact versions (Node, Playwright 1.65.1, axe-core, ESLint 10.15.0): free, no account needed. One command, `npm run check`, runs all the checks. They install in the project folder and the test browsers' folder, and do not touch the rest of the computer.
-- Restano a te due controlli che l'automatico non fa: provare la pagina su un telefono vero e un controllo con lettore dello schermo (vedi sezioni 8 e 11).
+- Two checks stay with you, because the automatic ones cannot do them: trying the page on a real phone, and a pass with a screen reader (see Sections 8 and 11).
 - Known risk: speed on the phone is only roughly measured on the computer. Where to publish is still to be decided (D2) and is not needed for this plan.
 
 ## 1. Summary

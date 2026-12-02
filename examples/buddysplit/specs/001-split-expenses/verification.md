@@ -73,7 +73,7 @@ From `specs/001-split-expenses/manual-checks.md`; record the result on each line
 - [ ] M1 iPhone (Safari): full flow (3 people, 2 expenses, edit, delete, result, reload, reset), one thumb, no sideways scroll, nothing cut off. Pass: all steps work.
 - [ ] M2 Android (Chrome): same steps as M1.
 - [ ] M3 Light and dark on the phone: text, notices and the panel readable in both.
-- [ ] M4 VoiceOver or TalkBack: every field and button read ("Remove Anna"), errors read, "Persona aggiunta", "Expense saved", "Spesa cancellata" heard, focus stays inside panel and questions.
+- [ ] M4 VoiceOver or TalkBack: every field and button read ("Remove Anna"), errors read, "Person added", "Expense saved", "Expense deleted" heard, focus stays inside panel and questions.
 - [ ] M5 Timing on a mid-range phone, normal mobile connection: usable (can type a name) in under 3 seconds.
 - [ ] M6 Largest text size on the phone: nothing lost, buttons readable.
 - [x] M7 Safari on a computer, keyboard only (Option+Tab for buttons): whole flow without mouse. **Result: ok** (Luca Lanzano, 2026-12-02)

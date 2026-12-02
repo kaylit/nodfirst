@@ -88,9 +88,9 @@ All strings live in the text catalogue (W4). Errors never repeat what the user t
 | people.name.label | Name | Field label |
 | people.add | Add | Button |
 | people.remove | Remove | Button on each person (accessible name adds the person's name) |
-| people.counter | {n} di 12 | Counter |
+| people.counter | {n} of 12 | Counter |
 | people.empty | No people yet. Add the first to start. | Empty state |
-| people.error.empty | Scrivi un nome. | R2 |
+| people.error.empty | Enter a name. | R2 |
 | people.error.tooLong | The name can have at most 30 characters. | R2 |
 | people.error.duplicate | There is already a person with this name. | R3 |
 | people.error.limit | You have reached the limit of 12 people. | R4 |
@@ -98,7 +98,7 @@ All strings live in the text catalogue (W4). Errors never repeat what the user t
 | expenses.title | Expenses | Area heading |
 | expenses.add | Add expense | Button |
 | expenses.paidBy | paid by {name} | Row |
-| expenses.counter | {n} di 500 | Counter |
+| expenses.counter | {n} of 500 | Counter |
 | expenses.empty | No expenses yet. Record the first. | Empty state |
 | expenses.needPeople | Add at least one person first. | Empty state, no people |
 | expenses.error.limit | You have reached the limit of 500 expenses. | R12 |
@@ -111,7 +111,7 @@ All strings live in the text catalogue (W4). Errors never repeat what the user t
 | panel.save | Save | Button |
 | panel.cancel | Cancel | Button |
 | panel.delete | Delete expense | Button, edit only |
-| panel.error.descEmpty | Scrivi una descrizione. | R8 |
+| panel.error.descEmpty | Enter a description. | R8 |
 | panel.error.descTooLong | The description can have at most 60 characters. | R8 |
 | panel.error.amountInvalid | Enter an amount above zero, with at most two decimals (for example 12.50). | R9 |
 | panel.error.amountTooBig | The amount can be at most 99,999.99 €. | R9 |
@@ -129,19 +129,19 @@ All strings live in the text catalogue (W4). Errors never repeat what the user t
 | reset.button | Reset all | R22 |
 | confirm.reset | Delete all people and all expenses? The data cannot be recovered. | R22 |
 | confirm.reset.yes | Reset | Button |
-| notice.corrupt | I dati salvati non si possono leggere. | R20 |
+| notice.corrupt | The saved data cannot be read. | R20 |
 | notice.corrupt.action | Start again | Button, then confirmation as in R22 |
 | notice.noStorage | The browser does not allow saving: data is lost if you close the page. | R21 |
-| status.personAdded | Persona aggiunta | Announcement (Section 6) |
-| status.personRemoved | Persona tolta | Announcement (Section 6) |
+| status.personAdded | Person added | Announcement (Section 6) |
+| status.personRemoved | Person removed | Announcement (Section 6) |
 | status.expenseSaved | Expense saved | Announcement (Section 6) |
-| status.expenseDeleted | Spesa cancellata | Announcement (Section 6) |
+| status.expenseDeleted | Expense deleted | Announcement (Section 6) |
 
 ## 6. Accessibility
 - **Order:** notices, People, Expenses, Result, Reset all; keyboard order follows the visual order; the page has landmarks and one heading per area, and a meaningful title.
 - **Labels:** every field has a visible label; buttons that repeat ("Remove", expense rows) have an accessible name that includes the person or expense.
 - **Errors:** next to the field, linked to it, and announced when they appear; focus moves to the first field with an error after a failed save.
-- **Dynamic changes:** after adding, removing, saving or deleting, a short status announcement ("Persona aggiunta", "Expense saved", "Spesa cancellata") and the result area is a live region that is updated politely, without moving focus.
+- **Dynamic changes:** after adding, removing, saving or deleting, a short status announcement ("Person added", "Expense saved", "Expense deleted") and the result area is a live region that is updated politely, without moving focus.
 - **Panel and dialogs:** focus moves inside when they open, stays inside while open, and returns to the element that opened them; Escape closes them (same as "Cancel").
 - **Colour:** the accent colour and the text meet the contrast of WCAG 2.2 AA; no meaning by colour alone (balances use words and signs; notices use text and icon).
 - **Targets:** at least 44×44 px for every control; text can grow to 200% without losing content; motion off under reduced motion (W3).

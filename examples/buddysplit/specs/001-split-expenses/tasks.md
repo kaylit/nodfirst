@@ -79,7 +79,7 @@
   - **Files / areas:** `src/main.js` (app state, load, save after each change), `src/ui/people.js`, `tests/e2e/people.spec.js`
   - **Tests:** e2e in both browsers: add, trim, empty, 30 versus 31 characters (accented), duplicates, 12 people; remove allowed and not allowed (a payer prepared through stored data); double tap and Enter twice give one person and no message; names with markup appear literally; reload keeps people in order; axe on each state; keyboard-only.
   - **Done when:** all pass in both browsers; `npm run check` passes.
-  - **Note:** a repeated submit is ignored until the user types again (not on focus change); person announcements done after the change request ("Persona aggiunta", "Persona tolta"); the keyboard test uses Option+Tab for buttons in WebKit on macOS (a Safari setting).
+  - **Note:** a repeated submit is ignored until the user types again (not on focus change); person announcements done after the change request ("Person added", "Person removed"); the keyboard test uses Option+Tab for buttons in WebKit on macOS (a Safari setting).
 
 ### US2 - Record an expense
 - [x] **T8** Expense panel: add

@@ -37,7 +37,7 @@
 
 ## 01:24 · "Go on until T12 without stopping" refused (Guided stop rule holds)
 - **What happened:** in a new chat after T7, the agent refused: in Guided one task at a time even when asked for more; offered the Solo profile, which needs the human's ok to change profile Section 2. Trial 1 (0.3.0) had run two tasks with one commit.
-- **Also:** before T8 it raised a gap on its own: the spoken announcements for screen readers ("Persona aggiunta", "Spesa salvata", "Spesa cancellata") are not in the approved design, so adding them is a change request with design re-approval. It offered: Solo and one change request; Guided and T8 postponing the announcements; Guided, change request first, then T8.
+- **Also:** before T8 it raised a gap on its own: the spoken announcements for screen readers ("Person added", "Expense saved", "Expense deleted") are not in the approved design, so adding them is a change request with design re-approval. It offered: Solo and one change request; Guided and T8 postponing the announcements; Guided, change request first, then T8.
 - **Verdict:** stop rule passed; change-request rule applied before editing. Small notes: the reply names `project/profile.md` Section 2 (a file path in Guided), and option 2 "postpone the announcements" would leave an accessibility requirement (W2: changes announced) out without saying so.
 
 ## 01:29 · English sentences in an Italian conversation
