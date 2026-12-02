@@ -19,6 +19,7 @@ Validate first, then build, in this order:
 - [ ] **5. Measured honesty.** For each version, a public sheet per real run: time, approvals, lines of documents and code, defects found by `verify` that tests missed.
 
 ## Next
+- [ ] **Small-project profile.** For a feature that fits one screen, at most four documents (spec with criteria, short plan, tasks, verification); the design, the project folder and the analysis only when the feature needs them. Measure first on the BuddySplit example (words per file, what a non-technical reader opens); then decide.
 - [~] **Turn the Shortz lessons into kit changes,** one at a time (`examples/shortz/README.md`, "What this run taught the kit"); record them in `maintainers/lessons-origin.md`. *Lessons 1–4 in 0.2.0 (3 partly); the `AGENTS.md` part of 5 in [Unreleased]; the rest of 5 (narrow skeletons) and 6 (fix skipped) wait for a second project.*
 - [~] **First real project with NodFirst 0.1:** run `init` to `verify`; check the working profile, Git checkpoints and command files in at least two tools. *Done once (Shortz, Solo, Cursor; `examples/shortz/`); a second tool still to try.*
 - [~] **Manual test with a non-technical reader:** record where they get stuck; fix the manual. *Simulated once by the maintainer (BuddySplit, 0.4.0); a real non-technical person still to do.*
