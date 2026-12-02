@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.5.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.6.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
@@ -464,7 +464,7 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 | Set up (once) | `/nodfirst-init <a few lines>`, or `/nodfirst-adopt` if the code exists | you recognise your project · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
 | Specify | `/nodfirst-specify <idea>` | the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
 | Clarify *(optional)* | `/nodfirst-clarify` | every doubt answered by you · nothing decided in your place |  |
-| Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · texts right · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
+| Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · each message says the right thing · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
 | Plan | `/nodfirst-plan` | the box "What you are approving" names every decision taken for you · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
 | Tasks | `/nodfirst-tasks` | the box "What you are approving" names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final verification last |  |
 | Analyze | `/nodfirst-analyze` | no Critical or High finding left, or accepted by you knowingly |  |
@@ -554,6 +554,7 @@ docs/decisions/          decision records
 | `adopt` | new, not yet used |
 | Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
 | Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, class-of-input fixes | new in 0.5, not yet used |
+| Grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design` | new in 0.6, tried once on rewritten documents (not on a run) |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |

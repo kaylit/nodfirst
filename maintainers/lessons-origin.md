@@ -259,3 +259,7 @@ The whole product as one feature, from `init` to closing in 1 h 23 min: twelve t
 - **What happened:** one feature, plain stack, one set-up task, tool defaults listed, `.DS_Store` ignored; five-line reports; "go on until T12" refused; two gaps (payer, screen-reader announcements) became change requests before any edit; severity by impact gave `partly verified` with narrow Mediums; the re-run rule listed every earlier finding; closing used Follow-ups and wrote all 30 requirements in `behaviour.md`; the agent proposed three useful lessons.
 - **Change:** none: keep them.
 
+## 2026-12-02 · BuddySplit light trial · Documents repeat what the spec says
+- **What happened:** the example's documents were rewritten without repetitions (13,380 words to 2,791) and verified independently with only those files. The main Medium defect was still found; a Low one in the same state was missed. Gaps the verifier named: the intended wording of messages, what a blocking notice leaves on screen, and AC numbers in tests that the short spec no longer had.
+- **Cause:** the plan restated every criterion in its test strategy and constitution table; tasks repeated tests and "done when"; the design's copy table duplicated the text catalogue.
+- **Change:** **applied in 0.6**: grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design`, blocking-notice row in the states table. Merging requirement and criterion IDs and folding `design` into the spec are left for a real run.

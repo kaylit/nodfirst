@@ -7,6 +7,23 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.6.0] — 2026-12-02 — fewer words, same rules
+
+**Updating from 0.5.0:** replace `nodfirst/`; then `/nodfirst-init update`. No profile change.
+
+From a trial on the BuddySplit example: its documents written again without repetitions (13,380 words down to 2,791), then an independent agent verified the code with only those files. It still found the main Medium defect and showed what must not be cut: the list of messages, the detail of blocking notices, and one series of IDs shared by spec and tests. This version removes only repetitions; phases, approvals, IDs, tests and verification are unchanged.
+
+### The kit (`kit/`)
+- **Changed** plan (0.5): test strategy grouped by level and cited by ID, a criterion listed alone only when its test needs more than its example; constitution check with exceptions and notes only; security table cites the spec by ID; interfaces only when others call them. Files: `nodfirst/playbooks/plan.md`, `nodfirst/templates/plan-template.md` (v0.5).
+- **Changed** tasks (0.5): default tests and "done when" written once in the header, per task only what adds to them. Files: `nodfirst/playbooks/tasks.md`, `nodfirst/templates/tasks-template.md` (v0.5).
+- **Changed** design (0.4): "Copy" becomes "Messages" (key, what it must say, where), exact wording in the text catalogue; the states table asks what the screen offers during a blocking notice. Files: `nodfirst/playbooks/design.md`, `nodfirst/templates/design-template.md` (v0.5).
+- **Changed** `analyze` (0.4): the traceability matrix goes through the plan's test levels. Profile skeleton: one or two lines per item. Files: `nodfirst/playbooks/analyze.md`, `project/profile.md`.
+- **Changed** manual (0.6.0): Appendix E, design checklist.
+
+### The repository
+- **Added** `maintainers/trials/light-buddysplit/`: the light documents, the independent verification and its reading.
+- **Fixed** Italian text left in `examples/buddysplit/` and in the trial notes.
+
 ## [0.5.0] — 2026-12-02 — say it once, in your language
 
 **Updating from 0.4.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`. No profile change.

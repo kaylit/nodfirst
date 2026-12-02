@@ -1,6 +1,6 @@
 # Playbook: Design
 
-**Version:** 0.3 (blocking-notice check new in 0.3; used on two projects, one feature each; not yet with images or a design-tool file)
+**Version:** 0.4 (messages by meaning, with exact wording in the text catalogue, new in 0.4; blocking-notice check used once; used on two projects, one feature each; not yet with images or a design-tool file)
 **Purpose:** for a feature with a user interface, describe what users see and do: flows, screens, states, components, copy, and accessibility. The human may provide a written description, images, links to design tools (for example Figma), or any mix.
 **Prompt:** `/nodfirst-design` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
@@ -36,7 +36,7 @@ You are describing the interface, not building it. Follow `nodfirst/constitution
 2. **Inventory the sources** (rules 1 above) and show it with your **reading of each image** (what you see, in a short list). Ask the human to confirm or correct.
 3. **List the screens and flows** the spec implies and the sources show, with the requirement and story IDs each serves, marking what is only in the spec, only in a source, or in both. Show the list and ask the human to confirm.
 4. **Ask only what you need** about visual intent (references, tone, priorities on small screens), one question at a time (Solo and Team: up to three per message), in plain words, with a proposed default. Do not ask about technology.
-5. **Write `design.md`** from the template: flows as numbered steps; for each screen its purpose, entry points, layout for the smallest supported screen first, larger layouts, main actions and the source it comes from; the states table; components (existing from the design system versus new: a new component or token is a **proposal**); copy (every user-facing string with a key, in the project language, no text hard-coded in components, messages that follow the spec); accessibility (order, focus, labels, announcements, contrast, target sizes). Apply the "Design" checklist of every active module (mobile and desktop: one set of screens per supported form factor and platform convention).
+5. **Write `design.md`** from the template: flows as numbered steps; for each screen its purpose, entry points, layout for the smallest supported screen first, larger layouts, main actions and the source it comes from; the states table; components (existing from the design system versus new: a new component or token is a **proposal**); messages (every user-facing string with a key and what it must say, in the language of the document; the exact wording goes in the product's text catalogue during the tasks, never hard-coded in components; messages follow the spec); accessibility (order, focus, labels, announcements, contrast, target sizes). Apply the "Design" checklist of every active module (mobile and desktop: one set of screens per supported form factor and platform convention).
 6. **Check:**
    - Every UI-related requirement and acceptance criterion is shown by at least one screen or state.
    - No screen shows behaviour the spec does not describe (C1).

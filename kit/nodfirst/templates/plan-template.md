@@ -1,9 +1,10 @@
 <!--
-PLAN TEMPLATE v0.4 — copy to specs/NNN-feature-name/plan.md
+PLAN TEMPLATE v0.5 — copy to specs/NNN-feature-name/plan.md
 Rules:
 - The plan answers HOW. It may only start from a spec with status Approved.
 - Never contradict the spec. If the plan needs a different behavior, stop and change the spec first (C1).
-- Every significant technical choice is a decision (C10): context, options, decision, consequences.
+- A choice with real alternatives, a cost, an account or a lasting effect is a decision (C10): context, options, decision, consequences. Any other choice takes one line.
+- Say each thing once (C13): what the spec already states (criteria, examples, security points) is cited by ID, never restated.
 - Every new dependency needs a justification (C8).
 - Remove all <!-- comments -->. A section that does not apply keeps its heading and one line: `N/A – reason` (C13).
 -->
@@ -21,23 +22,12 @@ Rules:
 <!-- 3-5 sentences: the approach in plain words. -->
 
 ## 2. Constitution check
-<!-- Every rule, C1-C14, with how the plan complies or why an exception is justified. Never write the approval status of the plan in this table: it goes stale. Keep the C2 row text as it is. -->
-| Rule | Compliance / note |
+<!-- Every rule C1-C14 was checked. List only the rules with an exception (and its justification) or a note specific to this feature; keep the closing line. Never write the approval status of the plan here: it goes stale. -->
+| Rule | Exception or note |
 |------|-------------------|
-| C1 Spec is source of truth | |
-| C2 Human approval gates | Gate respected: no later step before human approval |
-| C3 Do not invent requirements | |
-| C4 Traceability | |
-| C5 Tests | see Section 8 |
-| C6 Security & privacy | see Section 7 |
-| C7 Accessibility | |
-| C8 Simplicity / dependencies | see Section 10 |
-| C9 Small verifiable increments | |
-| C10 Architectural decisions | see Section 4 |
-| C11 Specs stay alive | |
-| C12 Language | |
-| C13 Brevity | |
-| C14 Independent verification | `verify` after the last task |
+| | |
+
+All other rules (C1-C14): complied with, no exception.
 
 ## 3. Technical context
 <!-- Only what is specific to this feature. Stack comes from the profile; do not repeat it. -->
@@ -58,21 +48,26 @@ Rules:
 - 
 
 ## 6. Interfaces and contracts
-<!-- Endpoints/actions/events: inputs, outputs, errors, who may call them. Each cites requirement IDs. -->
+<!-- Endpoints, actions, events or module interfaces that other code or other people call: inputs, outputs, errors, who may call them. Each cites requirement IDs. Internal helpers that only one module uses are not listed. N/A when the feature exposes none. -->
 | Interface | Purpose | Input → Output / errors | Auth | Covers |
 |-----------|---------|--------------------------|------|--------|
 | | | | | R1 |
 
 ## 7. Security and privacy
-<!-- Threats and mitigations for this feature: authentication, authorization, input validation,
-     data exposure, rate limiting, logging of personal data, data retention/deletion. Use the threat checklist named by each active module (for web: OWASP Top 10). -->
+<!-- For each security and privacy point of the spec (cited by ID, not restated): the mechanism and its test, one line each. Then threats the spec does not name, from the checklist of each active module (for web: OWASP Top 10): authentication, authorization, input validation, data exposure, rate limiting, logging of personal data, retention and deletion. -->
 - 
 
 ## 8. Test strategy
-<!-- Map every acceptance criterion to a test level (C4, C5). Do not restate the criterion: cite its ID and add only the level and the input that would make the test fail (C13, say each thing once). -->
-| AC | Level (unit / integration / e2e / manual) | Fails if |
-|----|-------------------------------------------|------------------|
-| AC1 | | |
+<!-- Every acceptance criterion gets a test level (C4, C5), grouped by level and cited by ID (ranges allowed). The criterion's own example is the test input; do not restate it (C13). List a criterion on its own only when its test needs something the example does not say: the input that would make a weak implementation pass (for example a case that a simpler algorithm gets wrong), a prepared state, or a manual check. -->
+- **Unit** (<runner>): AC…
+- **Integration** (<what runs for real>): AC…
+- **End to end** (<tool, browsers or devices>): AC…
+- **Manual** (who, when): AC…
+- **Infrastructure:** runner, fixtures, services and where they come from.
+
+| AC | What the test adds to the criterion's example |
+|----|-----------------------------------------------|
+| | |
 
 ## 9. UI and UX (if applicable)
 <!-- Components, routes/screens, state handling (empty, loading, error, offline), i18n keys, accessibility.

@@ -1,6 +1,6 @@
 # Playbook: Plan
 
-**Version:** 0.4 (say-once and short decision records new in 0.4; lightest-first used once; tested on five projects, including a change request after verification)
+**Version:** 0.5 (grouped test strategy, exceptions-only constitution check and spec-cited security table new in 0.5; say-once and short decision records used once; lightest-first used twice; tested on five projects)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`.
@@ -31,12 +31,12 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - Record each decision as context, options, decision, consequences (C10) **when it had real alternatives, a cost, an account or a lasting effect**; any other choice takes one line (choice and reason). Give an example of use from the caller's side when the decision shapes a public interface.
    - Pin container image tags and tool versions; never `latest`.
    **Security checks for every mechanism:** apply the active modules' checklists (for web: client-controlled values, who can read and write each client-side mechanism, cookie lifetime and attributes, keyed hashes for low-entropy identifiers, library defaults, counters and windows).
-   - The constitution check lists **every** rule and states compliance. Keep the template's text for the C2 row; never write the approval status of the plan.
+   - Check **every** constitution rule; the plan lists only the rules with an exception or a feature-specific note, and closes with the template's line for the others. Never write the approval status of the plan.
 3. **Write `plan.md`** from the template:
    - Map every handoff item to a mechanism or an open question.
-   - Security and privacy: for each point of the spec, the mechanism and how it is tested.
-   - **Test strategy:** every criterion gets a level and the input that would make the test fail, cited by its ID; do not restate the criterion (C13, say each thing once). Name the test infrastructure (runner, fixtures, services) and where it comes from.
-   - Interfaces cite the requirement IDs. Dependencies are justified (C8).
+   - Security and privacy: for each point of the spec, cited by ID, the mechanism and how it is tested, one line each; then threats from the module checklists that the spec does not name.
+   - **Test strategy:** every criterion gets a level, grouped by level and cited by ID; the criterion's example is the test input (C13, say each thing once). List a criterion on its own only when its test needs more than its example: an input that a weaker implementation would pass, a prepared state, a manual check. Name the test infrastructure (runner, fixtures, services) and where it comes from.
+   - Interfaces: only those other code or other people call, citing requirement IDs; N/A when there are none. Dependencies are justified (C8).
    - User-facing texts the plan fixes (messages, labels) are proposed in a table and approved before the plan is approved.
    - **Technical context lists the tools and runtimes** needed on the machine, each with its verification command.
    - Include scaffolding as a described step (it becomes tasks). Do not run commands or create code.

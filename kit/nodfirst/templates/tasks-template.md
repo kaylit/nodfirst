@@ -1,5 +1,5 @@
 <!--
-TASKS TEMPLATE v0.4 — copy to specs/NNN-feature-name/tasks.md
+TASKS TEMPLATE v0.5 — copy to specs/NNN-feature-name/tasks.md
 Rules:
 - Derive tasks from the approved spec and plan. Do not add behavior that is not in the spec (C1, C3).
 - Each task is small: one coherent change that leaves the project building, linted, typed and tested (C9).
@@ -8,7 +8,7 @@ Rules:
 - Order tasks by dependency, tests included (a test cannot depend on something built later). Prefer vertical slices that can be demonstrated.
 - One deliverable per task: criteria of the same screen or rule that share code and tests go together; two forms with different rules or limits are two tasks.
 - If the feature changes behaviour already covered by tests, the task that updates those tests comes first and stays green before and after.
-- "Done when" must be provable inside the task.
+- Default for every task, written once here and not repeated: tests for the covered AC come first or together with the code, at the level the plan gives; the task is done when they pass and the quality command is green. A task writes "Tests" or "Done when" only to add what the default does not say, and it must stay provable inside the task.
 - Every task has "Depends on". Add "Requires human action" when the task needs something outside the repository.
 - Plain characters, no HTML entities.
 - The traceability check (every R and AC → task → test) is done before approval and shown in the report, not written here: `analyze` keeps the matrix.
@@ -38,8 +38,8 @@ Rules:
   - **Depends on:** —
   - **Requires human action:** <only if needed>
   - **Files / areas:** 
-  - **Tests:** <AC IDs and level; only what the plan does not already say (for example the failing input chosen here)>
-  - **Done when:** <observable result + quality gates pass>
+  - **Tests:** <only if the task adds something: an input chosen here, a prepared state>
+  - **Done when:** <only if more than the default: a human check, an observable result outside the tests>
 
 ## Phase 2 — Story slices
 <!-- One group per user story, in priority order. Each group delivers something usable end to end. -->
@@ -49,8 +49,6 @@ Rules:
   - **Covers:** 
   - **Depends on:** 
   - **Files / areas:** 
-  - **Tests:** 
-  - **Done when:** 
 
 ## Phase 3 — Hardening
 <!-- Edge cases from the spec, accessibility pass, security checks from the plan, offline/error states, documentation updates. -->

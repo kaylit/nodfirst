@@ -1,5 +1,5 @@
 <!--
-DESIGN TEMPLATE v0.4 — OPTIONAL. Copy to specs/NNN-feature-name/design.md only for features with a user interface.
+DESIGN TEMPLATE v0.5 — OPTIONAL. Copy to specs/NNN-feature-name/design.md only for features with a user interface.
 Rules:
 - Comes after Clarify and before Plan. It describes what users see and do, not how it is built.
 - Use the tokens and components of project/design-system.md. Do not invent new visual rules here; propose changes to the design system instead.
@@ -41,7 +41,7 @@ Rules:
 - **Covers:** US1 · R1
 
 ## 3. States
-<!-- Every data-driven screen or component defines these (profile, Section 7). -->
+<!-- Every data-driven screen or component defines these (profile, Section 7). For every notice or state that blocks part of the screen, say what the rest shows and offers meanwhile (forms hidden, actions disabled, which empty texts appear). -->
 | Screen / component | Empty | Loading | Error | Offline | Permission denied (if any) | Source (given / proposed) |
 |---|---|---|---|---|---|---|
 | | | | | | | |
@@ -52,10 +52,10 @@ Rules:
 |-----------|----------------|-------|
 | | | |
 
-## 5. Copy (i18n)
-<!-- All user-facing text, keyed. Language: the project language (profile). No text hard-coded in components. -->
-| Key | Text | Context |
-|-----|--------------|---------|
+## 5. Messages
+<!-- Every message and label the user reads, keyed, with what it must say (its meaning) and where it appears, in the language of this document. The exact wording lives only in the product's text catalogue (project language, profile); no text hard-coded in components. When a phase adds or changes a text, the approval box shows the new wording. -->
+| Key | Must say | Where / requirement |
+|-----|----------|---------------------|
 | | | |
 
 ## 6. Accessibility

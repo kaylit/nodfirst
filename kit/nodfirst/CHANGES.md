@@ -2,6 +2,14 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.6.0
+- **Replace:** `nodfirst/`.
+- **Profile and project files:** no change. The profile skeleton asks for one or two lines per item; your profile stays as it is.
+- **Plan:** the test strategy groups criteria by level (unit, integration, end to end, manual), cited by ID; a criterion is listed on its own only when its test needs more than its example. The constitution check lists only exceptions and feature-specific notes. The security table cites the spec's points by ID. Interfaces list only what other code or people call.
+- **Tasks:** the default tests and "done when" are written once in the file's header; a task writes them only to add something.
+- **Design:** the copy table becomes **Messages**: each text by key and what it must say; the exact wording lives in the product's text catalogue, and the approval box shows it when it changes. Every blocking notice says what the rest of the screen shows meanwhile.
+- **In progress:** documents already approved stay as they are; the next plan, tasks or design file uses the new shape.
+
 ## 0.5.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
 - **Profile and project files:** no change.

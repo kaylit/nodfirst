@@ -10,6 +10,7 @@ Rules for whoever fills this in:
 - Do not repeat the constitution: cite rule IDs (C1…C14).
 - Every MUST is checkable. Undecided rows say DECIDE and appear in Section 11.
 - Keep the section numbers. A section that does not apply: "N/A – reason".
+- One or two lines per item; a module rule that applies as written is cited by ID, not copied (C13).
 -->
 
 ## 0. Current state
