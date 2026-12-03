@@ -2,6 +2,10 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.8.1
+- **Replace:** `nodfirst/`.
+- **Profile and project files:** no change. Only the manual changed (new structure, same rules); `init` points to its new page names.
+
 ## 0.8.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
 - **Profile:** `init update` proposes a new row in Section 4, **Chosen stack (optional)**; leave it empty if the plan should research the options.

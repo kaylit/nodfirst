@@ -12,7 +12,7 @@ A small web app where a neighbourhood book club tracks what members are reading 
 - [`review.md`](review.md): what a careful reader should catch in that draft, and the change request to send.
 
 ## How to use this example
-1. Read the spec as if you had to approve it. Use the checklist in the manual (Part 7.1, "How to check it").
+1. Read the spec as if you had to approve it. Use the checklist in the manual ("Say what you want", "Before you approve").
 2. Write down every problem you find.
 3. Then read `review.md` and compare.
 

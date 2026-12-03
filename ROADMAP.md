@@ -19,7 +19,7 @@ Validate first, then build, in this order:
 - [ ] **5. Measured honesty.** For each version, a public sheet per real run: time, approvals, lines of documents and code, defects found by `verify` that tests missed.
 
 ## Next
-- [ ] **Manual in three levels:** "Start here" (one page, five minutes), "When you need it" (short pages by moment: starting, approving, changing your mind, something is wrong, a small fix), "Look up" (commands, glossary, files, status). About 4,500 words instead of 8,559; callouts and an "agent / you" table on each page. Show "Start here" and one sample page before doing the rest.
+- [ ] **Tutorial: a habit diary.** Written from a real run by the maintainer with his own tool (Guided, kit 0.8.x): every question, document and approval, and the notes on where he stopped to think; replaces the placeholder page in the manual.
 - [ ] **Validate 0.7.0 and 0.8.0:** run `init` again on the website-engine idea and compare with the 0.6.0 profile: are SEO redirects, image rights, cookies and business details named, and how many questions were asked?
 - [~] **Small-project size.** *Measured 2026-12-02 (`maintainers/trials/light-buddysplit/`): 13,380 words down to 2,791; an independent verify on the light files still found the main Medium defect. Repetitions removed in 0.6.0.* Still to decide, after a real run: one ID series for requirements and criteria (tests must use the same IDs), and the design phase folded into the spec for one-screen features (it found a real gap on BuddySplit). Also measure what a non-technical reader opens.
 - [~] **Turn the Shortz lessons into kit changes,** one at a time (`examples/shortz/README.md`, "What this run taught the kit"); record them in `maintainers/lessons-origin.md`. *Lessons 1–4 in 0.2.0 (3 partly); the `AGENTS.md` part of 5 in [Unreleased]; the rest of 5 (narrow skeletons) and 6 (fix skipped) wait for a second project.*
@@ -44,6 +44,7 @@ Validate first, then build, in this order:
 - [ ] Manual in other languages (decision so far: English only).
 
 ## Done
+- [x] 0.8.1: the manual rewritten in six groups (Get started, Guides, Concepts, Commands, Look up, Help), one page per command, FAQ, What's new, four new pictures, new logo.
 - [x] 0.8.0: questions and approvals as choices (buttons where the tool has them, numbers elsewhere); chosen stack in the profile, research otherwise; new modules `ai`, `automation`, `data` (not yet proven).
 - [x] 0.7.0: goal first and business research in `init` (`project/business.md`), no fixed number of questions, document language always shown.
 - [x] 0.6.0: fewer words, same rules: grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design`.

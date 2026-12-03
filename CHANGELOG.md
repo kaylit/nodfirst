@@ -7,6 +7,21 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.8.1] — 2026-12-03 — a new manual
+
+**Updating from 0.8.0:** replace `nodfirst/`. No profile change, no rule change.
+
+### The kit (`kit/`)
+- **Changed** `nodfirst/manual.md` (0.8.1) rewritten in six groups, after the structure of well-known documentation sites (tutorials, how-to guides, explanation, reference): **Get started** (what NodFirst is, what you need, installing and setting up the tool, the first ten minutes, a tutorial placeholder), **Guides** (start or adopt a project, say what you want, give material, design, approve, plan, build, check and close, change your mind, small fix, Git, update), **Concepts** (the cycle, ways of working, approvals and change requests, the business page, tests and quality, independent verification, the project's memory, every module explained), **Commands** (one page per command: what it does, when, what you type, what you get, what to check), **Look up** (the cycle on one page, glossary, files, status, worked examples, **What's new**), **Help** (FAQ, something went wrong, questions and replies). Every guide has a table "the agent / you" and a "Stop the agent if" box. Every point of the 0.8.0 manual is kept; three found missing in a comparison were restored (the name Spec-Driven Development, `clarify` sending your own spec format to Mode C, accounts and consoles always created by you).
+- **Changed** `nodfirst/playbooks/init.md` and `nodfirst/modules/README.md`: references to manual parts by their new page names.
+
+### The repository
+- **Added** pictures in `media/`: ways of working, how an approval works, where everything lives, modules.
+- **Changed** the logo: the head tilts forward with a small arc for the nod, over the check mark; same colours and lettering. Files: `media/nodfirst-icon.svg`, `nodfirst-icon-512.png`, `nodfirst-icon-1024.png`, `nodfirst-logo-light.svg` and `.png`, `nodfirst-logo-dark.svg` and `.png` (same names: README, site header and favicon pick them up).
+- **Changed** `maintainers/tools/build_site.py`: one site page per manual heading, menu groups marked in the manual, links inside the manual pointing to the right page, coloured boxes ("Your part", "Example", "Stop the agent if"), fenced code inside quotes kept intact; command reference pages link to their manual page. `site/_config.yml`: three new callouts.
+- **Changed** `README.md`, `examples/README.md`, `examples/book-club/README.md`, `maintainers/README.md`: links to the new manual pages.
+
+
 ## [0.8.0] — 2026-12-03 — one click, your stack, and modules for AI, automations and data
 
 **Updating from 0.7.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`, which proposes the new profile row.

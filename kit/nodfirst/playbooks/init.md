@@ -18,7 +18,7 @@
 Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working profile is chosen (step 3), speak as in the **Guided** profile: everyday words, one question at a time. **Open with one sentence** that says what will happen: a quick look at the folder, then the goal, then how the human wants to work, then questions about the project and its business, then a summary to approve.
 
 1. **Check preconditions.**
-   - `nodfirst/constitution.md` exists. If not, stop and tell the human to copy the kit (manual, Part 4).
+   - `nodfirst/constitution.md` exists. If not, stop and tell the human to copy the kit (manual, "Install the kit and set up your tool").
    - **Existing code.** If the repository already contains application code (not only the kit), say so and recommend `adopt` instead. Continue only if the human confirms this is a new project.
    - If `project/profile.md` already has project content, ask whether to continue, replace or amend. Never overwrite silently.
    - **Residue audit (mandatory).** List every file that is not part of the kit and was not created by the human for this project (for example lesson logs, notes, specs or decision records of another project). Ask, for each group, whether to keep, reset or delete. Do not delete anything without the answer. If the human says this is a proving ground or sandbox, propose a clean slate for `project/lessons.md` and for notes of another project. If the folder holds only the kit as shipped, say nothing about residues.

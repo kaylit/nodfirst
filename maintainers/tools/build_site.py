@@ -4,7 +4,7 @@
 Run from the repository root:  python3 maintainers/tools/build_site.py
 Standard library only. The site is built from the repository's own files, so it is never out of sync:
   README.md            -> Home and "Compare with Spec Kit"
-  kit/nodfirst/manual.md -> Manual (one page per Part and Appendix)
+  kit/nodfirst/manual.md -> Manual (one page per "# " heading; a heading followed by "<!-- section -->" starts a menu group)
   kit/nodfirst/*       -> Reference (constitution, playbooks, modules, templates, command files)
   examples/            -> Examples
   CHANGELOG.md, ROADMAP.md, CONTRIBUTING.md -> project pages
@@ -42,14 +42,10 @@ LABELS = {
     "next": "Next: where are we?",
 }
 
-# Manual groups: (menu title, url slug, intro, first and last section number in the manual)
-MANUAL_GROUPS = [
-    ("Getting started", "getting-started", "What NodFirst is, how you can work with it, and how to set up your first project.", 0, 4),
-    ("Working with NodFirst", "working-with-nodfirst", "Your role, the cycle of a feature, small fixes, changes, and what to do when something goes wrong.", 5, 13),
-    ("Appendices", "appendices", "Glossary, checklists, the list of commands, where everything is, and the status of each part of the kit.", 14, 99),
-]
 # Menu titles that would clash with other pages of the site.
-MANUAL_TITLES = {"Examples": "Worked examples", "All commands": "All commands and replies"}
+MANUAL_TITLES = {"Modules": "Modules explained"}
+# Labelled blockquotes in the manual become coloured callouts (site/_config.yml).
+CALLOUTS = {"Note": "note", "Your part": "you", "Example": "example", "Stop the agent if": "stop", "Not yet proven": "warning"}
 
 PAGES = {}      # site url -> True (for link checking)
 SOURCE_TO_URL = {}  # repository path -> site url
@@ -89,7 +85,7 @@ def space_blocks(text):
     lines = text.split("\n")
     out, fence = [], None
     for i, line in enumerate(lines):
-        stripped = line.lstrip()
+        stripped = re.sub(r"^>\s?", "", line).lstrip()  # a fence inside a blockquote counts too
         marker = stripped[:3]
         if marker in ("```", "~~~"):
             ticks = len(stripped) - len(stripped.lstrip(marker[0]))
@@ -246,7 +242,7 @@ def home():
     keep = [body for title, body in rest if title not in ("NodFirst and GitHub Spec Kit", "What makes it different", "Repository layout")]
     links = (
         "\n## Where to go next\n\n"
-        f"- New here? Read [The idea in five minutes]({BASE}/manual/the-idea-in-five-minutes/), then [Starting]({BASE}/manual/starting/).\n"
+        f"- New here? Read [What NodFirst is]({BASE}/manual/what-nodfirst-is/), then [Your first ten minutes]({BASE}/manual/your-first-ten-minutes/).\n"
         f"- See a [real feature from start to finish]({BASE}/examples/shortz/), [a whole small product in the Guided profile]({BASE}/examples/buddysplit/), or [a first draft and its review]({BASE}/examples/book-club/).\n"
         f"- Keep [the cycle on one page]({BASE}/manual/the-cycle-on-one-page/) at hand.\n"
         f"- Look up a [command]({BASE}/reference/playbooks/) or the [rules]({BASE}/reference/constitution/).\n"
@@ -266,37 +262,65 @@ def compare():
     write_page("/compare/", rewrite_links(body, "README.md"), title="Compare with Spec Kit", nav_order=5)
 
 
+def anchor(title):
+    """GitHub-style heading anchor; also the page slug, so links inside the manual work in both places."""
+    a = re.sub(r"[^\w\- ]", "", title.lower())
+    return a.replace(" ", "-")
+
+
+def callouts(text):
+    """'> **Your part:** text' -> '{: .you }' + '> text'."""
+    def sub(m):
+        return "{: ." + CALLOUTS[m.group(1)] + " }\n> "
+    return re.sub(r"^> \*\*(" + "|".join(map(re.escape, CALLOUTS)) + r"):\*\* ?", sub, text, flags=re.M)
+
+
 def manual():
     text = read("kit/nodfirst/manual.md")
     pages = [(t_, b) for t_, b in split_sections(text, 1) if t_]
     intro_title, intro_body = pages[0]
-    sections = pages[1:]
-    toc = []
-    for g_index, (g_title, g_slug, g_intro, first, last) in enumerate(MANUAL_GROUPS, 1):
-        toc += ["", f"### {g_title}", ""]
-        write_page(f"/manual/{g_slug}/", f"# {g_title}\n\n{g_intro}\n",
-                   title=g_title, parent="Manual", nav_order=g_index, has_children=True)
-        for order, (title, body) in enumerate(sections[first:last + 1], 1):
-            short = re.sub(r"^(Part \d+|Appendix [A-Z]) — ", "", title)
-            url = f"/manual/{slug(short)}/"
-            toc.append(f"- [{title}]({BASE}{url})")
-            page = drop_rules(body)
-            if short in ("The cycle on one page", "The cycle of a feature"):
-                heading, _, rest = page.partition("\n")
-                page = heading + "\n\n" + CYCLE_IMAGE.format(base=BASE) + rest
-            write_page(url, rewrite_links(page, "kit/nodfirst/manual.md"),
-                       title=MANUAL_TITLES.get(short, short), parent=g_title, grand_parent="Manual", nav_order=order)
-    body = rewrite_links(drop_rules(intro_body), "kit/nodfirst/manual.md") + "\n\n## Contents\n" + "\n".join(toc)
+    urls = {anchor(title): f"/manual/{anchor(title)}/" for title, _ in pages[1:]}
+
+    def section_intro(body):
+        """A group heading is followed by '<!-- section -->'; returns its intro, or None for a normal page."""
+        lines = body.split("\n")
+        return "\n".join(lines[2:]).strip() if len(lines) > 1 and lines[1].strip() == "<!-- section -->" else None
+
+    def local_links(body):
+        return re.sub(r"\]\(#([^)]+)\)", lambda m: f"]({BASE}{urls[m.group(1)]})" if m.group(1) in urls else m.group(0), body)
+
+    def finish(body):
+        return callouts(local_links(drop_rules(body)))
+
+    toc, group, g_index, order = [], None, 0, 0
+    for title, body in pages[1:]:
+        url = urls[anchor(title)]
+        intro = section_intro(body)
+        if intro is not None:
+            group, g_index, order = title, g_index + 1, 0
+            toc += ["", f"### [{title}]({BASE}{url})", ""]
+            write_page(url, rewrite_links(finish(f"# {title}\n\n{intro}\n"), "kit/nodfirst/manual.md"),
+                       title=title, parent="Manual", nav_order=g_index, has_children=True)
+            continue
+        order += 1
+        toc.append(f"- [{title}]({BASE}{url})")
+        page = body
+        if title in ("The cycle on one page", "The cycle"):
+            heading, _, rest = page.partition("\n")
+            page = heading + "\n\n" + CYCLE_IMAGE.format(base=BASE) + rest
+        write_page(url, rewrite_links(finish(page), "kit/nodfirst/manual.md"),
+                   title=MANUAL_TITLES.get(title, title), parent=group, grand_parent="Manual", nav_order=order)
+    body = rewrite_links(finish(intro_body), "kit/nodfirst/manual.md") + "\n\n## Contents\n" + "\n".join(toc)
     write_page("/manual/", body, title="Manual", nav_order=2, has_children=True, has_toc=False)
 
 
-MANUAL_FOR = {"init": "starting", "adopt": "starting", "fix": "small-fixes-light-track", "next": "the-cycle-on-one-page"}
 
 
-def for_agents(manual_page):
+def for_agents(manual_page, label=None):
     """One line on reference pages: they are the agent's instructions; people start from the manual."""
+    label = label or manual_page.replace('-', ' ').capitalize()
     return (f"> This page is written for the agent. For a plain explanation, see the manual: "
-            f"[{manual_page.replace('-', ' ').capitalize()}]({BASE}/manual/{manual_page}/).")
+            f"[{label}]({BASE}/manual/{manual_page}/).")
 
 
 CYCLE_IMAGE = "![The NodFirst cycle: set up once; then specify, optional clarify and design, plan, tasks, analyze, implement, verify in a new chat, close. You approve after every step.]({base}/assets/images/nodfirst-cycle.svg)\n\n"
@@ -308,7 +332,7 @@ def reference():
                title="Reference", nav_order=3, has_children=True)
     cons = read("kit/nodfirst/constitution.md")
     c_first, _, c_rest = cons.partition("\n")
-    write_page("/reference/constitution/", rewrite_links(c_first + "\n\n" + for_agents("the-idea-in-five-minutes") + "\n" + c_rest, "kit/nodfirst/constitution.md"),
+    write_page("/reference/constitution/", rewrite_links(c_first + "\n\n" + for_agents("what-nodfirst-is") + "\n" + c_rest, "kit/nodfirst/constitution.md"),
                title="Constitution", parent="Reference", nav_order=1)
 
     # Playbooks: an index table from the command list, then one page each.
@@ -322,7 +346,7 @@ def reference():
         src = f"kit/nodfirst/playbooks/{name}.md"
         body = read(src)
         first, _, rest = body.partition("\n")
-        intro = (f"\n\n{for_agents(MANUAL_FOR.get(name, 'the-cycle-of-a-feature'))}"
+        intro = (f"\n\n{for_agents('nodfirst-' + name, '/nodfirst-' + name)}"
                  f"\n\n**Command:** `/nodfirst-{name}` (in Codex: `$nodfirst-{name}`). "
                  f"Without commands, tell your agent: follow `nodfirst/playbooks/{name}.md`.\n")
         write_page(f"/reference/playbooks/{name}/", rewrite_links(first + intro + rest, src),
@@ -336,7 +360,7 @@ def reference():
         src = f"kit/nodfirst/modules/{p.name}"
         title = read(src).splitlines()[0].replace("# Module: ", "")
         m_first, _, m_rest = read(src).partition("\n")
-        write_page(f"/reference/modules/{p.stem}/", rewrite_links(m_first + "\n\n" + for_agents("modules-and-kinds-of-project") + "\n" + m_rest, src),
+        write_page(f"/reference/modules/{p.stem}/", rewrite_links(m_first + "\n\n" + for_agents("modules") + "\n" + m_rest, src),
                    title=title, parent="Modules", grand_parent="Reference", nav_order=i)
 
     write_page("/reference/templates/",

@@ -38,6 +38,15 @@ callouts:
   warning:
     title: Not yet proven
     color: yellow
+  you:
+    title: Your part
+    color: green
+  example:
+    title: Example
+    color: purple
+  stop:
+    title: Stop the agent if
+    color: red
 
 kramdown:
   input: GFM
