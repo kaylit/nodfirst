@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.6.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.7.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
@@ -79,7 +79,7 @@ The approvals never disappear: the profiles change how much you read and how oft
 
 What the folders are:
 - `nodfirst/` belongs to the kit (rules, instructions, templates). You never edit it; updates replace it.
-- `project/` belongs to your project (its profile, lessons, roadmap). Updates never touch it.
+- `project/` belongs to your project (its profile, business and risks, lessons, roadmap). Updates never touch it.
 - `specs/` will hold one folder per feature; `docs/decisions/` the records of technical decisions.
 
 ## 4.2 Your tool, step by step
@@ -115,13 +115,14 @@ For a project that **already has code**, use `adopt` instead of `init` (Part 4.5
 **You install nothing yourself.** The short commands do not exist yet, which is why the first message names the file. At the end of `init` the agent installs them for your tool (they are in `nodfirst/adapters/`), so from then on you can type `/nodfirst-specify` instead of the file path. (In Codex the commands start with `$`.)
 
 ## 4.4 What `init` does
-The agent first says in one sentence what will happen. Then it asks about 10-15 questions, **one at a time**, each with a suggested answer. You can always reply "your suggestion".
-1. It restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
+The agent first says in one sentence what will happen. Then it asks its questions **one at a time**, each with a suggested answer, and tells you how many are left. You can always reply "your suggestion" or "I don't know": it then proposes a choice with its reason, for you to approve.
+1. It asks **what problem you want to solve, for whom, and how you will know it worked**. Every later question starts from your answer. Then it restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
 2. It asks how you want to work (Part 2) and about saved copies (Part 5).
-3. It asks who the product is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked. Specs and other documents are written in English unless you ask for another language; the five lines you approve (Part 6.2) are always in your language.
-4. It checks that your computer has the programs the project needs.
-5. It shows you a summary and **waits for your approval**.
-6. Then it writes the files and installs the commands. The roadmap (`project/roadmap.md`) lists the features in order; if your first version fits one screen, expect **one** feature, because each feature is a full round of approvals. Among the files is `project/behaviour.md`, a one-page list of what your product does; it starts empty and fills up as features are finished.
+3. It asks who the product is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked, what it will cost over time, who will look after it. Specs and other documents are written in English unless you ask for another language (the agent always shows you this choice); the five lines you approve (Part 6.2) are always in your language.
+4. It **searches the web for what your kind of business must or should do**: laws (privacy, cookies, rights on images, details a business must show), risks that matter for your business, good practice. It asks only about what has no safe choice; the rest it proposes as a list, each item with why it matters to you. Legal items where a mistake costs money are marked "confirm with an expert". All of this goes in `project/business.md`, one page you can also share with a client, an accountant or a lawyer. For a quick prototype, or an existing project whose business you know well, you can **postpone** this research: the file then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the first release.
+5. It checks that your computer has the programs the project needs.
+6. It shows you a summary, starting with **what you may have taken for granted**, and **waits for your approval**.
+7. Then it writes the files and installs the commands. The roadmap (`project/roadmap.md`) lists the features in order; if your first version fits one screen, expect **one** feature, because each feature is a full round of approvals. Among the files is `project/behaviour.md`, a one-page list of what your product does; it starts empty and fills up as features are finished.
 
 **Which kind of project?** NodFirst has **modules**, extra rules for each kind of project:
 
@@ -135,10 +136,11 @@ The agent first says in one sentence what will happen. Then it asks about 10-15 
 
 Most products need two: a web app with accounts needs `web` and `backend`; a phone app that talks to a server needs `mobile` and `backend`. The agent proposes them; you confirm.
 
-**Untested modules.** Each module says whether it is *proven*, *partly proven* or *not yet proven* (table in `nodfirst/modules/README.md`). If you pick one that has never been used on a real project, the agent tells you so in plain words and asks: "Do you want to continue with it?" You can say yes: the kit still works, but its rules are an informed starting point, some checks need you (real phones or computers, store and cloud accounts), and you are asked to note in `project/lessons.md` whatever turns out wrong.
+**Untested modules.** Each module says whether it is *proven*, *partly proven* or *not yet proven* (table in `nodfirst/modules/README.md`). If you decline a module, the agent tells you what checks you lose and keeps those topics in `project/business.md`. If you pick one that has never been used on a real project, the agent tells you so in plain words and asks: "Do you want to continue with it?" You can say yes: the kit still works, but its rules are an informed starting point, some checks need you (real phones or computers, store and cloud accounts), and you are asked to note in `project/lessons.md` whatever turns out wrong.
 
 **Check before approving `init`:**
 - Can you read the summary and recognise your project?
+- Does `project/business.md` name the risks of your business, including those you had not thought of?
 - Is the way of working right for you?
 - Is there **one single check** (one command) that will test everything? It may still say "TBD" until the project is built; that is normal.
 - Are the exceptions to the standard rules written, with a reason? (for example "this library has no screens, so accessibility does not apply")
@@ -152,7 +154,8 @@ Our booking website. Next we want to add online payments.
 The agent reads the existing project **without changing it**, asks only what it cannot see in the code, and writes:
 - the project profile, with the commands it found;
 - a "current behaviour" spec (`specs/000-current-behaviour/`): what the product does today, and which parts are covered by tests;
-- a list of risks (parts without tests, security concerns, outdated components), each with a suggested first step.
+- a list of risks (parts without tests, security concerns, outdated components), each with a suggested first step;
+- `project/business.md`, as in `init`: your goal and the risks of your business. If you know your business well, you can postpone the research.
 You approve, and from then on new features follow the normal cycle.
 
 ---
@@ -450,6 +453,7 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 - **Test:** a small program that checks one behaviour.
 - **Traceability:** the chain requirement → criterion → plan → task → test.
 - **What you are approving:** the five lines at the top of every document you approve; they say what changes for users, what the agent decided for you, what is left out and the risks.
+- **Business page** (`project/business.md`): your goal, the people involved, the legal and business risks with their sources, running costs; written at `init` or `adopt`, read at every new feature.
 - **Behaviour page** (`project/behaviour.md`): one page with what the product does today, one line per requirement; updated every time a feature or fix is closed.
 - **Verification:** the independent check of the finished code against the spec.
 
@@ -461,7 +465,7 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 
 | Step | What you type | Before you say yes | New chat? |
 |---|---|---|---|
-| Set up (once) | `/nodfirst-init <a few lines>`, or `/nodfirst-adopt` if the code exists | you recognise your project · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
+| Set up (once) | `/nodfirst-init <a few lines>`, or `/nodfirst-adopt` if the code exists | you recognise your project · the business risks are named · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
 | Specify | `/nodfirst-specify <idea>` | the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
 | Clarify *(optional)* | `/nodfirst-clarify` | every doubt answered by you · nothing decided in your place |  |
 | Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · each message says the right thing · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
@@ -529,6 +533,7 @@ project/                 YOUR PROJECT – never touched by updates
   profile.md             active feature, way of working, scope, commands, quality checks, exceptions
   lessons.md             what went wrong and which rule was added
   roadmap.md             next features (created by init)
+  business.md            goal, people involved, legal and business risks, running costs (created by init or adopt)
   behaviour.md           what the product does today, one line per requirement (updated at every closing)
   design-system.md       (created when needed)
 specs/001-name/          spec.md · design.md · plan.md · tasks.md · analysis.md · verification.md · design/ (images)
@@ -555,6 +560,7 @@ docs/decisions/          decision records
 | Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
 | Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, class-of-input fixes | new in 0.5, not yet used |
 | Grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design` | new in 0.6, tried once on rewritten documents (not on a run) |
+| Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, not yet used |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |

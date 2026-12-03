@@ -1,12 +1,12 @@
 # Playbook: Specify
 
-**Version:** 0.4 (text-counting rule new in 0.4; Modes A and B tested on two projects, Mode A on three more; summary box used twice; Mode C and `behaviour.md` not yet proven)
+**Version:** 0.5 (business items checked new in 0.5; text-counting rule new in 0.4; Modes A and B tested on two projects, Mode A on three more; summary box used twice; Mode C and `behaviour.md` not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), or the text and files you wrote or collected (Mode C), in any language.
 **Output:** `specs/NNN-feature-name/spec.md`, status `Draft`.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`, `project/business.md` if it exists; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
 
 ## Instructions for the agent
 
@@ -20,6 +20,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 4. **Mark unknowns** as `[NEEDS CLARIFICATION: question]` and an entry in "Open questions". Do not guess product behaviour (C3).
 5. **Look for what is missing.** Ask what a careful reviewer would find absent: failure cases, limits, lifetimes, who may do what, what happens offline, what is logged. Add each as a requirement, a decision in "Security and privacy", or an open question. Apply the "Specify" checklist of every active module.
    - **Boundary inputs.** For anything people type: empty, too long (and how length is counted), spaces at the ends, upper and lower case, accents. State what happens in each case. Deeper checklists (text encodings, digits of other scripts, wrong types from a calling program) are in the active modules, for example `library`.
+   - **Business and risks.** List the items of `project/business.md` this feature touches and cover each with a requirement, a security point or an open question. If the feature raises a risk the file does not have, propose adding it (a change request to that file).
    - **Prerequisites.** If the feature needs something no spec describes yet (for example signing in), do not specify it here: record it as an assumption and an open question, and suggest adding it to `project/roadmap.md`.
 6. **Keep it technology-free.** No frameworks, libraries, database, endpoints or code. Technology in the idea becomes a constraint under "Open questions" for the plan.
 7. **Check your work** before showing it:

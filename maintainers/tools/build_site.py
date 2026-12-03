@@ -191,6 +191,7 @@ def plan_urls():
         "kit/nodfirst/templates": "/reference/templates/",
         "kit/nodfirst/adapters/README.md": "/reference/command-files/",
         "kit/project/profile.md": "/reference/templates/profile/",
+        "kit/project/business.md": "/reference/templates/business/",
         "examples": "/examples/",
         "examples/README.md": "/examples/",
         "examples/shortz": "/examples/shortz/",
@@ -341,7 +342,7 @@ def reference():
     write_page("/reference/templates/",
                "# Templates\n\nThe empty forms agents fill in. They are shown as plain text, so you can see the guidance comments the agent reads.\n",
                title="Templates", parent="Reference", nav_order=4, has_children=True)
-    templates = [("kit/project/profile.md", "profile", "Project profile")] + [
+    templates = [("kit/project/profile.md", "profile", "Project profile"), ("kit/project/business.md", "business", "Business and risks")] + [
         (f"kit/nodfirst/templates/{p.name}", p.stem, p.stem.replace("-template", "").capitalize() + " template")
         for p in sorted((ROOT / "kit/nodfirst/templates").glob("*.md"))
     ]

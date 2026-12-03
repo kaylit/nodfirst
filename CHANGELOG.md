@@ -7,6 +7,19 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.7.0] — 2026-12-03 — understand the business, not only the code
+
+**Updating from 0.6.0:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update`, which drafts `project/business.md`.
+
+From a trial by a second person (Guided, kit 0.6.0) on an engine that rebuilds small business websites. The profile was technically sound but named no business risk: nothing on keeping search rankings when addresses change, rights on reused images and fonts, cookie consent on the generated sites, or the details a business site must show. The `web` module had been declined, which silently dropped its privacy checks. The language of documents was applied without asking once the question limit was reached.
+
+### The kit (`kit/`)
+- **Added** `project/business.md`: goal, people involved, risks and obligations (law, business-critical, good practice) with the reason each matters, a proposed default, source and date; running costs, maintenance, leaving. At most one page. Files: `project/business.md`, `AGENTS.md`.
+- **Changed** `init` (0.5): goal first; web search for the obligations and risks of the kind of business and country; no fixed number of questions, only those without a safe default, the rest as defaults with reasons approved in one list; "I don't know" becomes a default to approve; legal items marked "confirm with an expert"; the summary starts with what the human may have taken for granted; the document language is always shown; a declined module says what is lost; the research can be postponed for a prototype or a well-known business, with a reminder from `next` (0.5) before personal data, payments or a release. Files: `nodfirst/playbooks/init.md`, `adopt.md` (0.3).
+- **Changed** `specify` (0.5) covers the business items a feature touches; `verify` (0.7) checks them and sends expert items to "Needs a human"; `next` (0.5) warns when the research is over a year old.
+- **Changed** manual (0.7.0): Part 4.4, file layout, Appendix E.
+
+
 ## [0.6.0] — 2026-12-02 — fewer words, same rules
 
 **Updating from 0.5.0:** replace `nodfirst/`; then `/nodfirst-init update`. No profile change.

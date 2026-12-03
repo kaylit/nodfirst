@@ -25,6 +25,6 @@ If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/nex
 
 ## Where things live
 - `nodfirst/`: the kit (constitution, playbooks, templates, modules, manual). Replaced as a whole on update: do not edit it.
-- `project/`: this project's profile, lessons log, roadmap, design system.
+- `project/`: this project's profile, business and risks, lessons log, roadmap, design system.
 - `specs/`: one folder per feature.
 - `docs/decisions/`: decision records.

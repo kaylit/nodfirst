@@ -2,6 +2,12 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.7.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
+- **New project file `project/business.md`:** goal, people involved, legal and business risks found by a web search, running costs, maintenance, how data leaves. `init update` drafts it from the profile and a search, and writes it when the human approves. `specify` and `verify` read it.
+- **`init`:** asks the goal first; no fixed number of questions (only what has no safe default; the rest is a list of defaults with reasons, approved at once); the language of documents is always shown; a declined module's lost checks move into `business.md`. The business research can be postponed (prototype, well-known business): `business.md` then holds the goal and the postponement, and `next` reminds before personal data, payments or a release.
+- **In progress:** a feature already specified keeps its spec; the next `specify` checks the business items it touches.
+
 ## 0.6.0
 - **Replace:** `nodfirst/`.
 - **Profile and project files:** no change. The profile skeleton asks for one or two lines per item; your profile stays as it is.

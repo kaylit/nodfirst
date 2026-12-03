@@ -1,12 +1,12 @@
 # Playbook: Verify
 
-**Version:** 0.6 (likelihood line and when-to-close hint new in 0.6; severity by impact, closing with open tasks and the re-run rule used once; used on two projects and a rerun: six runs on full features, one partial, one on a light fix; closing used four times)
+**Version:** 0.7 (business items checked new in 0.7; likelihood line and when-to-close hint new in 0.6; severity by impact, closing with open tasks and the re-run rule used once; used on two projects and a rerun: six runs on full features, one partial, one on a light fix; closing used four times)
 **Purpose:** an independent check that the finished code does what the approved spec says, nothing more and nothing less, and respects the plan and the constitution (C14). It complements `analyze`, which checks the documents before the code exists.
 **Prompt:** `/nodfirst-verify` (or mention `nodfirst/playbooks/verify.md`), **in a new chat**, ideally with another model or another agent than the one that implemented the feature. To close the feature afterwards: `/nodfirst-verify close` followed by the findings you accept, each with a reason (any chat).
 **Output:** `specs/NNN-feature-name/verification.md` (the only file you may create or overwrite). Nothing else changes, except the lines named in "Closing the feature" when the human closes it.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `design.md` if any, `plan.md`, `tasks.md`, `analysis.md` (a light fix has only `spec.md`: read the specs it changes instead); then the code and tests the tasks name, and the rest of the code base as needed.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `design.md` if any, `plan.md`, `tasks.md`, `analysis.md` (a light fix has only `spec.md`: read the specs it changes instead); then the code and tests the tasks name, and the rest of the code base as needed.
 
 ## Preconditions
 - **Light fix** (`Track: Light` in the spec): there is no `tasks.md`. The change is the commit or commits of the fix (`fix NNN done`); verify against the light spec, the specs and plan decisions it changes, and that diff. This is not a partial verification.
@@ -29,6 +29,7 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
 3. **Look for what nobody asked for (C1, C3):** behaviour, screens, endpoints, settings, dependencies, licences or metadata that no spec, plan or task names. Each is a finding of kind **unrequested**.
 4. **Plan and constitution:** decisions of the plan respected (data model, interfaces, dependencies with their pinned versions); constitution rules C1-C14 and the exceptions in the profile.
 5. **Security and privacy review** (C6) of the feature's code, using the spec's "Security and privacy" section, the plan's security table and the active modules' checklists (for web: OWASP Top 10; for a backend: OWASP API Security Top 10). At least: input validation at the boundary, access checks on the trusted side for every protected operation, secrets in code or config, personal data in logs or messages, messages that echo input, dependencies with known high-severity vulnerabilities if an audit tool exists. For each security item, try three to five inputs meant to get through it (from the code and tests; run them where the project allows) and report each one that would. Write what you checked and what you could not check.
+   **Business and risks:** for each item of `project/business.md` the spec cites, check that the code does what the spec says; an item marked "confirm with an expert" goes to "Needs a human".
 6. **Accessibility** (C7, if there is a UI): what automated checks report, and what needs a person (keyboard and screen reader pass) — the latter goes to "Needs a human".
 7. **Severity** of each finding, by what it means for the people who use the product:
    - **Critical:** a security or privacy hole; a constitution violation; required behaviour missing or contradicted; data lost or corrupted in normal use.
