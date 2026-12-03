@@ -1,5 +1,5 @@
 ---
-description: NodFirst – Set up NodFirst in a new project: profile, working profile, Git, commands.
+description: NodFirst – Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands.
 agent: agent
 ---
 

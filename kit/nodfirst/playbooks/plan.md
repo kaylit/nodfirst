@@ -1,12 +1,12 @@
 # Playbook: Plan
 
-**Version:** 0.5 (grouped test strategy, exceptions-only constitution check and spec-cited security table new in 0.5; say-once and short decision records used once; lightest-first used twice; tested on five projects)
+**Version:** 0.6 (chosen stack and research criteria new in 0.6; grouped test strategy, exceptions-only constitution check and spec-cited security table new in 0.5; say-once and short decision records used once; lightest-first used twice; tested on five projects)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md`, the active feature's `spec.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md`, the active feature's `spec.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
 
 ## Preconditions
 - The spec status is `Approved` and its "Open questions" are empty. `Clarified` is not enough: the human must approve the spec. If not, stop and say so (C2).
@@ -22,10 +22,12 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - **C. Profile and constitution:** the open decisions of the profile (Section 11) this feature needs, and the constraints of the profile and the constitution, listed explicitly.
    Report spec inconsistencies as **spec change requests**, not plan decisions. Ask the human to confirm or correct the list.
 2. **Resolve technical decisions one at a time.** For each undecided choice:
+   - **Chosen stack.** If the profile names one, it is decided: do not offer alternatives to it. Raise a question only where it conflicts with a requirement, `project/business.md` or a quality gate; if a much lighter way exists, say so once, by its effect, and the human decides.
    - Research current information (versions, maintenance, limits, pricing). Never rely on memory; cite sources and write "verified on <date>". Standard-library facts you rely on are verified too (for example a constant or a limit).
    - **Release age:** when a choice is not urgent and the version was published in the last 7 days, read its release notes and say what you found; prefer the previous stable release unless the new one is needed.
    - Present 2-3 options with pros and cons against the criteria in the profile's open decisions (Section 11), and your recommendation. For foundational decisions check each option against the requirement IDs it touches; a requirement an option cannot satisfy is a **spec change request**.
-   - **Lightest first.** The first option is the simplest that meets the spec and the quality gates (for a small static page: plain HTML, CSS and a script, or one build tool); a framework or extra tool needs a reason tied to a requirement.
+   - **Criteria** when nothing is chosen: those of the profile's open decisions, plus who will maintain the product and what they know, running cost and hosting, maturity and maintenance of each option, and how hard it is to change later (`project/business.md`, "Leaving").
+   - **Lightest first** (when no stack is chosen). The first option is the simplest that meets the spec and the quality gates (for a small static page: plain HTML, CSS and a script, or one build tool); a framework or extra tool needs a reason tied to a requirement.
    - **Guided profile:** group the choices the human cannot judge (language version, framework, test tools) into one proposal, one line of reason each, approved together; ask separately only for choices with a cost, an account, or an effect users will see.
    - Order decisions by dependency. Wait for the human's decision. Never choose on their behalf (C3).
    - Record each decision as context, options, decision, consequences (C10) **when it had real alternatives, a cost, an account or a lasting effect**; any other choice takes one line (choice and reason). Give an example of use from the caller's side when the decision shapes a public interface.

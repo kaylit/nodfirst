@@ -7,7 +7,7 @@ Standard library only. Re-run after adding, renaming or describing a playbook.
 import pathlib, shutil
 
 COMMANDS = {
-    "init":          ("Set up NodFirst in a new project: profile, working profile, Git, commands.", "a few lines about the project, or 'update'"),
+    "init":          ("Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands.", "a few lines about the project, or 'update'"),
     "adopt":         ("Set up NodFirst in a project that already has code.", "a few lines about the project"),
     "specify":       ("Write or revise a feature spec (what and why, no technology).", "the idea, the change requests, or your material"),
     "clarify":       ("Remove ambiguity from the active spec, one question at a time.", "optional feature number"),

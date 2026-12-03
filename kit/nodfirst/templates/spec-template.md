@@ -1,5 +1,5 @@
 <!--
-SPEC TEMPLATE v0.4 — copy to specs/NNN-feature-name/spec.md
+SPEC TEMPLATE v0.5 — copy to specs/NNN-feature-name/spec.md
 Rules for whoever fills this in (human or agent):
 - Describe WHAT users need and WHY. No technology, no code, no database or framework names.
 - Content may be written in the project language (profile). Keep headings and IDs as they are.
@@ -78,7 +78,7 @@ Rules for whoever fills this in (human or agent):
 - 
 
 ## 11. Success measures (optional)
-<!-- Only if measurable and relevant: how will we know the feature works for users? -->
+<!-- Only if measurable and relevant: how will we know the feature works for users? Start from the goal in `project/business.md` when this feature serves it. -->
 - 
 
 ## 12. Impact on existing specs (only if this spec extends or changes another)

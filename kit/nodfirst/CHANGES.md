@@ -2,6 +2,17 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.8.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
+- **Profile:** `init update` proposes a new row in Section 4, **Chosen stack (optional)**; leave it empty if the plan should research the options.
+- **Questions and approvals:** offered as 2-4 choices, the recommended one first; as buttons where the tool can show them, otherwise numbered. The number of questions does not change. Choosing "Approve" records the profile's approver and today's date when none is given (C2).
+- **Stack:** a stack the human chose (also a house stack) is decided: the plan does not offer alternatives and raises only conflicts. Without one, the plan researches options against the goal, `project/business.md` and who will maintain the product.
+- **New modules (not yet proven):** `ai` (generative models and agents; evaluation sets count as tests, C5), `automation` (workflows, webhooks, automation tools; delivers the file the tool imports, with a setup guide and test cases; the tool's current documentation for the version the human runs is checked every time the file is written), `data` (imports, transformations, reports). A project that needs one adds it with `/nodfirst-init`, choosing to amend the profile; the human confirms.
+- **Current facts (C3):** versions, standards, laws, prices, service limits and file formats are looked up with a web search or official documentation when used, in any phase and with any module, with source and date; module rules are a starting checklist checked against current sources in the plan.
+- **`implement`:** a file another tool will read (import file, configuration schema, manifest) follows that tool's current documentation for the version in use, checked when the file is written.
+- **Clarified:** `init` asks the goal before the working profile and does the business research after the questions on languages and regions; `init update` also refreshes research older than 12 months; `adopt` no longer asks the goal twice; the plan reads a chosen stack before presenting options.
+- **In progress:** approved plans stay as they are.
+
 ## 0.7.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`).
 - **New project file `project/business.md`:** goal, people involved, legal and business risks found by a web search, running costs, maintenance, how data leaves. `init update` drafts it from the profile and a search, and writes it when the human approves. `specify` and `verify` read it.

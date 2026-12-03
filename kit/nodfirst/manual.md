@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.7.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.8.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable it is explained the first time. Parts marked *(for developers)* can be skipped by everyone else.
 
@@ -118,8 +118,8 @@ For a project that **already has code**, use `adopt` instead of `init` (Part 4.5
 The agent first says in one sentence what will happen. Then it asks its questions **one at a time**, each with a suggested answer, and tells you how many are left. You can always reply "your suggestion" or "I don't know": it then proposes a choice with its reason, for you to approve.
 1. It asks **what problem you want to solve, for whom, and how you will know it worked**. Every later question starts from your answer. Then it restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
 2. It asks how you want to work (Part 2) and about saved copies (Part 5).
-3. It asks who the product is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked, what it will cost over time, who will look after it. Specs and other documents are written in English unless you ask for another language (the agent always shows you this choice); the five lines you approve (Part 6.2) are always in your language.
-4. It **searches the web for what your kind of business must or should do**: laws (privacy, cookies, rights on images, details a business must show), risks that matter for your business, good practice. It asks only about what has no safe choice; the rest it proposes as a list, each item with why it matters to you. Legal items where a mistake costs money are marked "confirm with an expert". All of this goes in `project/business.md`, one page you can also share with a client, an accountant or a lawyer. For a quick prototype, or an existing project whose business you know well, you can **postpone** this research: the file then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the first release.
+3. It asks who the product is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked, what it will cost over time, who will look after it. If you, or whoever will maintain the product, already want a language, a framework or a hosting service, say so: the agent uses it and only warns you where it causes a problem. If not, it researches the options later, in the plan. Specs and other documents are written in English unless you ask for another language (the agent always shows you this choice); the five lines you approve (Part 6.2) are always in your language.
+4. It **searches the web for what your kind of business must or should do**: laws (privacy, cookies, rights on images, details a business must show), risks that matter for your business, good practice. It asks only about what has no safe choice; the rest it proposes as a list, each item with why it matters to you. Legal items where a mistake costs money are marked "confirm with an expert". All of this goes in `project/business.md`, one page you can also share with a client, an accountant or a lawyer. For a quick prototype, or an existing project whose business you know well, you can **postpone** this research: the file then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the product goes online. Laws change: once a year, the agent suggests refreshing the research.
 5. It checks that your computer has the programs the project needs.
 6. It shows you a summary, starting with **what you may have taken for granted**, and **waits for your approval**.
 7. Then it writes the files and installs the commands. The roadmap (`project/roadmap.md`) lists the features in order; if your first version fits one screen, expect **one** feature, because each feature is a full round of approvals. Among the files is `project/behaviour.md`, a one-page list of what your product does; it starts empty and fills up as features are finished.
@@ -132,6 +132,9 @@ The agent first says in one sentence what will happen. Then it asks its question
 | `mobile` | apps for phones and tablets |
 | `desktop` | programs installed on a computer |
 | `backend` | the "behind the scenes" part: services, data, scheduled jobs |
+| `ai` | features that use AI models: chat, summaries, answers from documents, agents |
+| `automation` | connecting existing services: workflows, webhooks, tools such as n8n or Make |
+| `data` | imports, cleaning, spreadsheets, reports and dashboards |
 | `library` | reusable code that other programmers use |
 
 Most products need two: a web app with accounts needs `web` and `backend`; a phone app that talks to a server needs `mobile` and `backend`. The agent proposes them; you confirm.
@@ -174,7 +177,7 @@ You approve, and from then on new features follow the normal cycle.
 # Part 6 — Your role, in practice
 
 ## 6.1 Decide and approve
-At the end of each phase you read a file and a short report. If it is right, you write for example:
+At the end of each phase you read a file and a short report. Questions and approvals come with numbered choices, the suggested one first; if your tool shows them as buttons, click one. You can always write your own answer instead. If it is right, you choose "Approve" (the agent records your name from the profile and today's date) or write for example:
 
 > Approved. Anna Rossi, 2026-12-01.
 
@@ -188,12 +191,13 @@ Every report in the chat is **at most five lines**; say "show me the details" wh
 2. **Open questions and gaps:** what is still unclear. Answer them.
 3. **What was not done or not checked.** A good report says this honestly.
 
-## 6.3 Five questions you can always ask
+## 6.3 Questions you can always ask
 - "Explain this decision in simple words and tell me what it means for the people who will use the product."
 - "What happens if the user does something unexpected here?" (empty field, no internet, a wrong password…)
 - "Which sentence in my spec does this come from?"
 - "What did you assume that I did not tell you?"
 - "How did you check that this works? Show me the result."
+- "Where did you check this, and when?" (for a version, a price, a law, a limit of a service)
 
 ## 6.4 Red flags
 - The agent used a word you do not understand and did not explain it.
@@ -201,6 +205,7 @@ Every report in the chat is **at most five lines**; say "show me the details" wh
 - The agent added something you never asked for (a feature, a licence, an extra tool).
 - The agent says "done" but shows no check result.
 - The agent moved to the next phase without waiting for you.
+- The agent states a version, a price, a law or a limit without saying where and when it checked it.
 
 Reply: "Stop. Re-read `AGENTS.md`. Explain what you did in plain words and wait for my approval."
 
@@ -258,7 +263,7 @@ If you wrote the spec in your own format, clarify first asks you to run `specify
 
 ## 7.4 Plan — how it will be built
 **What you type.** `/nodfirst-plan`
-**What happens.** The agent first lists what it needs to decide and waits. It proposes **the lightest way to build** that meets your needs first. Then it asks **one decision at a time**, with options, sources it checked and a recommendation, explained in plain words. In the Guided profile, technical choices you cannot judge (a programming language version, a test tool) come together, one line of reason each, and you approve them together; anything with a cost, an account or an effect people will see is asked on its own. **It never chooses for you.** If you do not know, say "recommend one and explain the consequences", then decide.
+**What happens.** The agent first lists what it needs to decide and waits. If you chose a stack at `init`, it uses it. Otherwise it researches the options for your goal and proposes **the lightest way to build** that meets your needs first. Then it asks **one decision at a time**, with options, sources it checked and a recommendation, explained in plain words. In the Guided profile, technical choices you cannot judge (a programming language version, a test tool) come together, one line of reason each, and you approve them together; anything with a cost, an account or an effect people will see is asked on its own. **It never chooses for you.** If you do not know, say "recommend one and explain the consequences", then decide.
 **What you get.** `specs/001-name/plan.md`, and for lasting decisions a short **decision record** in `docs/decisions/`.
 **How to check it**
 - For every decision, can you say in one sentence what you chose and why?
@@ -356,13 +361,15 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, new ones ge
 
 # Part 11 — Modules and kinds of project
 
-- The modules chosen at `init` are listed in `project/profile.md`, Section 1. The agent reads them in every phase.
-- `library` is **proven** (on a sandbox project), `web` **partly proven** (on two projects); `backend` has been used once but is still **not yet proven**, and `mobile` and `desktop` are **not yet proven** (careful checklists from standard practice). You can use them: the agent warns you and asks for confirmation.
+- The modules chosen at `init` are listed in `project/profile.md`, Section 1. The agent reads them in every phase, and checks on the web whether anything in their area has changed (new versions, standards, laws): a module is a starting point, not the last word.
+- `library` is **proven** (on a sandbox project), `web` **partly proven** (on two projects); `backend` has been used once but is still **not yet proven**, and `mobile` and `desktop` are **not yet proven** (careful checklists from standard practice). `ai`, `automation` and `data` are new in 0.8 and **not yet proven**: written from current guidance, with sources and dates. You can use them: the agent warns you and asks for confirmation.
 - **Real devices and machines:** for mobile and desktop, some checks can only be done on a real phone or computer. The agent asks you to run the app and report what you see.
 - **Accounts and consoles** (app stores, cloud services, certificates) are always done by you. The task list marks them "Requires human action".
-- If your kind of project has no module (for example features built on AI models), the agent uses the core rules and tells you what it could not check.
+- **AI features** are tested in two ways: the code around the model with ordinary tests, and the model's answers with a fixed set of examples and a minimum score. Running that set costs money each time, so you decide how often.
+- **Automations** built in a tool such as n8n or Make are delivered as the file you import into the tool, a short setup guide, and test cases. You create the connections to your accounts yourself; the agent never puts passwords or keys in the file. Each time it writes the file, it first checks the tool's current documentation for the version you use; it may ask you which version you have.
+- If your kind of project has no module (for example a game or a device), the agent uses the core rules and tells you what it could not check.
 
-*(for developers)* A module has rules, typical quality gates, and checklists for specify, design, plan and tasks. Write a new one from `nodfirst/modules/README.md` after the first real project of that kind.
+*(for developers)* A module has rules, typical quality gates, and checklists for specify, design, plan and tasks. A new module starts **not yet proven**, written from current guidance with its sources; the first real project of that kind reviews it.
 
 ---
 
@@ -383,6 +390,8 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, new ones ge
 | Many tasks for something small | the tasks were split too finely | "Merge the tasks of the same screen or rule, and tell me why if more than 12 remain" |
 | The agent cannot open your Figma link | many agents cannot | export the screens as images; copy colour and font values |
 | The agent says "tests pass" but shows nothing | unverified claim | "Show the command and its result" |
+| A version, price, law or limit has no source | it may come from memory, and be out of date | "Search for it now and tell me the source and the date" |
+| The file for n8n, Make or another tool does not import | it does not match the version you use | tell the agent your tool's version (in the tool's settings or help page) and ask it to check that version's documentation and write the file again |
 | The `/nodfirst-…` commands do not appear | the command files are not installed for your tool | "Install the NodFirst commands for <your tool>" (the agent follows `nodfirst/adapters/README.md`), or mention the playbook file instead |
 | The agent ignores a file | it did not read it | name the file in your message, or "read the Context to read list of the playbook" |
 | The agent reads or prints a password | not allowed | stop, change that password, tell the agent never to read secrets |
@@ -427,21 +436,25 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 - **Agent:** the AI that reads files, writes files and runs checks for you.
 - **Approval:** your explicit "approved". Only you give it.
 - **Backend:** the part of a product users do not see: stores data, applies rules, talks to other services.
+- **Behaviour page** (`project/behaviour.md`): one page with what the product does today, one line per requirement; updated every time a feature or fix is closed.
 - **Branch:** in Git, a separate line of work that is merged when it is ready.
+- **Business page** (`project/business.md`): your goal, the people involved, the legal and business risks with their sources, running costs; written at `init` or `adopt`, read at every new feature.
 - **Change request:** what the agent proposes when an approved document must change (it is wrong, or you changed your mind): what changes, what it touches, which approvals you give again. Nothing approved is edited until you accept it.
-- **Follow-up:** something left for later when you close a feature (an accepted problem, a check, an open task); listed under Follow-ups in the roadmap.
+- **Chosen stack:** the language, framework or hosting you or your team already want; recorded in the profile, and used by the plan instead of researching alternatives.
 - **Commit:** in Git, a saved copy of the project.
 - **Constitution:** the core rules of NodFirst, the same in every project (`nodfirst/constitution.md`).
 - **Contrast:** the difference in brightness between text and its background; low contrast is hard to read.
 - **Decision record:** a short note saying what was decided, why, and what else was considered.
 - **Design system:** the shared rules for how everything looks and behaves.
+- **Evaluation set:** for features that use AI, a fixed list of example questions with the answers expected, and a minimum score; it checks that the AI still behaves after every change.
 - **Feature:** one thing the product does; has its own folder under `specs/`.
+- **Follow-up:** something left for later when you close a feature (an accepted problem, a check, an open task); listed under Follow-ups in the roadmap.
 - **Gate:** a condition that must be met: an approval, or a quality check.
 - **Git:** a tool that keeps the history of a project, so any saved copy can be restored.
 - **Interpretation:** a choice the agent made where your text could be read in two ways.
 - **Light track:** a short route for small fixes (`fix`).
 - **Mode A / B / C:** new spec / revise a spec / adopt material you wrote or collected.
-- **Module:** extra rules for one kind of project (web, mobile…).
+- **Module:** extra rules for one kind of project (web, mobile, AI features, automations…).
 - **Plan:** how the feature will be built.
 - **Playbook:** the instructions file the agent follows for one phase.
 - **Profile (project):** `project/profile.md`, the description of your project and how you work.
@@ -452,10 +465,8 @@ The `examples/shortz/` folder of the NodFirst repository has every document of o
 - **Task:** one small step of the work.
 - **Test:** a small program that checks one behaviour.
 - **Traceability:** the chain requirement → criterion → plan → task → test.
-- **What you are approving:** the five lines at the top of every document you approve; they say what changes for users, what the agent decided for you, what is left out and the risks.
-- **Business page** (`project/business.md`): your goal, the people involved, the legal and business risks with their sources, running costs; written at `init` or `adopt`, read at every new feature.
-- **Behaviour page** (`project/behaviour.md`): one page with what the product does today, one line per requirement; updated every time a feature or fix is closed.
 - **Verification:** the independent check of the finished code against the spec.
+- **What you are approving:** the five lines at the top of every document you approve; they say what changes for users, what the agent decided for you, what is left out and the risks.
 
 ---
 
@@ -469,7 +480,7 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 | Specify | `/nodfirst-specify <idea>` | the box "What you are approving" matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
 | Clarify *(optional)* | `/nodfirst-clarify` | every doubt answered by you · nothing decided in your place |  |
 | Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box "What you are approving" is right · matches your material · the agent's reading of images confirmed · each message says the right thing · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
-| Plan | `/nodfirst-plan` | the box "What you are approving" names every decision taken for you · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
+| Plan | `/nodfirst-plan` | the box "What you are approving" names every decision taken for you · your chosen stack is used, or the options were researched with sources and dates · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
 | Tasks | `/nodfirst-tasks` | the box "What you are approving" names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final verification last |  |
 | Analyze | `/nodfirst-analyze` | no Critical or High finding left, or accepted by you knowingly |  |
 | Implement | `/nodfirst-implement` (next task) | five-line report: what works now · checks passed, with the number of tests · what you must do · deviations explained · nothing unrequested added | yes, for each task |
@@ -561,11 +572,12 @@ docs/decisions/          decision records
 | Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, class-of-input fixes | new in 0.5, not yet used |
 | Grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design` | new in 0.6, tried once on rewritten documents (not on a run) |
 | Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, not yet used |
+| Numbered choices and buttons for questions and approvals, chosen stack in the profile | new in 0.8, not yet used |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |
 | Module `backend` | used once, not yet reviewed line by line |
 | Modules `mobile`, `desktop` | written from standard practice, not yet used |
-| AI-feature module | not written |
+| Modules `ai`, `automation`, `data` | new in 0.8, written from current guidance, not yet used |
 
 Every "not yet used" part improves with its first real use: note what you find in `project/lessons.md`.

@@ -41,6 +41,7 @@ Rules for whoever fills this in:
 ## 4. Technical profile
 | Area | Decision |
 |---|---|
+| Chosen stack (optional) | <language, framework or hosting the human wants, or a house stack; empty: the plan researches the options> |
 | Language / runtime (with minimum version) | |
 | Framework / main libraries | |
 | Data storage | |

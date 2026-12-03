@@ -1,6 +1,6 @@
 # NodFirst constitution
 
-> Version: 0.4.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
+> Version: 0.8.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
 > Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent.
@@ -17,7 +17,7 @@ Rule IDs (C1, C2, …) exist so specs, plans, tasks and reviews can reference th
 
 Phases, in order. Each phase produces a file and ends with **human approval**.
 
-1. **Set-up** → `project/profile.md`: `init` for a new project, `adopt` for an existing code base (once per project)
+1. **Set-up** → `project/profile.md` and `project/business.md`: `init` for a new project, `adopt` for an existing code base (once per project)
 2. **Specify** → `specs/NNN-name/spec.md` (what and why, no technology)
 3. **Clarify** *(optional)* → no ambiguity or open question left in the spec
 4. **Design** *(optional, features with a UI)* → `specs/NNN-name/design.md`
@@ -40,7 +40,7 @@ The profile chooses one way of working. Profiles change **tone, length and batch
 | | **Guided** | **Solo** | **Team** |
 |---|---|---|---|
 | For | people who do not write code | a developer working alone | several people, with review |
-| Language | everyday words; every technical term explained once; one question at a time | technical words allowed; questions may be grouped (at most 3 per message) | technical; questions may be grouped |
+| Language | everyday words; every technical term explained once; one question at a time | technical words allowed; questions may be grouped (at most 3 per message) | technical; questions may be grouped (at most 3 per message) |
 | Documents | template sections that do not apply keep their heading with `N/A – reason` and nothing else | same, plus short reports (summary first, details only on request) | same as Solo |
 | Approvals | the human approves each phase | the human approves each phase; for a **light-track** change, may approve the spec and let the agent implement in the same session (the implementation report is still accepted separately) | each phase approved by the role named in the profile (for example product for the spec, engineering for the plan); approver and date recorded in the file |
 | Implement | one task, then stop, even when asked for more (the agent offers the Solo profile instead) | may run "until T<n>" when the human says so | one task or "until T<n>"; one branch and one pull request per feature |
@@ -56,11 +56,12 @@ If reality and spec diverge, fix the spec first, then the code.
 
 **C2 – Human approval gates.**
 An agent MUST NOT move to the next phase until the human has approved the current one.
-Approval is explicit, never assumed from silence. Only the human approves; when told to, the agent records the approval (status, name, date as given) and changes nothing else. Statuses such as `Clarified` and `Approved` are set the same way: the human says so, the agent records it.
+Approval is explicit, never assumed from silence. Only the human approves; when told to, the agent records the approval (status, name, date as given) and changes nothing else. Choosing "Approve" among offered options is explicit; without a name or date, the agent uses the approver named in the profile and today's date, and says so. Statuses such as `Clarified` and `Approved` are set the same way: the human says so, the agent records it.
 
 **C3 – Do not invent requirements or decisions.**
 If something is ambiguous, an agent MUST ask or mark `[NEEDS CLARIFICATION: question]`, and MUST report every reading it chose in an "Interpretations" list.
 It MUST NOT silently choose product behaviour, add features, widen scope, or add anything (licence, metadata, configuration, dependency) that the spec, plan or tasks do not name.
+**Current facts are looked up, not remembered.** Versions, standards, laws, prices, service limits and file formats of other tools are checked with a web search or the official documentation when they are used, in any phase and with any module, and cited with source and date. A module's rules are a starting checklist: in the plan, check its sources and its area for anything newer.
 
 **C4 – Traceability.**
 Every requirement has an ID (`R1`, `R2`, …). Every task cites the requirement IDs it serves.
@@ -72,6 +73,7 @@ IDs are stable. In references across specs, prefix the feature number (`001-R5`)
 - Business rules and pure logic: unit tests.
 - Boundaries (public API, persistence, authentication): integration tests.
 - Critical user flows, where the project has a user interface: end-to-end tests. Which flows are critical is decided per spec, with the human.
+- Features that depend on a generative model: the code around the model is tested with the model replaced by a fake; the model's behaviour is checked by an evaluation set with a threshold, which counts as a test (module `ai`).
 - Bug fixes: first a failing test that reproduces the bug.
 - A task is not done until its tests exist and pass. A test must be able to fail.
 
