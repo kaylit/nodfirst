@@ -1,6 +1,6 @@
 # Playbook: Specify
 
-**Version:** 0.6 (sizes, Mode D and personal data in material new in 0.6, not yet proven; business items checked new in 0.5; Modes A and B tested on two projects, Mode A on four more; Mode C and `behaviour.md` not yet proven)
+**Version:** 0.6 (Modes A and B used; Modes C and D and the sizes not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
 **Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.

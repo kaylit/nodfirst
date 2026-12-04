@@ -1,6 +1,6 @@
 # Playbook: Tasks
 
-**Version:** 0.6 (test-first and weight per task, criteria check in the set-up, new in 0.6, not yet proven; default tests and done-when written once new in 0.5; tested on six projects)
+**Version:** 0.6 (used on six projects; 0.6 changes not yet proven)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
 **Prompt:** `/nodfirst-tasks` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`. A small feature has no `tasks.md`: its steps are in Part 2 of `feature.md`, written by `plan` with these rules.

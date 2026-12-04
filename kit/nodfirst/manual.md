@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.9.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.9.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -320,14 +320,16 @@ Our booking website. Next we want to add online payments.
 ```
 
 The agent reads the existing project **without changing it**, asks only what it cannot see in the code (starting from your goal), and writes:
-- the project profile, with the commands it found to install, run and test the project;
+- the project profile, with the commands it found to install, run and test the project. It offers to run the tests once, so you know where you start; if you say no, the profile says the starting point is unknown, and you are reminded before the first change to tested code;
 - a "current behaviour" spec (`specs/000-current-behaviour/`): what the product does today, and which parts are covered by tests;
-- a list of risks (parts without tests, security concerns, outdated components), each with a suggested first step;
-- your [business page](#your-business-page), as in a new project. If you know your business well, you can postpone the research.
+- a list of risks (parts without tests, security concerns, outdated components), each with a suggested first step, saved in your roadmap under Follow-ups: first an app with no automatic tests or a project with no single check, then the business research if you postponed it;
+- your [business page](#your-business-page), as in a new project. If people already use your product and it takes payments or personal data, do the research now: you can postpone it, but the agent tells you what stays unchecked and puts it high on your roadmap.
+
+**Several repositories.** If each app has its own Git repository, the agent asks where commits go: usually, the code of each step in the repository of the app it changes, and NodFirst's documents in a repository of their own in the main folder (the agent can create it, leaving the apps out).
 
 You approve, and from then on new features follow the normal cycle. A new spec that changes something the product already does says so, citing the current-behaviour spec.
 
-> **Not yet proven:** `adopt` has not yet been used on a real project. Note anything that goes wrong in `project/lessons.md`.
+> **Not yet proven:** `adopt` has been used once, on a live product with three apps; the changes of 0.9.1 come from that run. Note anything that goes wrong in `project/lessons.md`.
 
 **Next:** [Say what you want](#say-what-you-want)
 
@@ -1248,12 +1250,13 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 |---|---|
 | `init` interview and profile, `specify` (Modes A and B), `plan`, `tasks`, `analyze`, `implement` | proven on two projects before the first release, used on a third after it |
 | Working profile Solo, Git checkpoints, command files for Cursor | used on one real project |
-| `design`, `verify` (with its re-run rule), closing a feature after `verify` | used on one real project and two trial runs (closing four times, once after a partial verification) |
+| `design`, `verify` (with its re-run rule), closing a feature after `verify` | used on one real project and two trial runs (closing five times, once after a partial verification) |
 | Working profile Guided, command files for Claude Code, "What you are approving" box, `project/behaviour.md` | used three times, in trial runs by the maintainer (the last one: the habit diary, 0.8.1); not yet used by a non-technical person |
 | `next` with its drift warning | used twice, in trial runs |
 | Working profile Team, command files for other tools | new in 0.1, not yet used |
 | `fix`, `init update` | used once |
-| `adopt` | new, not yet used |
+| `adopt` | used once (a live product with three apps and three repositories) |
+| Several Git repositories, Baseline in the profile, Follow-ups from adoption, research by default for a live product | new in 0.9.1, not yet used |
 | Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
 | Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, grouped test strategy, default tests written once in tasks | new in 0.5 and 0.6, used once (habit diary) |
 | Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, used once (habit diary) |
@@ -1295,6 +1298,15 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.9.1 — adopting a live product
+From the first real adoption: a live product with three apps, each in its own repository, with payments and personal data.
+- **Several repositories:** the agent asks where commits go (the code of each step in the repository of the app it changes) and follows it while building and checking.
+- **Business research** is done at once for a product already in use with payments or personal data; if you postpone it, what stays unchecked goes high on your roadmap.
+- **Risks are kept:** the risk list of the adoption is saved in your roadmap, with missing tests or a missing single check first.
+- **A known starting point:** if you do not run the tests at adoption, the profile says so and you are reminded before the first change to tested code.
+- The rules grew by under 1%: shorter version lines in the playbooks paid for most of these changes.
+- **To update:** replace `nodfirst/` (`AGENTS.md` is unchanged). Adopted projects with several repositories: add "Repositories" and "Where commits go" to Section 2 of the profile (`/nodfirst-init update` proposes them).
 
 ## 0.9.0 — the right size for the job
 From a real run, the habit diary of the tutorial, which needed about 13,700 words of documents for a small app.

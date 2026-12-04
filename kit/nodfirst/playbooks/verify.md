@@ -1,6 +1,6 @@
 # Playbook: Verify
 
-**Version:** 0.8 (checks open now and at release new in 0.8, not yet proven; business items checked new in 0.7; severity by impact and the re-run rule used once; seven runs on full features, one partial, one on a light fix; closing used five times)
+**Version:** 0.8 (used on one real project and three trial runs, closing five times; 0.8 changes not yet proven)
 **Purpose:** an independent check that the finished code does what the approved spec says, nothing more and nothing less, and respects the plan and the constitution (C14). It complements `analyze`, which checks the documents before the code exists.
 **Prompt:** `/nodfirst-verify` (or mention `nodfirst/playbooks/verify.md`), **in a new chat**, ideally with another model or another agent than the one that implemented the feature. To close the feature afterwards: `/nodfirst-verify close` followed by the findings you accept, each with a reason (any chat).
 **Output:** `specs/NNN-feature-name/verification.md` (the only file you may create or overwrite). Nothing else changes, except the lines named in "Closing the feature" when the human closes it.
@@ -9,7 +9,7 @@
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `design.md` if any, `plan.md`, `tasks.md`, `analysis.md` (small: `feature.md` and `analysis.md`; a light fix has only `spec.md`: read the specs it changes instead; a sketch is not verified); then the code and tests the tasks name, and the rest of the code base as needed.
 
 ## Preconditions
-- **Light fix** (`Track: Light` in the spec): there is no `tasks.md`. The change is the commit or commits of the fix (`fix NNN done`); verify against the light spec, the specs and plan decisions it changes, and that diff. This is not a partial verification.
+- **Light fix** (`Track: Light` in the spec): there is no `tasks.md`. The change is the commit or commits of the fix (`fix NNN done`, in every repository the profile lists); verify against the light spec, the specs and plan decisions it changes, and that diff. This is not a partial verification.
 - **Full track:** all tasks of the feature are `[x]`. If not, say which are open and ask whether to verify what exists (a partial verification says so in its header).
 - **Independence:** if this chat also wrote code for the feature, say so and recommend a new chat; continue only if the human insists, and write it in the header.
 

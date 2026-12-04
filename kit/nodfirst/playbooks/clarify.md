@@ -1,6 +1,6 @@
 # Playbook: Clarify
 
-**Version:** 0.2 (small features new in 0.2; not yet proven)
+**Version:** 0.2 (not yet proven)
 **Purpose:** remove ambiguity from a spec before planning: resolve open questions and find the gaps nobody wrote down. Works on specs written by the agent and on specs the human wrote by hand.
 **Prompt:** `/nodfirst-clarify` (or mention `nodfirst/playbooks/clarify.md`) (add a feature number only if it is not the active one). Extra instructions below.
 **Output:** the spec updated in place (revision rules of `specify`, Mode B), with no open questions left. When the human says the spec is clarified, the agent records the status `Clarified` (C2).

@@ -29,6 +29,8 @@ Rules for whoever fills this in:
 - **Language of conversation:** <the language the human uses with the agent>
 - **Language of specs and project documents:** <default: English; another language only if the human asks>
 - **Git checkpoints:** <none | the agent commits after each approval | the human commits>
+- **Repositories:** <one | each app → its folder; the NodFirst repository: the root folder, or none (no checkpoints for NodFirst files)>
+- **Where commits go:** <one repository | code in the repository of the app a task changes; NodFirst files in the NodFirst repository>
 - **Branches and review (Team):** <branch per feature, pull request, required reviewers, CI>
 
 ## 3. v1 scope
@@ -51,7 +53,8 @@ Rules for whoever fills this in:
 ## 5. Commands
 <!-- Filled by the scaffolding task of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
 - **Set-up:** TBD
-- **Single quality command (runs every gate below):** TBD
+- **Single quality command (runs every gate below):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
+- **Baseline:** <for each app: tests, failures, time, date | unknown (tests not run at adoption)>
 - **Other:** TBD
 
 ## 6. Quality gates (a task is done only if all pass)

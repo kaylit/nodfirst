@@ -1,12 +1,12 @@
 # Playbook: Next (where are we, what now?)
 
-**Version:** 0.6 (small and sketch states, next step as a choice, new in 0.6, not yet proven; drift warning used in one trial; light-track states not yet proven)
+**Version:** 0.7 (drift warning used twice; light-track states and 0.6-0.7 changes not yet proven)
 **Purpose:** read the project files and tell the human, in a few lines, where the project stands and what to do next. Safe to run at any time.
 **Prompt:** `/nodfirst-next` (or mention `nodfirst/playbooks/next.md`), or simply ask "where are we?".
 **Output:** a short answer in the chat. **No file changes.**
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `project/profile.md`, the header of `project/business.md` and `project/roadmap.md` if they exist, and for every folder in `specs/`: the header (status, approval) of `spec.md`, `feature.md` (both parts), `sketch.md`, `design.md`, `plan.md`, `tasks.md`, `analysis.md`, `verification.md`, and the task checkboxes. With Git: the commit list since the last `feature NNN closed` or `fix NNN done` commit.
+`AGENTS.md`, `project/profile.md`, the header of `project/business.md` and `project/roadmap.md` if they exist, and for every folder in `specs/`: the header (status, approval) of `spec.md`, `feature.md` (both parts), `sketch.md`, `design.md`, `plan.md`, `tasks.md`, `analysis.md`, `verification.md`, and the task checkboxes. With Git: the commit list since the last `feature NNN closed`, `fix NNN done` or `nodfirst: project adopted` commit; with several repositories, the commits of each since that commit's date.
 
 ## Instructions for the agent
 
@@ -18,6 +18,7 @@ Follow the working profile's language (constitution, Section 2). Read only; chan
    - **light track** (`Track: Light` in the spec): spec `Draft` → review and approval; approved but not implemented → `/nodfirst-fix` in a new chat to implement it; implemented but the report not yet accepted → the human reviews it; accepted and security-relevant, no verification → `/nodfirst-verify` in a new chat; verification without **Closure** → the human closes it (`/nodfirst-verify close`); otherwise → finished. Skip the rest of this list.
    - **sketch** (`sketch.md`): `Draft` → review and approval; steps not all `[x]` → `implement`; done, no "Result" → the human fills it in; result recorded → finished as a prototype: suggest growing it (`specify`, Mode D) or the next roadmap item. Skip the rest of this list.
    - **small** (`feature.md`): read "spec" as Part 1, "plan" and "tasks" as Part 2, with no design step; then as below.
+   - no active feature and Follow-ups marked `(first)` in the roadmap → suggest those before the Features list;
    - no spec → `specify`;
    - spec `Draft` with open questions → answer them or `clarify`;
    - spec `Draft` or `Clarified` without open questions → the human reviews and approves the spec;
@@ -32,7 +33,7 @@ Follow the working profile's language (constitution, Section 2). Read only; chan
    - verification with Critical or High findings and no **Closure** section → the human decides: fix them (`tasks` revision; small: `plan` revision of Part 2; then `verify` again in a new chat) or close the feature accepting them (`/nodfirst-verify close` with the findings accepted and their reasons);
    - verification with no Critical or High finding and no **Closure** section → the human does the "Needs a human" checks open now (name them; checks at release can wait), then closes the feature (`/nodfirst-verify close`);
    - **Closure** recorded → the feature is finished: suggest the next roadmap item, and mention the follow-ups of accepted findings.
-4. **Look for warnings:** `project/business.md` research postponed, when the next feature handles personal data or payments, or the next roadmap item puts the product online (suggest `/nodfirst-init update` to do it); research verified more than 12 months ago (suggest `/nodfirst-init update`, which refreshes it); a file changed after its approval stamp (changes to Section 0 of the profile and lighter cases recorded in a change log do not count); a task in progress `[~]` with no report; a change request that nobody has answered; a "Requires human action" item ahead; Commands still TBD after the scaffolding task; **drift:** commits since the last closed feature or fix that change code or tests and are not a task, sketch-step or fix commit (`T<n> done`, `S<n> done`, `fix NNN done`): list them and suggest `/nodfirst-fix` to record each change, or a spec update.
+4. **Look for warnings:** `project/business.md` research postponed, when the product is already in use, the next feature handles personal data or payments, or the next roadmap item puts the product online (suggest `/nodfirst-init update` to do it); research verified more than 12 months ago (suggest `/nodfirst-init update`, which refreshes it); a file changed after its approval stamp (changes to Section 0 of the profile and lighter cases recorded in a change log do not count); a task in progress `[~]` with no report; a change request that nobody has answered; a "Requires human action" item ahead; Commands still TBD after the scaffolding task; `Baseline: unknown` before the first task that touches tested code (suggest running the tests once); **drift:** commits since the last closed feature or fix that change code or tests and are not a task, sketch-step or fix commit (`T<n> done`, `S<n> done`, `fix NNN done`): list them and suggest `/nodfirst-fix` to record each change, or a spec update.
 5. **Answer** in at most ten lines:
    - **Where we are:** one sentence.
    - **What is waiting for you** (decisions, approvals, actions outside the computer), if anything.

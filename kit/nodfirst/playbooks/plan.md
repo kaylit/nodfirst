@@ -1,6 +1,6 @@
 # Playbook: Plan
 
-**Version:** 0.7 (small size, checks by size and established solutions new in 0.7, not yet proven; chosen stack new in 0.6; grouped test strategy and spec-cited security table new in 0.5; lightest-first used three times; tested on six projects)
+**Version:** 0.7 (used on six projects; 0.7 changes not yet proven)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nodfirst-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`; for a small feature, Part 2 of `feature.md` (plan and steps together, one approval).

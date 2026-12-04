@@ -7,6 +7,24 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.9.1] — 2026-12-04 — adopting a live product
+
+**Updating from 0.9.0:** replace `nodfirst/`; adopted projects with several Git repositories add "Where commits go" to Section 2 of the profile.
+
+From the first real `adopt`: a live product of three apps in three Git repositories, with payments and personal data (Solo, Cursor). Reviewed by an independent agent before release; its findings are fixed below.
+
+### The kit (`kit/`)
+- **Changed** `adopt` (0.5): several repositories handled (where code commits go, default the repository of the app a task changes; where NodFirst files go); `Baseline: unknown` recorded when the human declines the test run; business research by default for a product in use with payments or personal data, a postponement naming what stays unchecked as the first follow-up; the risk list saved as roadmap Follow-ups (before: only in the summary), an app with no test runner or no single quality command first (C4, C5); the adoption commit includes `specs/` with its `.gitkeep`; the next step offered as a choice.
+- **Changed** constitution, Section 4: with several repositories, one commit per repository touched with the same message, the kit and NodFirst files only in the NodFirst repository, and for Team a branch and pull request in each repository touched. `adopt` lists the repositories and, if the root folder is not one, offers `git init` there (app folders in `.gitignore`) or no checkpoints for NodFirst files.
+- **Changed** `implement` (0.9): one commit per repository touched; records the first test run as Baseline when it was unknown. `fix` (0.6) and `verify`: commits of a fix in every listed repository. `next` (0.7): drift counted per repository from the date of the last close, fix or adoption commit; Follow-ups marked `(first)` suggested before the Features; the postponed-research warning also for a product already in use. `init update` proposes "Repositories" only with several repositories.
+- **Changed** `project/profile.md` skeleton: "Repositories" and "Where commits go" in Section 2; "Baseline" per app and a note on one quality command per app plus a root one in Section 5.
+- **Changed** order of adoption follow-ups: missing test runner or quality command first, then postponed research; format `- <what> – from adoption`, `(first)` where the human chose.
+- **Changed** version lines of all playbooks, shortened to their state and aligned with "Status of the kit"; the history stays here. Net size of `AGENTS.md`, constitution and playbooks: 19,144 → 19,323 words (+0.9%).
+- **Changed** `nodfirst/manual.md` (0.9.1): "Adopt a project that already has code" (test run, risks in Follow-ups, research for a live product, several repositories), status of the kit, What's new.
+
+### The repository
+- **Changed** `ROADMAP.md`, `README.md`.
+
 ## [0.9.0] — 2026-12-04 — the right size for the job
 
 **Updating from 0.8.1:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added); then `/nodfirst-init update` to re-copy the command files. No profile change.

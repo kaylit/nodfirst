@@ -2,6 +2,14 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.9.1
+- **Replace:** `nodfirst/`. `AGENTS.md` and the command files are unchanged.
+- **Profile:** new lines "Repositories" and "Where commits go" (Section 2) and "Baseline" (Section 5). Adopted projects with several Git repositories: add the first two (for example "code in the repository of the app a task changes; NodFirst files in the NodFirst repository"); `init update` proposes them only in that case.
+- **`adopt` (0.5):** asks where commits go when it finds several repositories; offers to run the tests once and records `Baseline: unknown` if declined; business research now by default for a product in use with payments or personal data, and a postponement names what stays unchecked as the first follow-up; the risk list is saved as roadmap Follow-ups, missing test runners or single quality command first; the adoption commit creates and holds `specs/.gitkeep` and `docs/decisions/.gitkeep`; the next step is offered as a choice.
+- **Constitution, Section 4:** several repositories: one commit per repository touched, same message; kit and NodFirst files only in the NodFirst repository; Team: branch and pull request in each repository touched.
+- **`implement`, `fix`, `verify`, `next`:** commits per repository as above; `implement` fills an unknown Baseline with its first test run; `next` counts drift per repository from the last close, fix or adoption commit, suggests Follow-ups marked `(first)` first, and warns about postponed research for a product in use.
+- **Playbooks:** shorter version lines (history is in `CHANGELOG.md`).
+
 ## 0.9.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`); then `/nodfirst-init update` re-copies the command files, which now name each tool's question tool.
 - **Profile and project files:** no change.

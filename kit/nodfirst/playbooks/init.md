@@ -1,6 +1,6 @@
 # Playbook: Init (new project)
 
-**Version:** 0.7 (concrete success question, quieter module notice in Guided and material warning new in 0.7, not yet proven; chosen stack new in 0.6; goal first and business research new in 0.5; interview used on five projects)
+**Version:** 0.7 (proven on two projects, used on three more; 0.7 changes not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nodfirst-init` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nodfirst-init update`.
 **Output:** `project/profile.md` filled in, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
@@ -65,7 +65,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 ## After a kit update (`/nodfirst-init update`)
 Use when the human has replaced the `nodfirst/` folder with a newer version.
 1. Compare `nodfirst/VERSION` with the version in the profile header. Read `nodfirst/CHANGES.md` for every version between the two, and list what it says to replace (for example `AGENTS.md`): if a listed file still differs from the new kit, tell the human. Ask what changed only if `CHANGES.md` is missing.
-2. If `project/business.md` is missing, postponed or verified more than 12 months ago, draft it (or a refreshed version, changes marked) as step 5 says, and write it when the human approves. List the sections or fields the new profile skeleton expects (step 7) and propose them; never remove or rewrite the human's content. Create the project files, and add the sections to existing ones, that `CHANGES.md` names, drafted from the existing documents as it says, and propose any move it describes; never overwrite an existing file. The human approves.
+2. If `project/business.md` is missing, postponed or verified more than 12 months ago, draft it (or a refreshed version, changes marked) as step 5 says, and write it when the human approves. List the sections or fields the new profile skeleton expects (step 7) and propose those that apply (for example "Repositories" only with several Git repositories); never remove or rewrite the human's content. Create the project files, and add the sections to existing ones, that `CHANGES.md` names, drafted from the existing documents as it says, and propose any move it describes; never overwrite an existing file. The human approves.
 3. Re-copy the command files for the human's tool (`nodfirst/adapters/README.md`), replacing only files whose name starts with `nodfirst-`.
    **Kit files outside `nodfirst/`** (`AGENTS.md`, `CLAUDE.md`) are replaced only when `CHANGES.md` says so, keeping every block another tool added (for example between `<!-- BEGIN:… -->` and `<!-- END:… -->` lines) at the end; list what you kept.
 4. List any playbook or rule that changed in a way that affects work in progress (a feature between phases). Do not change existing specs, plans or tasks.

@@ -1,6 +1,6 @@
 # Playbook: Design
 
-**Version:** 0.5 (no design phase for small features new in 0.5; messages by meaning, with exact wording in the text catalogue, new in 0.4; blocking-notice check used once; used on two projects, one feature each; not yet with images or a design-tool file)
+**Version:** 0.5 (used on two features, not yet with images; 0.5 change not yet proven)
 **Purpose:** for a feature with a user interface, describe what users see and do: flows, screens, states, components, copy, and accessibility. The human may provide a written description, images, links to design tools (for example Figma), or any mix.
 **Prompt:** `/nodfirst-design` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
