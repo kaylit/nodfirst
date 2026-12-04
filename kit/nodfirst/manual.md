@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.9.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.9.2 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -328,6 +328,13 @@ The agent reads the existing project **without changing it**, asks only what it 
 **Several repositories.** If each app has its own Git repository, the agent asks where commits go: usually, the code of each step in the repository of the app it changes, and NodFirst's documents in a repository of their own in the main folder (the agent can create it, leaving the apps out).
 
 You approve, and from then on new features follow the normal cycle. A new spec that changes something the product already does says so, citing the current-behaviour spec.
+
+## Changing what the product already does
+The current-behaviour spec is a map at a large scale; details are added where you work. Before writing a change, the agent reads the code and tests of that part, tells you how it works today and where it saw it, and waits for your confirmation.
+
+- **One behaviour:** `/nodfirst-fix Guests may request 5 songs instead of 3.`
+- **A bigger change:** `/nodfirst-specify Change how the queue is reordered.`
+- **Something the map does not list**, but you know exists: say where you see it. `/nodfirst-specify Mode B on 000: hosts can duplicate an event (Events page, "Duplicate" button).` The agent finds it in the code, describes it, and adds it to the map with your approval; then you change it as above.
 
 > **Not yet proven:** `adopt` has been used once, on a live product with three apps; the changes of 0.9.1 come from that run. Note anything that goes wrong in `project/lessons.md`.
 
@@ -1257,6 +1264,7 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | `fix`, `init update` | used once |
 | `adopt` | used once (a live product with three apps and three repositories) |
 | Several Git repositories, Baseline in the profile, Follow-ups from adoption, research by default for a live product | new in 0.9.1, not yet used |
+| Reading the code before changing what an adopted product does; adding missing behaviour to the current-behaviour spec | new in 0.9.2, not yet used |
 | Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
 | Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, grouped test strategy, default tests written once in tasks | new in 0.5 and 0.6, used once (habit diary) |
 | Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, used once (habit diary) |
@@ -1298,6 +1306,12 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.9.2 — changing what an adopted product already does
+- Before a change to something the product already does, the agent reads the code and tests of that part, tells you how it works today with where it saw it, and waits for your confirmation.
+- Behaviour the adoption did not list can be added to the current-behaviour spec first, from where you see it in the product; then it is changed like the rest.
+- `fix` reads the code first too. Roadmap follow-ups have one format everywhere. The rules grew by 0.2%.
+- **To update:** replace `nodfirst/`.
 
 ## 0.9.1 — adopting a live product
 From the first real adoption: a live product with three apps, each in its own repository, with payments and personal data.

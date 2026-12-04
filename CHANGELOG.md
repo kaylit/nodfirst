@@ -7,6 +7,16 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.9.2] — 2026-12-04 — changing what an adopted product already does
+
+**Updating from 0.9.1:** replace `nodfirst/`.
+
+### The kit (`kit/`)
+- **Changed** `specify` (0.7): for an adopted product, the code and tests of what the idea changes are read first; today's behaviour is described with evidence and confirmed by the human; behaviour missing from `specs/000-current-behaviour/` is proposed for it (Mode B on 000) before the change; unclear behaviour stays an open question. Mode C and B texts shortened.
+- **Changed** `fix` (0.7): reads the code and tests concerned first; behaviour no spec describes is proposed for spec 000 before the fix; report rule shortened.
+- **Changed** `init`: Follow-ups as `- <what> – from <source>`, the format `adopt` and `verify` use.
+- **Changed** `nodfirst/manual.md` (0.9.2): "Changing what the product already does" under "Adopt a project that already has code", status of the kit, What's new. Size of `AGENTS.md`, constitution and playbooks: 19,323 → 19,364 words (+0.2%).
+
 ## [0.9.1] — 2026-12-04 — adopting a live product
 
 **Updating from 0.9.0:** replace `nodfirst/`; adopted projects with several Git repositories add "Where commits go" to Section 2 of the profile.

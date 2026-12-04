@@ -2,6 +2,10 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.9.2
+- **Replace:** `nodfirst/`. No change to `AGENTS.md`, the command files or the profile.
+- **`specify` (0.7):** for an adopted product, reads the code and tests of what the idea changes, describes today's behaviour with evidence for confirmation, and proposes adding behaviour missing from spec 000 (Mode B on 000) before going on. **`fix` (0.7):** reads the code and tests first, with the same rule. **`init`:** Follow-ups as `- <what> – from <source>`.
+
 ## 0.9.1
 - **Replace:** `nodfirst/`. `AGENTS.md` and the command files are unchanged.
 - **Profile:** new lines "Repositories" and "Where commits go" (Section 2) and "Baseline" (Section 5). Adopted projects with several Git repositories: add the first two (for example "code in the repository of the app a task changes; NodFirst files in the NodFirst repository"); `init update` proposes them only in that case.

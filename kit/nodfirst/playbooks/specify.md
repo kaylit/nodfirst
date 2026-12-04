@@ -1,12 +1,12 @@
 # Playbook: Specify
 
-**Version:** 0.6 (Modes A and B used; Modes C and D and the sizes not yet proven)
+**Version:** 0.7 (Modes A and B used; Modes C and D, the sizes and reading the code of an adopted product not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
 **Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.
 
 ## Context to read (do not ask the human to attach it)
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), the template of the chosen size (`nodfirst/templates/spec-template.md`, `feature-template.md` or `sketch-template.md`), `project/business.md` if it exists; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), the template of the chosen size (`nodfirst/templates/spec-template.md`, `feature-template.md` or `sketch-template.md`), `project/business.md` if it exists; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; for an adopted product, also the code and tests of what the idea changes; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
 
 ## Instructions for the agent
 
@@ -14,14 +14,15 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 
 ### Mode A: new spec
 
-1. **Understand the idea.** Restate it in 2-3 sentences and list your assumptions. Do not write the spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nodfirst-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when none of its signals applies, standard otherwise, sketch when the human wants to try an idea before building it properly. The human chooses.
+1. **Understand the idea.** Restate it in 2-3 sentences with your assumptions; no spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nodfirst-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when none of its signals applies, standard otherwise, sketch when the human wants to try an idea before building it properly. The human chooses.
+   **Existing behaviour** (adopted product): if the idea changes what the product already does, first read the code and tests of that area, in every repository it touches; describe today's behaviour with where you saw it and ask the human to confirm. If spec 000 does not describe it, propose adding it there (Mode B on 000) before going on. What the code does not make clear is an open question, never a guess.
 2. **Ask before writing.** Ask only questions that would change the spec materially, one at a time (Solo and Team profiles: up to three per message), with your proposed default. At most 5. Prefer: who the user is, what is in/out of scope, what happens on failure, what is critical. Do not ask about technology.
 3. **Create** the file of the chosen size in `specs/NNN-feature-name/` (next free three-digit number, short kebab-case name): `spec.md` (number everything: `US`, `R`, `AC`; keep the section numbers), Part 1 of `feature.md` (one series of IDs, `AC`; respect its word limit), or `sketch.md` (all of it, including the steps, each with its test or "none"). A section that does not apply keeps its heading and `N/A – reason` (C13). Set `Active feature` in `project/profile.md`, Section 0, to the new folder and say so in the report. For a sketch, go to step 7 (its two sketch checks), then step 8.
 4. **Mark unknowns** as `[NEEDS CLARIFICATION: question]` and an entry in "Open questions". Do not guess product behaviour (C3).
 5. **Look for what is missing.** Ask what a careful reviewer would find absent: failure cases, limits, lifetimes, who may do what, what happens offline, what is logged. Add each as a requirement, a decision in "Security and privacy", or an open question. Apply the "Specify" checklist of every active module.
-   - **Boundary inputs.** For anything people type: empty, too long (and how length is counted), spaces at the ends, upper and lower case, accents. State what happens in each case. Deeper checklists (text encodings, digits of other scripts, wrong types from a calling program) are in the active modules, for example `library`.
+   - **Boundary inputs.** For anything people type: empty, too long (and how length is counted), spaces at the ends, upper and lower case, accents; state what happens in each case. Deeper checklists are in the active modules.
    - **Business and risks.** List the items of `project/business.md` this feature touches and cover each with a requirement, a security point or an open question. If the feature raises a risk the file does not have, propose adding it (a change request to that file).
-   - **Prerequisites.** Something no spec describes yet (for example signing in) is not specified here: record it as an assumption and an open question, and suggest it for `project/roadmap.md`.
+   - **Prerequisites.** Something no spec describes yet (for example signing in) is an assumption and an open question here, suggested for `project/roadmap.md`.
 6. **Keep it technology-free.** No frameworks, libraries, database, endpoints or code. Technology in the idea becomes a constraint under "Open questions" for the plan.
 7. **Check your work** before showing it (small feature: the checks on requirements apply to the criteria; skip stories and "every criterion cites a requirement"; sketch: only that every step touching logic on data, money or security has a test, and that no real personal data is used):
    - Every requirement is testable and has an ID and a story.
@@ -50,15 +51,15 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 7. **Stop.** Show three lists:
    - **Changes:** what changed, with IDs added, changed or withdrawn.
    - **Interpretations:** every ambiguity in the change request, the reading you chose and the alternative. Never resolve an ambiguity silently.
-   - **Downstream impact:** the other specs, the sections of the plan (test strategy, security table, change log) and the tasks (mapping, tests) that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
+   - **Downstream impact:** the other specs, plan sections and tasks that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
 
 ### Mode C: adopt material the human wrote or collected
 
-Use when the human already has a spec in their own words, a document, notes, a product brief, screenshots, mockups or links (for example Figma), and wants them turned into a spec in the template.
+For a spec, document, notes, brief, screenshots, mockups or links (for example Figma) the human already has.
 
 1. **List what you received** (each file or link, with what it appears to contain). Links you cannot open: say so and ask for an export (image, PDF or text); never guess their content. Personal data of real people in the material: C6. Before the human attaches anything, say once that removing or changing such data first is safest.
-2. **Keep the human's words.** Do not rewrite meaning. Map each statement to the template (story, requirement, criterion, out of scope, open question) and show the **mapping list**: source sentence → place in the spec. Anything that does not fit the template goes to "Open questions", not to the bin.
-3. **Images and mockups are evidence of behaviour only when they show it.** Write down what you *read* from each (screens, actions, texts, states) and ask the human to confirm that reading. A screen shows what users see; it does not by itself prove a rule (a limit, a permission, a lifetime): such rules become open questions. Visual style goes to the design phase, not to the spec.
+2. **Keep the human's words;** do not rewrite meaning. Map each statement to the template (story, requirement, criterion, out of scope, open question) and show the **mapping list**: source sentence → place in the spec. What does not fit goes to "Open questions".
+3. **Images and mockups are evidence of behaviour only when they show it.** Write down what you *read* from each (screens, actions, texts, states) for the human to confirm. A screen does not prove a rule (a limit, a permission, a lifetime): such rules become open questions. Visual style goes to the design phase.
 4. **Conflicts are reported, never resolved silently:** between two documents, between text and image, or between the material and the constitution. Order of authority when the human has not said otherwise: the human's explicit statement in this conversation > written spec text > images and mockups > inferred intent.
 5. Then continue as in Mode A from step 4 (mark unknowns, look for what is missing, keep it technology-free, check, stop). Add to "Stop": the mapping list, the reading of each image, and the conflicts found.
 
