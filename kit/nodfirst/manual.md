@@ -161,17 +161,103 @@ Two optional steps, for unclear ideas and for screens, are in [The cycle on one 
 
 # Tutorial: a habit diary
 
-> **Note:** This tutorial is being written from a real run and will come in a later version. It will follow one small product, a personal habit diary, from the first message to the closed feature, with every question, document and approval.
+This is a real run, done on 4 December 2026 with kit 0.8.1, the Guided way of working and Claude Code. It follows one small product from the first message to the closed feature: a habit diary where people tick off their habits each day and look back at how it went. It took about three hours. What it cost is at the end.
 
-Until then, two complete examples show the same path with real documents:
-- **BuddySplit**, a page where flatmates split shared expenses, built in the Guided way of working from `init` to the closed feature: the `examples/buddysplit/` folder of the NodFirst repository.
-- **Shortz**, a small web app that shortens links, built and put online: `examples/shortz/`.
+Every quoted box below is what the agent really wrote. Your project will differ in the details, not in the steps.
 
-What you can learn from each is in [Worked examples](#worked-examples).
+## 1. The first message
+In a new chat, inside an empty project folder with the kit copied in, the owner typed this (in Italian; write in your own language):
+
+```
+follow nodfirst/playbooks/init.md
+I want to build an app to keep a diary of my habits. Explain everything in simple words.
+Before the spec, ask me about the goal, the people involved and the risks, one at a time,
+with a few numbered options. Do not choose the technology for me: propose options with a reason.
+```
+
+The last two lines are optional: the kit already works this way. Writing them did no harm.
+
+## 2. The questions about the goal and the risks
+The agent asked what problem the app solves, for whom, and **how you will know it worked**. That last question is the one that makes you stop and think.
+
+> **Your part:** answer with something you could notice in a month. Here: "a person creates a first habit within a few minutes and is still recording it two weeks later". If nothing comes to mind, answer "not sure yet": the agent asks again at the end.
+
+Then the agent searched the web and wrote a one-page `project/business.md`. Three findings the owner had not thought of:
+- **Safari may delete the diary** after about seven days without a visit, and changing phone loses it too. The owner chose a clear warning, no backup file.
+- **Anyone holding the phone can read the habits**, which may be personal (health, medicines). Said in the warning.
+- **The web address must be chosen before real people use the app:** a new address does not carry their diaries over.
+
+> **Note:** when the agent picked the "web" set of checks, it said that some of them have not been proven on real projects yet. It is an honest notice, not a problem: you can go on.
+
+## 3. The spec
+`/nodfirst-specify` produced the spec. You read only the box at the top:
+
+> People create habits (every day or chosen weekdays), mark them done with one tap, fix up to 7 days back, and see a monthly calendar per habit.
+> Decided for you: names up to 60 characters and unique, at most 50 habits, no marks before a habit was created; deleting erases its history for good.
+> Left out: accounts, reminders, backup, streaks, offline use, installation. Risk: a lost diary cannot be recovered.
+
+> **Your part:** check the "Decided for you" line. Each item is a choice the agent made on your behalf; change any you disagree with before approving.
+
+## 4. The plan and the steps
+`/nodfirst-plan` chose the lightest way that met the spec: plain web pages with no build step, free static hosting, data kept only in the browser. Its box names what costs you something: an account with the hosting provider, your name and contact in the privacy page, and a date by which a development tool must be updated.
+
+`/nodfirst-tasks` split the work into 20 small steps, one screen at a time, then the final checks. The box explains why there are more than 12: seven screens.
+
+## 5. The check of the documents
+`/nodfirst-analyze` reads spec, plan and steps together and looks for gaps. Here it ran **four times**: the first run found two critical problems, the second a medium one, the third and fourth only medium and low ones. After each run the agent proposed the fixes, the owner approved them, and the documents were approved again.
+
+> **Stop the agent if:** it starts building after a change to the documents without a new check. In this run it caught itself: "the last check is older than the fixes".
+
+This is the slowest part of the cycle today: about half an hour here, before any code. A later version of the kit will make it shorter.
+
+## 6. Building
+`/nodfirst-implement` builds one step at a time: it writes the tests first, makes them fail, writes the code, runs every check and saves a copy with Git. The first steps took a minute or two; later ones took 5 to 20 minutes, because every step re-runs all the tests written so far, in two browsers and at two screen widths.
+
+Two moments needed the owner:
+- **A security warning** in a development tool. The agent proposed the newer version already allowed by the plan. The owner accepted; the plan was approved again.
+- **A step that seemed stuck** for many minutes. If no output moves for several minutes, interrupt and ask: "Are you stuck? Close the servers you started and run the tests once."
+
+> **Your part:** at the end of each step, look at the screen it built. If you do not know how to open it, ask the agent.
+
+## 7. Your own checks
+One step is yours: trying the app by hand with the keyboard only, with VoiceOver, in real Safari, in light and dark theme, with text at 200% and "reduce motion" on. The agent wrote the list in `manual-checks.md`; the owner ticked each line. About half an hour.
+
+## 8. Changing your mind: not publishing
+The last two steps would put the diary online. The owner decided not to publish, and wrote:
+
+```
+I do not want to publish the app. Propose a change request to remove the last two steps,
+postponed until I decide to publish, and tell me which criteria stay unproven.
+```
+
+The agent never skips approved steps in silence: it proposed the change, the owner approved it, and what can only be checked on a live site was marked "deferred to publishing".
+
+## 9. The independent check and closing
+`/nodfirst-verify`, in a new chat, re-read everything and ran all the checks. Result: every requirement met, and one low finding (an invisible character pasted inside a name allows two names that look the same). The verdict was "partly verified" only because of the publishing checks the owner had deferred.
+
+> **Your part:** accept or fix each finding. Here the owner accepted the low one: rare, harmless, and fixing it would have cost another full round. Then he closed the feature, and the agent proposed two lessons for `project/lessons.md`.
+
+## What it cost
+
+| | Habit diary |
+|---|---|
+| Time | 3 h 10 min: 40 min before any code, 2 h 15 min building, 15 min checking and closing |
+| Your approvals | 8: three first approvals, five more after changes (mostly from the document checks) |
+| Documents | about 13,700 words (you read the boxes, about 30 lines) |
+| Code | about 1,300 lines of app, 2,700 lines of tests |
+| Problems after building | 1, low |
+
+The documents are long for an app this small; making them proportionate is the first item of the kit's roadmap (`ROADMAP.md` in the NodFirst repository).
+
+## What to take away
+- **Read the boxes, not the documents.** Every approval in this run was decided from the box.
+- **The questions at the start pay off.** The three risks above would have surfaced only after release.
+- **"Not now" is a valid answer.** Publishing was deferred with one message, and nothing was lost.
 
 **Next:** [Start a new project](#start-a-new-project)
 
 ---
+
 # Guides
 <!-- section -->
 Help for one task at a time. Each guide says when you need it, what the agent does and what you do, what to check, and when to stop the agent.
