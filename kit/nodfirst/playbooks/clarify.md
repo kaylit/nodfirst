@@ -2,7 +2,7 @@
 
 **Version:** 0.2 (not yet proven)
 **Purpose:** remove ambiguity from a spec before planning: resolve open questions and find the gaps nobody wrote down. Works on specs written by the agent and on specs the human wrote by hand.
-**Prompt:** `/nodfirst-clarify` (or mention `nodfirst/playbooks/clarify.md`) (add a feature number only if it is not the active one). Extra instructions below.
+**Prompt:** `/nf-clarify` (or mention `nodfirst/playbooks/clarify.md`) (add a feature number only if it is not the active one). Extra instructions below.
 **Output:** the spec updated in place (revision rules of `specify`, Mode B), with no open questions left. When the human says the spec is clarified, the agent records the status `Clarified` (C2).
 
 ## Context to read (do not ask the human to attach it)
@@ -41,7 +41,7 @@ Follow `nodfirst/constitution.md`, especially C1, C2, C3, C4 and C6.
 - Ask more questions at once than the working profile allows (Guided: one; Solo and Team: up to three).
 
 ## Example
-Prompt: `/nodfirst-clarify`
+Prompt: `/nf-clarify`
 Agent's first message (abridged): "I found 7 points. Blocks planning: (1) the spec says 'sign in quickly' with no limit: what is acceptable? (2) nothing says what happens after 5 wrong passwords. Improves quality: (3) the word 'member' and 'user' are both used. Do you confirm this list?"
 
 ## Extra instructions

@@ -15,14 +15,14 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 - **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
 - **Reports (C13):** at most five lines, including interpretations, open questions and what was not done or not run; details go in the file or the commit. Never claim a check that did not run.
 - **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's question tool when it has one (the command file names it; multiple selection for lists of defaults). Otherwise end the message with the question in bold on its own line, then one numbered option per line, and nothing after it. An approval names what is approved ("Approve the spec", "Change something", "Explain more"). The next step is offered the same way ("Move on to the plan?"), only after the current approval or acceptance is recorded, and run when chosen; the command name is only information.
-- **New chat:** at a natural break, never mid-task (after an approval, or a task closed with its commit), when about five tasks were closed in this chat or the tool has summarised the conversation, offer in one line a new chat (the work is in the files; there, `/nodfirst-next`) or continuing here.
+- **New chat:** at a natural break, never mid-task (after an approval, or a task closed with its commit), when about five tasks were closed in this chat or the tool has summarised the conversation, offer in one line a new chat (the work is in the files; there, `/nf`) or continuing here.
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
 - **Language (C12):** everything the human sees is in the human's language, progress lines and quotes included.
 - **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
 
 ## Playbooks
-The human names a playbook (by its command, for example `/nodfirst-specify`, or as `nodfirst/playbooks/specify.md`) and adds a few words. Read everything else from the files listed in the playbook's "Context to read".
+The human names a playbook (by its command, for example `/nf-idea`, or as `nodfirst/playbooks/specify.md`) and adds a few words. Read everything else from the files listed in the playbook's "Context to read".
 If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/next.md`.
 
 ## Where things live

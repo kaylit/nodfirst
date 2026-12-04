@@ -23,7 +23,7 @@ BASE = "{{ site.baseurl }}"
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_adapters import COMMANDS  # noqa: E402
+from build_adapters import COMMANDS, CMD  # noqa: E402
 
 # Menu labels for the playbooks, in plain words (the exact command is shown on each page).
 LABELS = {
@@ -338,7 +338,7 @@ def reference():
     # Playbooks: an index table from the command list, then one page each.
     rows = ["| Step | Command | What it does |", "|---|---|---|"]
     for name, (desc, _hint) in COMMANDS.items():
-        rows.append(f"| [{LABELS[name]}]({BASE}/reference/playbooks/{name}/) | `/nodfirst-{name}` | {desc} |")
+        rows.append(f"| [{LABELS[name]}]({BASE}/reference/playbooks/{name}/) | `/{CMD[name]}` | {desc} |")
     write_page("/reference/playbooks/",
                "# Playbooks and commands\n\nEach phase has one playbook in `nodfirst/playbooks/`. After `init`, your coding tool knows the commands below (in Codex, type `$` instead of `/`).\n\n" + "\n".join(rows),
                title="Playbooks", parent="Reference", nav_order=2, has_children=True, has_toc=False)
@@ -346,8 +346,8 @@ def reference():
         src = f"kit/nodfirst/playbooks/{name}.md"
         body = read(src)
         first, _, rest = body.partition("\n")
-        intro = (f"\n\n{for_agents('nodfirst-' + name, '/nodfirst-' + name)}"
-                 f"\n\n**Command:** `/nodfirst-{name}` (in Codex: `$nodfirst-{name}`). "
+        intro = (f"\n\n{for_agents(CMD[name], '/' + CMD[name])}"
+                 f"\n\n**Command:** `/{CMD[name]}` (in Codex: `${CMD[name]}`). "
                  f"Without commands, tell your agent: follow `nodfirst/playbooks/{name}.md`.\n")
         write_page(f"/reference/playbooks/{name}/", rewrite_links(first + intro + rest, src),
                    title=LABELS[name], parent="Playbooks", grand_parent="Reference", nav_order=i)

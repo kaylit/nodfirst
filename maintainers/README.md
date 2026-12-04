@@ -20,7 +20,7 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - The manual (`kit/nodfirst/manual.md`) must stay readable by non-technical people: plain words, an example per concept.
 
 ## Releasing an update to users
-Tell users which files changed (the changelog lists them). They replace `nodfirst/` (and `AGENTS.md`, `CLAUDE.md` if listed), keep `project/`, `specs/` and `docs/`, and run `/nodfirst-init update`.
+Tell users which files changed (the changelog lists them). They replace `nodfirst/` (and `AGENTS.md`, `CLAUDE.md` if listed), keep `project/`, `specs/` and `docs/`, and run `/nf-start update`.
 
 ## Files
 - `CONTEXT.md`: what NodFirst is, decisions taken with the author, how it was built, and a starting prompt for a new agent.

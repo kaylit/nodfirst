@@ -7,6 +7,18 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.10.0] — 2026-12-04 — shorter commands, in plain words
+
+**Updating from 0.9.2:** replace `nodfirst/` and `AGENTS.md`, then run `init` in update mode (`follow nodfirst/playbooks/init.md update`); it installs the new commands and removes the old `nodfirst-*` files.
+
+Breaking change for command names only; playbooks, rules and project files are unchanged. Inspired by short prefixes in other kits (OpenSpec's `opsx`) and by the manual's own guide titles.
+
+### The kit (`kit/`)
+- **Changed** every command: prefix `nf`, plain words: `nf` (was `nodfirst-next`), `nf-start` (`init`), `nf-adopt`, `nf-idea` (`specify`), `nf-clarify`, `nf-style` (`design-system`), `nf-screens` (`design`), `nf-plan`, `nf-steps` (`tasks`), `nf-check` (`analyze`), `nf-build` (`implement`), `nf-review` (`verify`), `nf-fix`. Files: `AGENTS.md`, every playbook's Prompt line and references, `nodfirst/adapters/*` (regenerated), `nodfirst/adapters/README.md` (install `nf` and `nf-*`, remove old `nodfirst-*`), `init` update step 3, `sketch-template.md`, `nodfirst/manual.md` (all command names, command pages, What's new with the old → new table; history sections keep the old names).
+
+### The repository
+- **Changed** `maintainers/tools/build_adapters.py` (`CMD` map from playbook to command), `maintainers/tools/build_site.py` (command names on the site), `media/nodfirst-cycle.svg`, `README.md`, `maintainers/README.md`, `ROADMAP.md`. Releases, changelog history and examples keep the names used at the time.
+
 ## [0.9.2] — 2026-12-04 — changing what an adopted product already does
 
 **Updating from 0.9.1:** replace `nodfirst/`.

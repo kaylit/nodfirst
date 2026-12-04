@@ -2,7 +2,7 @@
 
 **Version:** 0.7 (proven on two projects, used on three more; 0.7 changes not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
-**Prompt:** `/nodfirst-init` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nodfirst-init update`.
+**Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
 **Output:** `project/profile.md` filled in, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
 
 ## Context to read (do not ask the human to attach it)
@@ -60,13 +60,13 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
    - Record the approval in the profile header (Status `Approved`, name, date as the human gave them).
    - With git checkpoints: commit the kit (`AGENTS.md`, `CLAUDE.md`, `nodfirst/`), the command files, `project/` and the new folders, with the message `nodfirst: project set up` (constitution, Section 4).
 10. **Verify and report:** `project/business.md` has the goal and either sourced, dated risks within one page or the postponement line; the profile does not repeat the constitution; every "DECIDE" is in Open decisions; gates are checkable; Section 0 says `Active feature: none yet`; Commands are TBD; no names or terms of another project; nothing outside the listed files changed.
-11. **Stop.** Offer the next step as a choice: writing the first feature from the roadmap (`/nodfirst-specify`).
+11. **Stop.** Offer the next step as a choice: writing the first feature from the roadmap (`/nf-idea`).
 
-## After a kit update (`/nodfirst-init update`)
+## After a kit update (`/nf-start update`)
 Use when the human has replaced the `nodfirst/` folder with a newer version.
 1. Compare `nodfirst/VERSION` with the version in the profile header. Read `nodfirst/CHANGES.md` for every version between the two, and list what it says to replace (for example `AGENTS.md`): if a listed file still differs from the new kit, tell the human. Ask what changed only if `CHANGES.md` is missing.
 2. If `project/business.md` is missing, postponed or verified more than 12 months ago, draft it (or a refreshed version, changes marked) as step 5 says, and write it when the human approves. List the sections or fields the new profile skeleton expects (step 7) and propose those that apply (for example "Repositories" only with several Git repositories); never remove or rewrite the human's content. Create the project files, and add the sections to existing ones, that `CHANGES.md` names, drafted from the existing documents as it says, and propose any move it describes; never overwrite an existing file. The human approves.
-3. Re-copy the command files for the human's tool (`nodfirst/adapters/README.md`), replacing only files whose name starts with `nodfirst-`.
+3. Re-copy the command files for the human's tool (`nodfirst/adapters/README.md`), replacing only files named `nf` or starting with `nf-`, and removing the old `nodfirst-*` command files as that file says.
    **Kit files outside `nodfirst/`** (`AGENTS.md`, `CLAUDE.md`) are replaced only when `CHANGES.md` says so, keeping every block another tool added (for example between `<!-- BEGIN:… -->` and `<!-- END:… -->` lines) at the end; list what you kept.
 4. List any playbook or rule that changed in a way that affects work in progress (a feature between phases). Do not change existing specs, plans or tasks.
 5. Stop for approval; then update the kit version in the profile header.

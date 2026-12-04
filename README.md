@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.9.2" src="https://img.shields.io/badge/version-0.9.2-1B4A7A">
+    <img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
   </p>
@@ -46,9 +46,9 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
    You install nothing yourself: the short commands do not exist yet, which is why the first message names the file.
 3. Answer the questions (or say "your suggestion"). At the end the agent installs the commands for your tool, and from then on:
    ```
-   /nodfirst-specify   /nodfirst-clarify  /nodfirst-design   /nodfirst-plan
-   /nodfirst-tasks     /nodfirst-analyze  /nodfirst-implement /nodfirst-verify
-   /nodfirst-fix       /nodfirst-next     /nodfirst-design-system
+   /nf-idea   /nf-clarify  /nf-screens   /nf-plan
+   /nf-steps     /nf-check  /nf-build /nf-review
+   /nf-fix       /nf     /nf-style
    ```
    (in Codex: `$nodfirst-…`).
 
@@ -59,7 +59,7 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 
 ![The NodFirst cycle: set up once with init or adopt; then for each feature specify, optional clarify and design, plan, tasks, analyze, implement one task at a time, verify in a new chat, close. You approve after every step.](media/nodfirst-cycle.svg)
 
-`/nodfirst-next` tells you at any moment where you are and what to type next. Small fixes take the light track: `/nodfirst-fix`.
+`/nf` tells you at any moment where you are and what to type next. Small fixes take the light track: `/nf-fix`.
 
 ## What makes it different
 
@@ -92,7 +92,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.9.2**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.10.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

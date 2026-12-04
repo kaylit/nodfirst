@@ -2,7 +2,7 @@
 
 **Version:** 0.5 (used once, on a live product with three repositories; 0.5 changes not yet proven)
 **Purpose:** bring NodFirst into a project that already has code: write the project profile from what exists, describe today's behaviour as a starting spec, and list the risks, so that new features follow the normal cycle.
-**Prompt:** `/nodfirst-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
+**Prompt:** `/nf-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
 **Output:** `project/profile.md`, `specs/000-current-behaviour/spec.md` (status `Draft`), `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, command files for the human's tool. **No change to the existing code.**
 
 ## Context to read (do not ask the human to attach it)
@@ -25,7 +25,7 @@ Follow `nodfirst/constitution.md`, especially C1, C2, C3 and C13. Until the work
 6. **Risk list**, saved after approval as roadmap Follow-ups: areas with no tests, security concerns seen while reading (C6), outdated or unpinned dependencies, secrets in the repository (name the file, never the value), anything that contradicts the constitution — each with a suggested first feature or fix. An app with no test runner, or no single quality command, comes first: the first task touching it would stop there (C4, C5).
 7. **Stop for approval** (C2): show the profile summary, the spec summary (number of requirements, how many are covered by tests), the risk list and the open questions.
 8. **After approval:** write `project/business.md`, create `project/behaviour.md` from `specs/000-current-behaviour/spec.md` (one line per requirement, ID first, under its area), `project/roadmap.md` (the human's next features, in the shape `init` uses, and the risk list under **Follow-ups** as `- <what> – from adoption`, with `(first)` on those the human chose to address first), `project/lessons.md`, `docs/decisions/` (with a first record for each important existing technical choice, marked "existing, recorded at adoption"), install the command files (`nodfirst/adapters/README.md`), record the approval in the profile header, and with git checkpoints commit the kit (`AGENTS.md`, `CLAUDE.md`, `nodfirst/`), the command files, `project/`, `specs/` and `docs/` (create `specs/.gitkeep` and `docs/decisions/.gitkeep` if missing) to the NodFirst repository, with the message `nodfirst: project adopted` (constitution, Section 4).
-9. **Stop.** Offer the next step as a choice: the first follow-up or feature, with `/nodfirst-specify` or `/nodfirst-fix` as it suggests. New specs that change existing behaviour list their impact on `000-R…` items.
+9. **Stop.** Offer the next step as a choice: the first follow-up or feature, with `/nf-idea` or `/nf-fix` as it suggests. New specs that change existing behaviour list their impact on `000-R…` items.
 
 ## Do not
 - Change, format, upgrade or "clean up" existing code, dependencies or configuration.

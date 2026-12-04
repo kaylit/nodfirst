@@ -2,7 +2,7 @@
 
 **Version:** 0.6 (used on six projects; 0.6 changes not yet proven)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
-**Prompt:** `/nodfirst-tasks` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
+**Prompt:** `/nf-steps` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`. A small feature has no `tasks.md`: its steps are in Part 2 of `feature.md`, written by `plan` with these rules.
 
 ## Context to read (do not ask the human to attach it)
@@ -37,7 +37,7 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
    - Plain characters in the file, never HTML entities.
    - **Size signal, not a target:** more than 12 tasks for a feature with one screen, or more than 20 for any feature, means look again: merge tasks that split one deliverable, or say why in "What you are approving". Never merge different deliverables to stay under it, and never write "within the limit" as a reason: a hardening task with several unrelated checks is several tasks.
    - Nothing contradicts the plan or the spec; otherwise write a **change request** and stop. Report plan gaps the same way; never invent a mechanism.
-5. **Stop.** Show "What you are approving" first (after approval, the next step is `/nodfirst-analyze`, required before the first task); then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
+5. **Stop.** Show "What you are approving" first (after approval, the next step is `/nf-check`, required before the first task); then tasks per phase, the traceability result (every R and AC → task → test, in the report, not in the file), assumptions, change requests and **interpretations**. Ask for review. Do not implement.
 
 ## Revising existing tasks
 Apply only the requested changes, keep untouched tasks identical, update dependencies and totals, re-check traceability (also when the spec's criteria changed, so test names and covers match the current text), and show two lists (changes and interpretations).

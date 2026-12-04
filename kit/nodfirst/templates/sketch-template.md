@@ -3,7 +3,7 @@ SKETCH TEMPLATE v0.1 — copy to specs/NNN-feature-name/sketch.md
 Rules (constitution, Section 1 "Three sizes"): a prototype to test an idea. One approval, no `analyze`, no `verify`.
 Everything built from it is "prototype, not verified": it cannot close a feature and does not enter `project/behaviour.md`.
 Tests only for logic on data, money or security (C5). No real personal data (C6). At most 600 words.
-To make it a product: `/nodfirst-specify` from this sketch (Mode D); each shortcut becomes a criterion.
+To make it a product: `/nf-idea` from this sketch (Mode D); each shortcut becomes a criterion.
 Remove all <!-- comments --> when done.
 -->
 

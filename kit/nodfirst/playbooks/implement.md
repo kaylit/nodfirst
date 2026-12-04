@@ -2,7 +2,7 @@
 
 **Version:** 0.9 (used on six features; 0.8 and 0.9 changes not yet proven)
 **Purpose:** carry out one task of an approved task list: tests first, minimal code, quality gates, honest report.
-**Prompt:** `/nodfirst-implement` (or mention `nodfirst/playbooks/implement.md`) (next task) or add `T5` (a named task).
+**Prompt:** `/nf-build` (or mention `nodfirst/playbooks/implement.md`) (next task) or add `T5` (a named task).
 **Output:** the code and tests of the task, and its task list updated (`tasks.md`, Part 2 of `feature.md`, or the steps of `sketch.md`).
 
 ## Context to read (do not ask the human to attach it)
@@ -34,7 +34,7 @@ The report of the last task is **incomplete** without all four items:
 3. A search for `TBD` in the docs and `project/profile.md`, with the result.
 4. A list of files that do not belong to the project (leftovers, notes of other projects, editor files).
 
-Then suggest the next step: run `/nodfirst-verify` **in a new chat**, ideally with another model or agent (C14). A sketch has no verification and no final verification list: the human fills in its "Result", and may grow it with `/nodfirst-specify` (Mode D). The feature is finished only when the human closes it after the verification (`verify`, "Closing the feature").
+Then suggest the next step: run `/nf-review` **in a new chat**, ideally with another model or agent (C14). A sketch has no verification and no final verification list: the human fills in its "Result", and may grow it with `/nf-idea` (Mode D). The feature is finished only when the human closes it after the verification (`verify`, "Closing the feature").
 
 ## Safety
 - Never run destructive commands (data deletion, force push, dropping tables, mass file removal) without explicit approval.

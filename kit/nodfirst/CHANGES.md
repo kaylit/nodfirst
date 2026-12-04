@@ -2,6 +2,12 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.10.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep blocks other tools added). Then run `init` in update mode: it copies the new command files and removes the old ones.
+- **Commands renamed** (playbook files unchanged): `nodfirst-next` → `nf`, `nodfirst-init` → `nf-start`, `nodfirst-adopt` → `nf-adopt`, `nodfirst-specify` → `nf-idea`, `nodfirst-clarify` → `nf-clarify`, `nodfirst-design-system` → `nf-style`, `nodfirst-design` → `nf-screens`, `nodfirst-plan` → `nf-plan`, `nodfirst-tasks` → `nf-steps`, `nodfirst-analyze` → `nf-check`, `nodfirst-implement` → `nf-build`, `nodfirst-verify` → `nf-review`, `nodfirst-fix` → `nf-fix`.
+- **Old command files** (`nodfirst-*` in `.claude/skills/`, `.agents/skills/`, `.cursor/commands/`, `.github/prompts/`): removed by the update; if deletion is not allowed, the agent lists them and the human deletes them. Mentions of old command names in existing specs or notes need no change.
+- **Profile and project files:** no change.
+
 ## 0.9.2
 - **Replace:** `nodfirst/`. No change to `AGENTS.md`, the command files or the profile.
 - **`specify` (0.7):** for an adopted product, reads the code and tests of what the idea changes, describes today's behaviour with evidence for confirmation, and proposes adding behaviour missing from spec 000 (Mode B on 000) before going on. **`fix` (0.7):** reads the code and tests first, with the same rule. **`init`:** Follow-ups as `- <what> – from <source>`.

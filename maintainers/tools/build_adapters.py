@@ -19,8 +19,13 @@ COMMANDS = {
     "implement":     ("Carry out the next task (or a named one): tests first, then code.", "optional task, e.g. T5"),
     "verify":        ("Independent check of the finished code against the spec (new chat); or close the feature.", "optional feature number, or 'close' and the findings you accept"),
     "fix":           ("Light track: a bug fix or a small change to one behaviour.", "what is wrong or what should change"),
-    "next":          ("Where are we and what is the next step? Changes nothing.", ""),
+    "next":          ("Where are we and what is the next step? Offers it as a choice; changes nothing until you choose.", ""),
 }
+
+# Command name for each playbook (0.10.0): plain words, prefix "nf"; `next` is "nf" alone.
+CMD = {"init": "nf-start", "adopt": "nf-adopt", "specify": "nf-idea", "clarify": "nf-clarify",
+       "design-system": "nf-style", "design": "nf-screens", "plan": "nf-plan", "tasks": "nf-steps",
+       "analyze": "nf-check", "implement": "nf-build", "verify": "nf-review", "fix": "nf-fix", "next": "nf"}
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "kit" / "nodfirst" / "adapters"
@@ -45,7 +50,7 @@ def main():
     for sub in ("claude", "codex", "cursor", "copilot"):
         shutil.rmtree(OUT / sub, ignore_errors=True)
     for name, (desc, hint) in COMMANDS.items():
-        cmd = f"nodfirst-{name}"
+        cmd = CMD[name]
         # Claude Code: .claude/skills/<cmd>/SKILL.md
         d = OUT / "claude" / cmd; d.mkdir(parents=True)
         (d / "SKILL.md").write_text(

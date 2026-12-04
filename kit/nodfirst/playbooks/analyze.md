@@ -2,7 +2,7 @@
 
 **Version:** 0.5 (used on thirteen runs; 0.5 changes not yet proven)
 **Purpose:** a read-only consistency check across constitution, spec, design (if any), plan and tasks, before implementation starts. It can be run again after any revision.
-**Prompt:** `/nodfirst-analyze` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
+**Prompt:** `/nf-check` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.
 
 ## Context to read (do not ask the human to attach it)
@@ -10,7 +10,7 @@
 
 ## Preconditions
 The spec, plan and tasks exist (small: both parts of `feature.md`).
-**Independence:** if this chat wrote or changed them, say so in the header and offer, in one line, a new chat (open a new conversation and type `/nodfirst-analyze`) or continuing with the limit recorded.
+**Independence:** if this chat wrote or changed them, say so in the header and offer, in one line, a new chat (open a new conversation and type `/nf-check`) or continuing with the limit recorded.
 
 ## Instructions for the agent
 
@@ -37,7 +37,7 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
    - **Low:** wording, order, duplication, cosmetic.
 6. **For every finding** give: ID, severity, where (file and item), what is wrong, the smallest fix and the file that must change (a spec fix is a change request).
 7. **Verdict:** `ready to implement` only with no Critical and no High (a High the human has accepted is listed with that decision). Otherwise `not ready`, with the minimal path. Medium findings do not block: they are listed for the human to fix or accept. Low findings never block and need no change request: they wait for the next revision.
-8. **Stop.** Show counts by severity and the verdict, then offer the next step as a choice: apply the proposed fixes, or start building (only with `ready to implement`). Accepted fixes are applied by the agent in this chat as proposed, each file's change log noting `analyze fix <ID>, accepted by <name>, <date>` (a lighter case: no new approval); then `/nodfirst-analyze` runs the re-check, in a new chat when possible. Do not fix anything. Put the run number and date in the header; a re-run overwrites the file.
+8. **Stop.** Show counts by severity and the verdict, then offer the next step as a choice: apply the proposed fixes, or start building (only with `ready to implement`). Accepted fixes are applied by the agent in this chat as proposed, each file's change log noting `analyze fix <ID>, accepted by <name>, <date>` (a lighter case: no new approval); then `/nf-check` runs the re-check, in a new chat when possible. Do not fix anything. Put the run number and date in the header; a re-run overwrites the file.
 
 ## Do not
 - Edit any file other than `analysis.md`.

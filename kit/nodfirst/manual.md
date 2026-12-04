@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.9.2 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.10.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -14,7 +14,7 @@ This manual assumes **no technical knowledge**. Where a technical word is unavoi
 | look up a word, a file or a version | **Look up**, starting with [The cycle on one page](#the-cycle-on-one-page) |
 | solve a problem | [Frequently asked questions](#frequently-asked-questions) and [Something went wrong](#something-went-wrong) |
 
-> **Note:** Lost? Type `/nodfirst-next` in your tool. It reads the project files and tells you where you are and what to type.
+> **Note:** Lost? Type `/nf` in your tool. It reads the project files and tells you where you are and what to type.
 
 ---
 
@@ -128,7 +128,7 @@ A personal habit diary: I tick off a few habits each day and see how many days i
 
 For a project that **already has code**, write `follow nodfirst/playbooks/adopt.md` instead ([Adopt a project that already has code](#adopt-a-project-that-already-has-code)).
 
-You install nothing yourself. The short commands do not exist yet, which is why the first message names the file. At the end, the agent installs them for your tool, and from then on you type `/nodfirst-specify` instead of the file name. (In Codex, commands start with `$`.)
+You install nothing yourself. The short commands do not exist yet, which is why the first message names the file. At the end, the agent installs them for your tool, and from then on you type `/nf-idea` instead of the file name. (In Codex, commands start with `$`.)
 
 ## 2. Answer the questions
 The first question is the most important: **what problem do you want to solve, and for whom?** Then: **in a month, what would tell you it was worth it?**, with a few examples to pick from, or "not sure yet". Then the agent asks how you want to work, looks up what your kind of business must or should do, and proposes choices you accept or correct. You can always answer "your suggestion" or "I don't know". The details are in [Start a new project](#start-a-new-project).
@@ -140,12 +140,12 @@ The agent shows a summary, starting with what you may have taken for granted, an
 
 | Step | You type | You decide |
 |---|---|---|
-| Say what you want | `/nodfirst-specify` and your idea | Is this what I want? |
-| How it will be built | `/nodfirst-plan` | Costs, accounts, people's data: am I fine with them? |
-| Small steps | `/nodfirst-tasks` | Does the list make sense? |
-| A check of the documents | `/nodfirst-analyze` | Nothing, unless it finds a problem |
-| Building, one step at a time | `/nodfirst-implement` | Does this step work? |
-| The independent check | `/nodfirst-verify`, in a new chat | Close the feature, or fix what was found |
+| Say what you want | `/nf-idea` and your idea | Is this what I want? |
+| How it will be built | `/nf-plan` | Costs, accounts, people's data: am I fine with them? |
+| Small steps | `/nf-steps` | Does the list make sense? |
+| A check of the documents | `/nf-check` | Nothing, unless it finds a problem |
+| Building, one step at a time | `/nf-build` | Does this step work? |
+| The independent check | `/nf-review`, in a new chat | Close the feature, or fix what was found |
 
 Two optional steps, for unclear ideas and for screens, are in [The cycle on one page](#the-cycle-on-one-page). For a small feature the agent puts what, how and the steps in one file; to try an idea first, ask for a sketch ([Say what you want](#say-what-you-want)).
 
@@ -190,7 +190,7 @@ Then the agent searched the web and wrote a one-page `project/business.md`. Thre
 > **Note:** when the agent picked the "web" set of checks, it said that some of them have not been proven on real projects yet. It is an honest notice, not a problem. From 0.9.0, in the Guided way of working, this is one line in the summary, and the agent tells you only when the work reaches such a part.
 
 ## 3. The spec
-`/nodfirst-specify` produced the spec. You read only the box at the top. (From 0.9.0 the agent first proposes a size: a diary like this one is *small*, one file in two parts instead of spec, plan and tasks.)
+`/nf-idea` produced the spec. You read only the box at the top. (From 0.9.0 the agent first proposes a size: a diary like this one is *small*, one file in two parts instead of spec, plan and tasks.)
 
 > People create habits (every day or chosen weekdays), mark them done with one tap, fix up to 7 days back, and see a monthly calendar per habit.
 > Decided for you: names up to 60 characters and unique, at most 50 habits, no marks before a habit was created; deleting erases its history for good.
@@ -199,19 +199,19 @@ Then the agent searched the web and wrote a one-page `project/business.md`. Thre
 > **Your part:** check the "Decided for you" line. Each item is a choice the agent made on your behalf; change any you disagree with before approving.
 
 ## 4. The plan and the steps
-`/nodfirst-plan` chose the lightest way that met the spec: plain web pages with no build step, free static hosting, data kept only in the browser. Its box names what costs you something: an account with the hosting provider, your name and contact in the privacy page, and a date by which a development tool must be updated.
+`/nf-plan` chose the lightest way that met the spec: plain web pages with no build step, free static hosting, data kept only in the browser. Its box names what costs you something: an account with the hosting provider, your name and contact in the privacy page, and a date by which a development tool must be updated.
 
-`/nodfirst-tasks` split the work into 20 small steps, one screen at a time, then the final checks. The box explains why there are more than 12: seven screens.
+`/nf-steps` split the work into 20 small steps, one screen at a time, then the final checks. The box explains why there are more than 12: seven screens.
 
 ## 5. The check of the documents
-`/nodfirst-analyze` reads spec, plan and steps together and looks for gaps. Here it ran **four times**: the first run found two critical problems, the second a medium one, the third and fourth only medium and low ones. After each run the agent proposed the fixes, the owner approved them, and the documents were approved again.
+`/nf-check` reads spec, plan and steps together and looks for gaps. Here it ran **four times**: the first run found two critical problems, the second a medium one, the third and fourth only medium and low ones. After each run the agent proposed the fixes, the owner approved them, and the documents were approved again.
 
 > **Stop the agent if:** it starts building after a change to the documents without a new check. In this run it caught itself: "the last check is older than the fixes".
 
 This was the slowest part of the run: about half an hour, before any code. From 0.9.0, one run reports everything at once, the fixes it proposes are re-checked on their own without new approvals, and low findings never block.
 
 ## 6. Building
-`/nodfirst-implement` builds one step at a time: it writes the tests first, makes them fail, writes the code, runs every check and saves a copy with Git. The first steps took a minute or two; later ones took 5 to 20 minutes, because every step re-ran all the tests written so far, in two browsers and at two screen widths. From 0.9.0, each step uses one browser and one width, and all of them run at the end of each phase.
+`/nf-build` builds one step at a time: it writes the tests first, makes them fail, writes the code, runs every check and saves a copy with Git. The first steps took a minute or two; later ones took 5 to 20 minutes, because every step re-ran all the tests written so far, in two browsers and at two screen widths. From 0.9.0, each step uses one browser and one width, and all of them run at the end of each phase.
 
 Two moments needed the owner:
 - **A security warning** in a development tool. The agent proposed the newer version already allowed by the plan. The owner accepted; the plan was approved again.
@@ -233,7 +233,7 @@ postponed until I decide to publish, and tell me which criteria stay unproven.
 The agent never skips approved steps in silence: it proposed the change, the owner approved it, and what can only be checked on a live site was marked "deferred to publishing".
 
 ## 9. The independent check and closing
-`/nodfirst-verify`, in a new chat, re-read everything and ran all the checks. Result: every requirement met, and one low finding (an invisible character pasted inside a name allows two names that look the same). The verdict was "partly verified" only because of the publishing checks the owner had deferred.
+`/nf-review`, in a new chat, re-read everything and ran all the checks. Result: every requirement met, and one low finding (an invisible character pasted inside a name allows two names that look the same). The verdict was "partly verified" only because of the publishing checks the owner had deferred.
 
 > **Your part:** accept or fix each finding. Here the owner accepted the low one: rare, harmless, and fixing it would have cost another full round. Then he closed the feature, and the agent proposed two lessons for `project/lessons.md`.
 
@@ -266,7 +266,7 @@ Help for one task at a time. Each guide says when you need it, what the agent do
 
 # Start a new project
 
-**When:** your project folder holds only the kit, and you want to set NodFirst up. Command: [/nodfirst-init](#nodfirst-init).
+**When:** your project folder holds only the kit, and you want to set NodFirst up. Command: [/nf-start](#nf-start).
 
 | The agent | You |
 |---|---|
@@ -312,7 +312,7 @@ The project profile (`project/profile.md`), your business page (`project/busines
 
 # Adopt a project that already has code
 
-**When:** your project already exists, and you want to continue it with NodFirst. Command: [/nodfirst-adopt](#nodfirst-adopt).
+**When:** your project already exists, and you want to continue it with NodFirst. Command: [/nf-adopt](#nf-adopt).
 
 ```
 follow nodfirst/playbooks/adopt.md
@@ -332,9 +332,9 @@ You approve, and from then on new features follow the normal cycle. A new spec t
 ## Changing what the product already does
 The current-behaviour spec is a map at a large scale; details are added where you work. Before writing a change, the agent reads the code and tests of that part, tells you how it works today and where it saw it, and waits for your confirmation.
 
-- **One behaviour:** `/nodfirst-fix Guests may request 5 songs instead of 3.`
-- **A bigger change:** `/nodfirst-specify Change how the queue is reordered.`
-- **Something the map does not list**, but you know exists: say where you see it. `/nodfirst-specify Mode B on 000: hosts can duplicate an event (Events page, "Duplicate" button).` The agent finds it in the code, describes it, and adds it to the map with your approval; then you change it as above.
+- **One behaviour:** `/nf-fix Guests may request 5 songs instead of 3.`
+- **A bigger change:** `/nf-idea Change how the queue is reordered.`
+- **Something the map does not list**, but you know exists: say where you see it. `/nf-idea Mode B on 000: hosts can duplicate an event (Events page, "Duplicate" button).` The agent finds it in the code, describes it, and adds it to the map with your approval; then you change it as above.
 
 > **Not yet proven:** `adopt` has been used once, on a live product with three apps; the changes of 0.9.1 come from that run. Note anything that goes wrong in `project/lessons.md`.
 
@@ -344,13 +344,13 @@ The current-behaviour spec is a map at a large scale; details are added where yo
 
 # Say what you want
 
-**When:** you want a new feature. A *feature* is one thing the product does: "sign in", "add an item to the list", "export a report". Command: [/nodfirst-specify](#nodfirst-specify).
+**When:** you want a new feature. A *feature* is one thing the product does: "sign in", "add an item to the list", "export a report". Command: [/nf-idea](#nf-idea).
 
 ## Three ways to start
-- **A short idea:** `/nodfirst-specify Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks only questions that would change the spec, at most five, then writes it. If your idea only changes one thing the product already does, it tells you that [a small fix](#make-a-small-fix) is enough.
-- **Material you already have** (notes, a brief, screenshots, a design link): `/nodfirst-specify Mode C. Material: brief.docx, notes.txt, screens/home.png`. The agent keeps your words, shows where each sentence went, describes each image back to you for confirmation, and tells you what it could not place. See [Give the agent your material](#give-the-agent-your-material).
-- **A change to an existing spec** (Mode B): `/nodfirst-specify Mode B on 001: 1. The password must be at least 12 characters, not 8. 2. Remove the "remember me" option.` See [Change your mind](#change-your-mind).
-- **A prototype you tried and want to keep** (Mode D): `/nodfirst-specify from sketch 002`. Every shortcut the prototype took becomes a criterion to fix.
+- **A short idea:** `/nf-idea Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks only questions that would change the spec, at most five, then writes it. If your idea only changes one thing the product already does, it tells you that [a small fix](#make-a-small-fix) is enough.
+- **Material you already have** (notes, a brief, screenshots, a design link): `/nf-idea Mode C. Material: brief.docx, notes.txt, screens/home.png`. The agent keeps your words, shows where each sentence went, describes each image back to you for confirmation, and tells you what it could not place. See [Give the agent your material](#give-the-agent-your-material).
+- **A change to an existing spec** (Mode B): `/nf-idea Mode B on 001: 1. The password must be at least 12 characters, not 8. 2. Remove the "remember me" option.` See [Change your mind](#change-your-mind).
+- **A prototype you tried and want to keep** (Mode D): `/nf-idea from sketch 002`. Every shortcut the prototype took becomes a criterion to fix.
 
 ## Three sizes
 Before writing, the agent proposes a size, with the reason in one line. You choose.
@@ -387,7 +387,7 @@ The new feature becomes the **active feature**, so the next commands know which 
 A spec for a small library needed four rounds of corrections in a real run. That is normal: gaps are found by reading carefully.
 
 ## When the spec is unclear: clarify
-If the spec has open questions, you wrote it yourself, or you feel the agent guessed, type [/nodfirst-clarify](#nodfirst-clarify). The agent lists the doubts (vague words, contradictions, missing cases) by priority and asks **one question at a time**, with options and a recommendation. You get the same spec, updated, with three lists: *Changes*, *Interpretations*, *Still open*. When no sentence can be read two ways, tell the agent "the spec is clarified". *Clarified* is not *approved*: approve the spec as usual before the plan. If you wrote the spec in your own format, clarify first asks you to run `specify` in Mode C.
+If the spec has open questions, you wrote it yourself, or you feel the agent guessed, type [/nf-clarify](#nf-clarify). The agent lists the doubts (vague words, contradictions, missing cases) by priority and asks **one question at a time**, with options and a recommendation. You get the same spec, updated, with three lists: *Changes*, *Interpretations*, *Still open*. When no sentence can be read two ways, tell the agent "the spec is clarified". *Clarified* is not *approved*: approve the spec as usual before the plan. If you wrote the spec in your own format, clarify first asks you to run `specify` in Mode C.
 
 > **Not yet proven:** `clarify` and Mode C have not yet been used on a real project.
 
@@ -437,10 +437,10 @@ If the spec has open questions, you wrote it yourself, or you feel the agent gue
 
 # Design the screens
 
-**When:** the feature has screens, and you want to see and decide what people will see before anything is built. This step is optional, and a small feature does not have it: its screens are described in the first part of `feature.md`. Command: [/nodfirst-design](#nodfirst-design).
+**When:** the feature has screens, and you want to see and decide what people will see before anything is built. This step is optional, and a small feature does not have it: its screens are described in the first part of `feature.md`. Command: [/nf-screens](#nf-screens).
 
 ```
-/nodfirst-design Screens: sign in, create account, "something went wrong". Material: design/signin.png (follow it), Figma link for the other screens (inspiration: colours and mood only).
+/nf-screens Screens: sign in, create account, "something went wrong". Material: design/signin.png (follow it), Figma link for the other screens (inspiration: colours and mood only).
 ```
 
 **What you get:** `specs/001-name/design.md` with the **sources** you gave and what the agent *read* from each image; the flows; the screens; a table of **states** (empty, loading, error, offline…); every message people will read, with what it must say; accessibility notes; and **conflicts and gaps** (for example: the picture shows no error screen, so the agent *proposed* one, marked "proposed").
@@ -452,10 +452,10 @@ If the spec has open questions, you wrote it yourself, or you feel the agent gue
 - Does any screen show something the spec does not describe? The spec wins on behaviour.
 
 ## The design system, once per project
-Before the first feature with screens, the agent can create the **design system**: the shared colours, fonts, spacing and buttons. Command: [/nodfirst-design-system](#nodfirst-design-system).
+Before the first feature with screens, the agent can create the **design system**: the shared colours, fonts, spacing and buttons. Command: [/nf-style](#nf-style).
 
 ```
-/nodfirst-design-system Direction: calm and clear, light and dark mode. Brand colour #2F5D8A (follow it). Material: brand/logo.png
+/nf-style Direction: calm and clear, light and dark mode. Brand colour #2F5D8A (follow it). Material: brand/logo.png
 ```
 
 The agent **calculates** the contrast of every text colour, so text stays readable by people with low vision, and marks each value *given* (from your material) or *proposed*.
@@ -513,7 +513,7 @@ Questions and approvals come as choices, the suggested one first: buttons when y
 
 # Review the plan
 
-**When:** the spec is approved, and the agent has to decide how to build it. Command: [/nodfirst-plan](#nodfirst-plan).
+**When:** the spec is approved, and the agent has to decide how to build it. Command: [/nf-plan](#nf-plan).
 
 **What happens.** The agent first lists what it needs to decide, and waits. If you chose a technology when you started the project, it uses it. Otherwise it searches the web for the current options that fit your goal and proposes **the lightest way to build** that meets your needs first. Then it asks **one decision at a time**, with options, the sources it checked and a recommendation, in plain words. In the Guided way of working, technical choices you cannot judge (a programming language version, a test tool) come together, one line of reason each, and you approve them together; anything with a cost, an account or an effect people will see is asked on its own.
 
@@ -538,10 +538,10 @@ Questions and approvals come as choices, the suggested one first: buttons when y
 
 # Build, one step at a time
 
-**When:** the plan is approved. Three commands follow each other: [/nodfirst-tasks](#nodfirst-tasks), [/nodfirst-analyze](#nodfirst-analyze) and [/nodfirst-implement](#nodfirst-implement).
+**When:** the plan is approved. Three commands follow each other: [/nf-steps](#nf-steps), [/nf-check](#nf-check) and [/nf-build](#nf-build).
 
 ## 1. The tasks
-`/nodfirst-tasks` cuts the plan into small steps.
+`/nf-steps` cuts the plan into small steps.
 - Each task fits in one sentence. A feature with one screen usually needs about a dozen tasks. Above 12 (or 20 for any feature) the agent looks again and merges tasks that split one piece of work, or tells you why. The number is a signal, not a target: a task that bundles unrelated checks to stay under it should be split.
 - Every acceptance criterion has a task that tests it; the agent shows this check in its report.
 - Tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed.
@@ -549,10 +549,10 @@ Questions and approvals come as choices, the suggested one first: buttons when y
 - Each task says whether its test comes **first** (rules on data, money or security, calculations such as dates, and fixes) or **with the code** (layout, colours, texts), and its weight: light, normal or heavy. For a light task the agent may tell you that a faster, cheaper setting of your tool is enough.
 
 ## 2. The check of the documents
-`/nodfirst-analyze`, after approving the tasks, is **required** before the first task: `implement` stops and asks for it if it is missing. It is a read-only check that spec, plan and tasks agree with each other and with the rules. It writes `analysis.md` with findings by severity: **Critical** (something unspecified or untested), **High** (a requirement not properly proven, or documents that contradict each other), lower levels for wording. One run reports everything at once. If you accept the fixes it proposes, they are applied and re-checked on their own, without a full new run or new approvals. Low findings never block. Start building only when no Critical or High finding is left, or you have accepted them knowingly.
+`/nf-check`, after approving the tasks, is **required** before the first task: `implement` stops and asks for it if it is missing. It is a read-only check that spec, plan and tasks agree with each other and with the rules. It writes `analysis.md` with findings by severity: **Critical** (something unspecified or untested), **High** (a requirement not properly proven, or documents that contradict each other), lower levels for wording. One run reports everything at once. If you accept the fixes it proposes, they are applied and re-checked on their own, without a full new run or new approvals. Low findings never block. Start building only when no Critical or High finding is left, or you have accepted them knowingly.
 
 ## 3. Building
-`/nodfirst-implement` builds the next task (or a named one: `/nodfirst-implement T5`). It reads only the parts of the documents the task needs. After about five tasks in the same chat, it offers a new chat: the work is in the files, so nothing is lost.
+`/nf-build` builds the next task (or a named one: `/nf-build T5`). It reads only the parts of the documents the task needs. After about five tasks in the same chat, it offers a new chat: the work is in the files, so nothing is lost.
 
 The agent writes the tests (first, when the task says so, and shows them failing), writes the smallest change that makes them pass, runs the single check, and reports in **at most five lines**: what works now, the checks with the number of tests passed, anything you must do or decide, and deviations (or "none"). The details are in the saved copy; ask "show me the details" to see them.
 
@@ -573,7 +573,7 @@ Browser tests run on one browser and one screen size at each task, and on all of
 
 # Check and close a feature
 
-**When:** all tasks are done. Command: [/nodfirst-verify](#nodfirst-verify), in a **new chat**, ideally with a different model or tool.
+**When:** all tasks are done. Command: [/nf-review](#nf-review), in a **new chat**, ideally with a different model or tool.
 
 **Why.** The agent that wrote the code should not be the only one to say it is right. Verify reads only the files and the code, runs the checks itself, and answers for each requirement: *met*, *partial*, *missing*, *contradicts* or *untested*. It also looks for things **nobody asked for**, reviews security and privacy, and lists the checks only a person can do (for example "open the app on your phone and try to sign in with a wrong password"). See [Independent verification](#independent-verification).
 
@@ -586,7 +586,7 @@ Each problem says in one line who could meet it in normal use and how likely, so
 
 **What you do.** You decide.
 - **Fix:** the problems become new tasks or spec changes, and verify runs again in a new chat.
-- **Close:** you close the feature knowingly, naming each problem you accept, why, and what will be done later: `/nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature`. The agent writes your decision in the file, updates `project/behaviour.md` (what the product does today), puts each follow-up in the **Follow-ups** list of the roadmap, and never changes the verdict to fit your decision. The feature is finished when you close it, even when it is *verified*.
+- **Close:** you close the feature knowingly, naming each problem you accept, why, and what will be done later: `/nf-review close accept F3: the time is shown in UTC, fix it in the next feature`. The agent writes your decision in the file, updates `project/behaviour.md` (what the product does today), puts each follow-up in the **Follow-ups** list of the roadmap, and never changes the verdict to fit your decision. The feature is finished when you close it, even when it is *verified*.
 
 **When to stop.** Each new run tends to find rarer cases. When only medium and minor problems are left, the agent says that closing with them accepted is a reasonable choice; you decide.
 
@@ -604,7 +604,7 @@ Each problem says in one line who could meet it in normal use and how likely, so
 
 **The rule: change the document first, then everything after it.** If you change your mind while the agent is building, just say so: it stops and proposes a **change request** first, and nothing approved is edited until you accept it.
 
-1. Revise the spec: `/nodfirst-specify Mode B on 001: …`, one numbered change per point, mentioning the IDs ("R5", "AC3").
+1. Revise the spec: `/nf-idea Mode B on 001: …`, one numbered change per point, mentioning the IDs ("R5", "AC3").
 2. The agent returns **Changes**, **Interpretations** and **Downstream impact**: which parts of the plan and tasks now disagree.
 3. Approve the spec again, then revise the plan and the tasks the same way, then run `analyze`.
 4. Only then is the code changed.
@@ -619,10 +619,10 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, and new one
 
 # Make a small fix
 
-**When:** a bug, or a small change to **one behaviour** that touches no stored data structure, public interface, sign-in or personal data. Command: [/nodfirst-fix](#nodfirst-fix).
+**When:** a bug, or a small change to **one behaviour** that touches no stored data structure, public interface, sign-in or personal data. Command: [/nf-fix](#nf-fix).
 
 ```
-/nodfirst-fix When a list is empty, the "Share" button still appears. It should be hidden.
+/nf-fix When a list is empty, the "Share" button still appears. It should be hidden.
 ```
 
 1. The agent first checks that the change is really small. If it is not, it recommends the full cycle.
@@ -630,7 +630,7 @@ IDs never change: a removed requirement stays listed as *Withdrawn*, and new one
 3. It writes a test that fails, fixes the problem, runs the checks and reports.
 4. When you accept the report, the fix is done. If it changed what the product does, the agent also updates `project/behaviour.md`.
 
-If the fix touched security (input checks, access, secrets, personal data), the agent asks you to run `/nodfirst-verify` in a new chat first; you then close it with `/nodfirst-verify close`. If in doubt, use the full cycle.
+If the fix touched security (input checks, access, secrets, personal data), the agent asks you to run `/nf-review` in a new chat first; you then close it with `/nf-review close`. If in doubt, use the full cycle.
 
 **Next:** [Keep saved copies with Git](#keep-saved-copies-with-git)
 
@@ -656,7 +656,7 @@ If the fix touched security (input checks, access, secrets, personal data), the 
 1. Replace the `nodfirst/` folder of your project with the new one.
 2. Replace `AGENTS.md` or `CLAUDE.md` only if the new `nodfirst/CHANGES.md` says so.
 3. Do not touch `project/`, `specs/` or `docs/`: they are yours.
-4. Type `/nodfirst-init update`. The agent checks what changed, proposes additions to your profile (never removals), drafts any new project file the version adds (for example your business page) for you to approve, and refreshes the commands of your tool. If another tool had written something at the end of `AGENTS.md`, the agent puts it back.
+4. Type `/nf-start update`. The agent checks what changed, proposes additions to your profile (never removals), drafts any new project file the version adds (for example your business page) for you to approve, and refreshes the commands of your tool. If another tool had written something at the end of `AGENTS.md`, the agent puts it back.
 
 **Lessons.** Whenever you correct the agent for a reason that could happen again, it proposes a line for `project/lessons.md` (date, what happened, cause, rule added); when you close a feature, it proposes up to three. You choose which to keep. If a lesson is general, it can improve NodFirst itself: open an issue or a pull request in the NodFirst repository.
 
@@ -703,7 +703,7 @@ Steps in brackets are optional. Before the first feature, the project is set up 
 
 **If files disagree,** this order wins: the rules of NodFirst (with your project's exceptions), then the spec, the design, the plan, the tasks, and last the code. The agent stops and asks when they conflict.
 
-`/nodfirst-next` can be used at any moment: it reads the files and says where the feature stands and what comes next. It changes nothing.
+`/nf` can be used at any moment: it reads the files and says where the feature stands and what comes next. It changes nothing.
 
 **Next:** [Ways of working](#ways-of-working)
 
@@ -764,7 +764,7 @@ It holds:
 
 **Written to be shared.** The page is short and written for someone outside the project: a client, an accountant, a lawyer.
 
-**Postponed or old.** You can postpone the research for a prototype; the agent reminds you before the first feature with personal data or payments, and before the product goes online. Laws change: when the research is more than a year old, `/nodfirst-next` suggests refreshing it with `/nodfirst-init update`.
+**Postponed or old.** You can postpone the research for a prototype; the agent reminds you before the first feature with personal data or payments, and before the product goes online. Laws change: when the research is more than a year old, `/nf` suggests refreshing it with `/nf-start update`.
 
 **Next:** [Tests and quality, in plain words](#tests-and-quality-in-plain-words)
 
@@ -880,25 +880,25 @@ Every command, in plain words. After `init` or `adopt` your tool knows them: typ
 
 | Command | What it does |
 |---|---|
-| [`/nodfirst-init`](#nodfirst-init) | Sets up a new project (and `update` after a new version) |
-| [`/nodfirst-adopt`](#nodfirst-adopt) | Sets up a project that already has code |
-| [`/nodfirst-next`](#nodfirst-next) | Where are we, and what now? |
-| [`/nodfirst-specify`](#nodfirst-specify) | Writes or changes what a feature must do |
-| [`/nodfirst-clarify`](#nodfirst-clarify) | Removes doubts from a spec |
-| [`/nodfirst-design-system`](#nodfirst-design-system) | Colours, fonts and components, once per project |
-| [`/nodfirst-design`](#nodfirst-design) | The screens of a feature |
-| [`/nodfirst-plan`](#nodfirst-plan) | How the feature will be built |
-| [`/nodfirst-tasks`](#nodfirst-tasks) | The work in small steps |
-| [`/nodfirst-analyze`](#nodfirst-analyze) | Checks that the documents agree |
-| [`/nodfirst-implement`](#nodfirst-implement) | Builds the next step |
-| [`/nodfirst-verify`](#nodfirst-verify) | The independent check, and closing a feature |
-| [`/nodfirst-fix`](#nodfirst-fix) | A small fix |
+| [`/nf-start`](#nf-start) | Sets up a new project (and `update` after a new version) |
+| [`/nf-adopt`](#nf-adopt) | Sets up a project that already has code |
+| [`/nf`](#nf) | Where are we, and what now? |
+| [`/nf-idea`](#nf-idea) | Writes or changes what a feature must do |
+| [`/nf-clarify`](#nf-clarify) | Removes doubts from a spec |
+| [`/nf-style`](#nf-style) | Colours, fonts and components, once per project |
+| [`/nf-screens`](#nf-screens) | The screens of a feature |
+| [`/nf-plan`](#nf-plan) | How the feature will be built |
+| [`/nf-steps`](#nf-steps) | The work in small steps |
+| [`/nf-check`](#nf-check) | Checks that the documents agree |
+| [`/nf-build`](#nf-build) | Builds the next step |
+| [`/nf-review`](#nf-review) | The independent check, and closing a feature |
+| [`/nf-fix`](#nf-fix) | A small fix |
 
 Each command follows its instruction file in `nodfirst/playbooks/`: that file is written for the agent; these pages are written for you.
 
 ---
 
-# /nodfirst-init
+# /nf-start
 
 **What it does.** Sets up NodFirst in a new project: your goal, your business page, the way of working, saved copies, the project profile, and the short commands for your tool.
 
@@ -906,8 +906,8 @@ Each command follows its instruction file in `nodfirst/playbooks/`: that file is
 
 **What you type**
 ```
-/nodfirst-init A personal habit diary on my phone, no account.
-/nodfirst-init update
+/nf-start A personal habit diary on my phone, no account.
+/nf-start update
 ```
 The second form is for after a new version of NodFirst ([Update NodFirst](#update-nodfirst)).
 
@@ -919,7 +919,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 ---
 
-# /nodfirst-adopt
+# /nf-adopt
 
 **What it does.** Sets up NodFirst in a project that already has code, without changing the code.
 
@@ -927,7 +927,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 **What you type**
 ```
-/nodfirst-adopt Our booking website. Next we want to add online payments.
+/nf-adopt Our booking website. Next we want to add online payments.
 ```
 
 **What you get.** The project profile with the commands it found, a spec of what the product does today (`specs/000-current-behaviour/`), a list of risks with a suggested first step for each, your business page, the roadmap and the commands for your tool.
@@ -938,7 +938,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 ---
 
-# /nodfirst-next
+# /nf
 
 **What it does.** Reads the project files and tells you, in a few lines, where you are, what is waiting for you, and the next step, offered as a choice. It changes nothing until you choose.
 
@@ -946,7 +946,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 **What you type**
 ```
-/nodfirst-next
+/nf
 ```
 
 **What you get.** Where you are in one sentence; what is waiting for you (decisions, approvals, actions outside the computer); the next step as a choice (with its command, for reference), and whether to start a new chat; warnings, for example a document changed after you approved it, changes to the code made outside a task, or business research that is postponed or more than a year old.
@@ -955,7 +955,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 ---
 
-# /nodfirst-specify
+# /nf-idea
 
 **What it does.** Turns your idea into a spec: who uses the feature, what must happen, what must not, and how we will know it works. It also changes an existing spec, or turns your own material into a spec.
 
@@ -963,9 +963,9 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 **What you type**
 ```
-/nodfirst-specify Users can save a recipe and mark it as a favourite. Not included: sharing.
-/nodfirst-specify Mode B on 001: 1. The password must be at least 12 characters, not 8.
-/nodfirst-specify Mode C. Material: brief.docx, notes.txt, screens/home.png
+/nf-idea Users can save a recipe and mark it as a favourite. Not included: sharing.
+/nf-idea Mode B on 001: 1. The password must be at least 12 characters, not 8.
+/nf-idea Mode C. Material: brief.docx, notes.txt, screens/home.png
 ```
 Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from material you wrote or collected; Mode D (`from sketch NNN`) turns a prototype into a feature. The agent first proposes a size: small, standard or sketch.
 
@@ -977,7 +977,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-clarify
+# /nf-clarify
 
 **What it does.** Finds the sentences of a spec that could be read two ways, and asks you about them one at a time, with options and a recommendation.
 
@@ -985,7 +985,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-clarify
+/nf-clarify
 ```
 
 **What you get.** The same spec, updated, with *Changes*, *Interpretations* and *Still open*. When nothing can be read two ways, say "the spec is clarified". Then approve the spec as usual. A spec you wrote in your own format goes through `specify` Mode C first.
@@ -996,7 +996,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-design-system
+# /nf-style
 
 **What it does.** Creates the design system of the project: colours, fonts, spacing, buttons and other components, with the contrast of every text colour calculated.
 
@@ -1004,7 +1004,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-design-system Direction: calm and clear, light and dark mode. Brand colour #2F5D8A (follow it). Material: brand/logo.png
+/nf-style Direction: calm and clear, light and dark mode. Brand colour #2F5D8A (follow it). Material: brand/logo.png
 ```
 
 **What you get.** `project/design-system.md`, with each value marked *given* (from your material) or *proposed*.
@@ -1015,7 +1015,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-design
+# /nf-screens
 
 **What it does.** Describes the screens of a feature: flows, screens, states (empty, loading, error…), the messages people read, accessibility, and any conflict between your material and the spec.
 
@@ -1023,7 +1023,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-design Screens: sign in, create account. Material: design/signin.png (follow it), Figma link (inspiration).
+/nf-screens Screens: sign in, create account. Material: design/signin.png (follow it), Figma link (inspiration).
 ```
 
 **What you get.** `specs/NNN-name/design.md`.
@@ -1034,7 +1034,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-plan
+# /nf-plan
 
 **What it does.** Decides how the feature will be built, one decision at a time, with options, sources and a recommendation. It uses your chosen technology if you have one; otherwise it researches the current options and proposes the lightest first.
 
@@ -1042,7 +1042,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-plan
+/nf-plan
 ```
 
 **What you get.** `specs/NNN-name/plan.md`, and decision records in `docs/decisions/` for lasting choices. For a small feature: Part 2 of `feature.md`, the plan and the steps together, one approval.
@@ -1053,7 +1053,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-tasks
+# /nf-steps
 
 **What it does.** Cuts the plan into small, ordered steps, each with its tests; each step says whether its test comes first (rules, calculations, fixes) or with the code, and how heavy it is. A small feature has no separate tasks: its steps are in `feature.md`, written by `plan`.
 
@@ -1061,7 +1061,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-tasks
+/nf-steps
 ```
 
 **What you get.** `specs/NNN-name/tasks.md`: about a dozen tasks for a feature with one screen; the ones that need you marked "Requires human action"; a final check as the last task.
@@ -1072,7 +1072,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-analyze
+# /nf-check
 
 **What it does.** Reads spec, plan and tasks without changing them, and reports where they disagree with each other or with the rules.
 
@@ -1080,7 +1080,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-analyze
+/nf-check
 ```
 
 **What you get.** `specs/NNN-name/analysis.md`, with findings by severity and a verdict: ready to build, or not yet.
@@ -1091,7 +1091,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-implement
+# /nf-build
 
 **What it does.** Builds one task: its tests (first and shown failing, when the task says so); then the smallest change that makes them pass; then the single check of the whole project. It reads only the parts of the documents the task needs.
 
@@ -1099,8 +1099,8 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-implement
-/nodfirst-implement T5
+/nf-build
+/nf-build T5
 ```
 
 **What you get.** The code and its tests, the task marked done, and a report of at most five lines: what works now, the checks with the number of tests, what you must do, deviations.
@@ -1111,7 +1111,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-verify
+# /nf-review
 
 **What it does.** Checks the finished feature independently against the spec, the plan and the rules, and then lets you close it.
 
@@ -1119,8 +1119,8 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-verify
-/nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature
+/nf-review
+/nf-review close accept F3: the time is shown in UTC, fix it in the next feature
 ```
 
 **What you get.** `specs/NNN-name/verification.md` with a verdict (*not verified*, *partly verified*, *verified*, or *verified; release checks deferred*), every problem with who could meet it and how likely, and the checks only you can do ("Needs a human"), split into *open now* and *at release*. When you close, your decision is added, `project/behaviour.md` is updated, and accepted problems become follow-ups in the roadmap.
@@ -1129,7 +1129,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 ---
 
-# /nodfirst-fix
+# /nf-fix
 
 **What it does.** The light track: a bug fix or a small change to one behaviour, with a short spec, your approval, a failing test, the fix and a short report.
 
@@ -1137,7 +1137,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you type**
 ```
-/nodfirst-fix When a list is empty, the "Share" button still appears. It should be hidden.
+/nf-fix When a list is empty, the "Share" button still appears. It should be hidden.
 ```
 
 **What you get.** A short spec to approve, then the fix with its test, and a report. A fix that touches security also gets an independent `verify`.
@@ -1153,23 +1153,23 @@ Pages to look things up: the cycle on one page, words, files, the status of each
 
 # The cycle on one page
 
-Keep this page at hand. Each row is one step: what to type, and what to check before you say yes. Lost? Type `/nodfirst-next`. Every document you approve starts with **What you are approving**: read it first.
+Keep this page at hand. Each row is one step: what to type, and what to check before you say yes. Lost? Type `/nf`. Every document you approve starts with **What you are approving**: read it first.
 
 | Step | What you type | Before you say yes | New chat? |
 |---|---|---|---|
-| Set up (once) | `/nodfirst-init <a few lines>`, or `/nodfirst-adopt` if the code exists | you recognise your project · the business risks are named · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
-| Specify | `/nodfirst-specify <idea>` | the box matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
-| Clarify *(optional)* | `/nodfirst-clarify` | every doubt answered by you · nothing decided in your place |  |
-| Design *(optional, screens)* | `/nodfirst-design <screens, material>` | the box is right · matches your material · the agent's reading of images confirmed · each message says the right thing · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
-| Plan | `/nodfirst-plan` | the box names every decision taken for you · your chosen stack is used, or the options were researched with sources and dates · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
-| Tasks | `/nodfirst-tasks` | the box names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final check last |  |
-| Analyze | `/nodfirst-analyze` | no Critical or High finding left, or accepted by you knowingly |  |
-| Implement | `/nodfirst-implement` (next task) | five-line report: what works now · checks passed, with the number of tests · what you must do · deviations explained · nothing unrequested added | after about five tasks (the agent offers it) |
-| Verify | `/nodfirst-verify` | nothing to approve: read the verdict and the "Needs a human" list | yes |
-| Close | `/nodfirst-verify close accept F3: <reason>` | `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "Needs a human" checks done by you, or accepted the same way |  |
-| Small fix | `/nodfirst-fix <what is wrong>` | the short spec says what you want and names the test · then, the report: the test failed first and passes now |  |
-| Small feature | `/nodfirst-specify`, then `/nodfirst-plan`, `/nodfirst-analyze`, `/nodfirst-implement`, `/nodfirst-verify` | the same checks, on the two parts of `feature.md` · the length is within the limit, or the box says why |  |
-| Sketch | `/nodfirst-specify <idea to try>`, choose "sketch", then `/nodfirst-implement` | the idea to test and how you will know are clear · the shortcuts are listed · at the end, write the result | |
+| Set up (once) | `/nf-start <a few lines>`, or `/nf-adopt` if the code exists | you recognise your project · the business risks are named · the way of working is right · one command for all checks (or TBD until the project is built) · exceptions written with reasons · open decisions have a time |  |
+| Specify | `/nf-idea <idea>` | the box matches what you want · stories are what you want · each requirement understandable and testable · each MUST proven by a criterion · numbers consistent · edge cases covered · out of scope clear · no open questions · impact on earlier specs listed |  |
+| Clarify *(optional)* | `/nf-clarify` | every doubt answered by you · nothing decided in your place |  |
+| Design *(optional, screens)* | `/nf-screens <screens, material>` | the box is right · matches your material · the agent's reading of images confirmed · each message says the right thing · states complete · conflicts and gaps decided · nothing the spec does not allow |  |
+| Plan | `/nf-plan` | the box names every decision taken for you · your chosen stack is used, or the options were researched with sources and dates · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
+| Tasks | `/nf-steps` | the box names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final check last |  |
+| Analyze | `/nf-check` | no Critical or High finding left, or accepted by you knowingly |  |
+| Implement | `/nf-build` (next task) | five-line report: what works now · checks passed, with the number of tests · what you must do · deviations explained · nothing unrequested added | after about five tasks (the agent offers it) |
+| Verify | `/nf-review` | nothing to approve: read the verdict and the "Needs a human" list | yes |
+| Close | `/nf-review close accept F3: <reason>` | `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "Needs a human" checks done by you, or accepted the same way |  |
+| Small fix | `/nf-fix <what is wrong>` | the short spec says what you want and names the test · then, the report: the test failed first and passes now |  |
+| Small feature | `/nf-idea`, then `/nf-plan`, `/nf-check`, `/nf-build`, `/nf-review` | the same checks, on the two parts of `feature.md` · the length is within the limit, or the box says why |  |
+| Sketch | `/nf-idea <idea to try>`, choose "sketch", then `/nf-build` | the idea to test and how you will know are clear · the shortcuts are listed · at the end, write the result | |
 
 ---
 
@@ -1307,6 +1307,28 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
 
+## 0.10.0 — shorter commands, in plain words
+The commands now start with `nf` and use everyday words; `/nf` alone tells you where you are and offers the next step. Most of the time you only need `/nf`, `/nf-start` (or `/nf-adopt`), `/nf-idea` and `/nf-fix`: after each approval the agent offers the next step as a choice.
+
+| Before | From 0.10.0 |
+|---|---|
+| `/nodfirst-next` | `/nf` |
+| `/nodfirst-init` | `/nf-start` |
+| `/nodfirst-adopt` | `/nf-adopt` |
+| `/nodfirst-specify` | `/nf-idea` |
+| `/nodfirst-clarify` | `/nf-clarify` |
+| `/nodfirst-design-system` | `/nf-style` |
+| `/nodfirst-design` | `/nf-screens` |
+| `/nodfirst-plan` | `/nf-plan` |
+| `/nodfirst-tasks` | `/nf-steps` |
+| `/nodfirst-analyze` | `/nf-check` |
+| `/nodfirst-implement` | `/nf-build` |
+| `/nodfirst-verify` | `/nf-review` |
+| `/nodfirst-fix` | `/nf-fix` |
+
+The playbook files keep their names (`specify.md`, `implement.md`…), so "follow `nodfirst/playbooks/specify.md`" still works.
+- **To update:** replace `nodfirst/` and `AGENTS.md`, then type `follow nodfirst/playbooks/init.md update` (the old `/nodfirst-init update` also works once): it installs the new commands and removes the old `nodfirst-*` command files, or lists them for you if it cannot.
+
 ## 0.9.2 — changing what an adopted product already does
 - Before a change to something the product already does, the agent reads the code and tests of that part, tells you how it works today with where it saw it, and waits for your confirmation.
 - Behaviour the adoption did not list can be added to the current-behaviour spec first, from where you see it in the product; then it is changed like the rest.
@@ -1408,7 +1430,7 @@ Yes. Talk to the agent in any language: everything it shows you is in your langu
 The agent re-reads the files instead of relying on a long chat, so nothing depends on what it happens to remember, and a short chat costs less. While building, several tasks can share a chat; after about five, the agent offers a new one. For `verify` it matters even more: an agent that did not write the code checks it with fresh eyes.
 
 ## Can I stop and continue another day?
-Yes. Everything is in the files. When you come back, type `/nodfirst-next`: it tells you where you are and what to type.
+Yes. Everything is in the files. When you come back, type `/nf`: it tells you where you are and what to type.
 
 ## What if the agent makes a mistake?
 Stop it and ask it to explain in everyday words. With Git you can go back to any approved step. Most situations are in [Something went wrong](#something-went-wrong).
@@ -1437,7 +1459,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 
 | What you see | What it means | What to do |
 |---|---|---|
-| You do not know where you are | normal after a break | `/nodfirst-next` |
+| You do not know where you are | normal after a break | `/nf` |
 | The agent starts building before you approved | it broke the approval rule | "Stop. Nothing proceeds without my approval. Undo what you did after <file> and wait." With Git: "Bring the project back to the last approved copy." |
 | The agent runs several tasks in a row (Guided), or edits an approved document before you agreed | it broke the stop rule or the change-request rule | "Stop. One task at a time", or "Bring back the approved version and propose a change request first." Note it in `project/lessons.md` |
 | The agent adds something you did not ask for | it filled a gap on its own | "Remove it and explain why you added it." Note it in `project/lessons.md` |
@@ -1446,7 +1468,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | The agent asks you to type a command | the next step should be a choice | "Offer it as a choice and start it when I choose" |
 | The agent uses technical words | the plain-language rule is not followed | "Explain this in everyday words and say what it changes for users." If it keeps happening, check that the profile says Guided |
 | A task is blocked: a program is missing | the computer lacks something | install what it names (the agent explains how), then run the task again. Never accept "lower the version to continue" |
-| `/nodfirst-next` warns about changes made outside a task or a fix | someone changed the code without the method (a quick fix, another tool) | for each change: keep it with `/nodfirst-fix` (describe it, add its test), or ask the agent to bring back the approved version |
+| `/nf` warns about changes made outside a task or a fix | someone changed the code without the method (a quick fix, another tool) | for each change: keep it with `/nf-fix` (describe it, add its test), or ask the agent to bring back the approved version |
 | `analyze` or `verify` finds a contradiction | the documents or the code disagree | fix the document that is wrong ([Change your mind](#change-your-mind)), then run the check again |
 | The plan quotes old numbers after you changed the spec | the plan was not updated | ask for a revision of the plan, using the *Downstream impact* list |
 | A task is huge | it bundles several things | "Split this into tasks of one deliverable each" |

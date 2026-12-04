@@ -2,7 +2,7 @@
 
 **Version:** 0.7 (Modes A and B used; Modes C and D, the sizes and reading the code of an adopted product not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
-**Prompt:** `/nodfirst-specify` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
+**Prompt:** `/nf-idea` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
 **Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.
 
 ## Context to read (do not ask the human to attach it)
@@ -14,7 +14,7 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 
 ### Mode A: new spec
 
-1. **Understand the idea.** Restate it in 2-3 sentences with your assumptions; no spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nodfirst-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when none of its signals applies, standard otherwise, sketch when the human wants to try an idea before building it properly. The human chooses.
+1. **Understand the idea.** Restate it in 2-3 sentences with your assumptions; no spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nf-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when none of its signals applies, standard otherwise, sketch when the human wants to try an idea before building it properly. The human chooses.
    **Existing behaviour** (adopted product): if the idea changes what the product already does, first read the code and tests of that area, in every repository it touches; describe today's behaviour with where you saw it and ask the human to confirm. If spec 000 does not describe it, propose adding it there (Mode B on 000) before going on. What the code does not make clear is an open question, never a guess.
 2. **Ask before writing.** Ask only questions that would change the spec materially, one at a time (Solo and Team profiles: up to three per message), with your proposed default. At most 5. Prefer: who the user is, what is in/out of scope, what happens on failure, what is critical. Do not ask about technology.
 3. **Create** the file of the chosen size in `specs/NNN-feature-name/` (next free three-digit number, short kebab-case name): `spec.md` (number everything: `US`, `R`, `AC`; keep the section numbers), Part 1 of `feature.md` (one series of IDs, `AC`; respect its word limit), or `sketch.md` (all of it, including the steps, each with its test or "none"). A section that does not apply keeps its heading and `N/A – reason` (C13). Set `Active feature` in `project/profile.md`, Section 0, to the new folder and say so in the report. For a sketch, go to step 7 (its two sketch checks), then step 8.
