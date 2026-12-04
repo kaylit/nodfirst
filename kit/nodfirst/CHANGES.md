@@ -2,6 +2,17 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.9.0
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep any block another tool added to `AGENTS.md`); then `/nodfirst-init update` re-copies the command files, which now name each tool's question tool.
+- **Profile and project files:** no change.
+- **Three sizes** (constitution, Section 1): `specify` proposes small (`feature.md`, two parts, two approvals, word limits), standard (as before) or sketch (`sketch.md`, one approval, no `analyze` or `verify`, labelled "prototype, not verified"; grown into a feature with `specify` Mode D). New templates `feature-template.md`, `sketch-template.md`.
+- **Fewer rounds:** `analyze` runs every check to the end; fixes it proposed, once accepted, are re-checked on their own and reset no approval; Low findings never block; a development tool raised within the plan's version rule to pass a gate needs no new approval (constitution, Section 4). Change requests say what they remove.
+- **Building:** `implement` reads only what the task cites; browser or device tests on one configuration per task, all at the end of each phase; free port before starting test servers, a time limit on every run, servers stopped and temporary files deleted before the commit. Tasks say "Test first: yes / with the code" and a weight (C5). Tests carry criterion IDs, checked by the quality command (C4).
+- **Messages:** questions use the tool's question tool, otherwise a block at the end of the message; the next step is offered as a choice; a new chat is offered after about five tasks. `init` asks the sign of success with examples; in Guided the unproven-module notice is one line in the summary.
+- **Data and solutions:** personal data in the human's material (C6); well-known solutions for solved problems (C8).
+- **`verify`:** "Needs a human" split into open now and at release; verdict `verified; release checks deferred`.
+- **In progress:** a feature already specified keeps its size (standard) and its documents; an existing `tasks.md` without "Test first" and "Weight" keeps working (the default is test first for logic, with the code otherwise). The criteria-ID check is added by the set-up task of the next feature; for a feature in progress, add it only if the human asks.
+
 ## 0.8.1
 - **Replace:** `nodfirst/`.
 - **Profile and project files:** no change. Only the manual changed (new structure, same rules); `init` points to its new page names.

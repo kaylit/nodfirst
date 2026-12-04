@@ -1,5 +1,5 @@
 <!--
-SPEC TEMPLATE v0.5 — copy to specs/NNN-feature-name/spec.md
+SPEC TEMPLATE v0.6 — copy to specs/NNN-feature-name/spec.md
 Rules for whoever fills this in (human or agent):
 - Describe WHAT users need and WHY. No technology, no code, no database or framework names.
 - Content may be written in the project language (profile). Keep headings and IDs as they are.
@@ -15,11 +15,11 @@ Rules for whoever fills this in (human or agent):
 # Spec NNN: <Feature name>
 
 - **Status:** Draft | Clarified | Approved
-- **Track:** Full | Light (constitution, Section 1; light track: `fix` playbook)
+- **Track:** Full | Light (constitution, Section 1; light track: `fix` playbook) · **Size:** Standard (small features use `feature-template.md`)
 - **Last updated:** YYYY-MM-DD
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section, said by their effect ("a test that sometimes fails is not retried, so problems are not hidden"), never by tool name or command. The human may approve from this box alone. -->
+<!-- Write it last (C12, C13): at most five lines, everyday words, the language of the conversation: what changes for users, what was decided on their behalf, what is left out, risks. Guided: technical choices only by their effect. -->
 
 ## 1. Goal
 <!-- 2-3 sentences: what problem this solves, for whom, and why now. -->
@@ -29,7 +29,7 @@ Rules for whoever fills this in (human or agent):
 - **US1.**
 
 ## 3. Requirements
-<!-- Testable statements. Use MUST / SHOULD / MAY. One idea per requirement. -->
+<!-- Testable statements. Use MUST / SHOULD / MAY. One idea per requirement. A rule on text says what counts as a character, including invisible characters inside the text, not only alone. -->
 | ID | Requirement | Story |
 |----|-------------|-------|
 | R1 | The system MUST … | US1 |
@@ -51,17 +51,7 @@ Rules for whoever fills this in (human or agent):
 - 
 
 ## 7. Security and privacy
-<!-- Required for every feature that touches accounts, user data, user input, or sessions. Write "N/A" with a reason otherwise.
-     Cover what applies, as requirements (R) where behavior is visible or testable, and as notes here for decisions:
-     - Who can see or change what (access rules)
-     - Abuse and brute force (limits on repeated attempts)
-     - Information leaks (do messages or behavior reveal whether an account or record exists?)
-     - Session or token lifetime
-     - Input limits (maximum lengths, allowed characters)
-     - What is logged, and what must never be logged (constitution C6)
-     - How credentials and secrets are stored (never in reversible form) and transmitted (only over encrypted channels)
-     - Personal data collected, retention, deletion
-     Record explicit decisions and accepted risks here, with the reason. -->
+<!-- Required when the feature touches accounts, user data, user input or sessions; otherwise "N/A" with a reason. Visible or testable behaviour becomes a requirement; decisions and accepted risks are noted here with the reason. Checklist: specify, step 7. -->
 - 
 
 ## 8. Out of scope

@@ -1,6 +1,6 @@
 # Playbook: Design
 
-**Version:** 0.4 (messages by meaning, with exact wording in the text catalogue, new in 0.4; blocking-notice check used once; used on two projects, one feature each; not yet with images or a design-tool file)
+**Version:** 0.5 (no design phase for small features new in 0.5; messages by meaning, with exact wording in the text catalogue, new in 0.4; blocking-notice check used once; used on two projects, one feature each; not yet with images or a design-tool file)
 **Purpose:** for a feature with a user interface, describe what users see and do: flows, screens, states, components, copy, and accessibility. The human may provide a written description, images, links to design tools (for example Figma), or any mix.
 **Prompt:** `/nodfirst-design` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
@@ -10,7 +10,7 @@
 
 ## Preconditions
 - The spec is `Approved` (`Clarified` is not enough).
-- This phase is optional. Skip it when the screens are trivial and the spec already describes their states.
+- This phase is optional. Skip it when the screens are trivial and the spec already describes their states. A small feature has none: its screens are in Part 1 of `feature.md`.
 
 ## Reference material (how to treat what the human provides)
 
@@ -26,7 +26,6 @@
 2. **Authority when sources disagree** (unless the human says otherwise): the human's explicit statement in this conversation > the spec (behaviour) > authoritative design files and images (appearance) > the design system > written descriptions of taste > inspiration. For **behaviour** the spec always wins over a picture (C1): a screen that shows something the spec does not describe is reported as "not in the spec", not designed in.
 3. **Report every conflict** (image against spec, image against design system, two images) in "Open questions" and ask; never resolve silently.
 4. **Gaps are findings, not freedom:** a spec requirement shown nowhere in the sources, or a screen state no source shows (error, empty, loading, offline, permission denied), is listed as a gap. You may propose a state following the design system, marked "proposed".
-5. Do not claim an image or file says something you could not read in it.
 
 ## Instructions for the agent
 
@@ -42,7 +41,7 @@ You are describing the interface, not building it. Follow `nodfirst/constitution
    - No screen shows behaviour the spec does not describe (C1).
    - Messages do not leak what the spec says must not leak.
    - Touch targets, contrast and states comply with the constitution and the active modules.
-   - Every item in "Sources" is used or explicitly set aside.
+   - Every item in "Sources" is used or explicitly set aside; nothing is claimed from an image or file that you could not read in it.
    - For every notice that blocks part of the screen, the design says what the rest shows meanwhile (empty states, hidden forms, disabled actions).
 7. **Stop.** Show "What you are approving" first, then a summary, the **conflicts**, the **gaps**, and the list of **interpretations**. Ask for review. Do not start the plan.
 

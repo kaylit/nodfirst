@@ -1,6 +1,6 @@
 # Playbook: Adopt (existing project)
 
-**Version:** 0.3 (business research new in 0.3; not yet proven)
+**Version:** 0.4 (personal data warning new in 0.4; business research new in 0.3; not yet proven)
 **Purpose:** bring NodFirst into a project that already has code: write the project profile from what exists, describe today's behaviour as a starting spec, and list the risks, so that new features follow the normal cycle.
 **Prompt:** `/nodfirst-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
 **Output:** `project/profile.md`, `specs/000-current-behaviour/spec.md` (status `Draft`), `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, command files for the human's tool. **No change to the existing code.**
@@ -13,7 +13,7 @@
 Follow `nodfirst/constitution.md`, especially C1, C2, C3 and C13. Until the working profile is chosen, speak as in the **Guided** profile.
 
 1. **Do steps 1 to 4 of `init`** (preconditions, goal and restatement, working profile, Git), with one difference: the existing code is expected, and the residue audit lists only leftovers of the kit or of another project, never the project's own files.
-2. **Map the existing project** (read, do not run anything that changes state):
+2. **Map the existing project** (read, do not run anything that changes state; before reading data files, exports or test fixtures, say once that real personal data found there is handled as C6 says):
    - kind of project and matching modules (with the proven-state warning of `init`, step 5.2);
    - languages, frameworks and runtimes with their versions, from the project files;
    - how to install, build, run and test it (from README, package files, scripts, CI); **run the test command once** if the human agrees, and record the result (number of tests, failures, time);

@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.8.1" src="https://img.shields.io/badge/version-0.8.1-1B4A7A">
+    <img alt="Version 0.9.0" src="https://img.shields.io/badge/version-0.9.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
   </p>
@@ -68,7 +68,8 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 - **Independent verification.** `verify` runs in a fresh chat (ideally another model), reads only the files and the code, and classifies every requirement as met, partial, missing, contradicting or untested — including anything nobody asked for.
 - **It starts from your goal and your business.** Before any technology, the agent asks what problem you want to solve and researches the legal obligations and risks of your kind of business, on one page you can share.
 - **Current facts, never from memory.** Versions, laws, prices and the formats of other tools are looked up when they are used, with source and date.
-- **Tests first, always.** Every task starts with a test that fails for the right reason.
+- **The right size for the job.** A small feature gets one short file; an idea to try gets a sketch that can later grow into a real feature.
+- **Tests always, first where they matter.** Every task has its tests; for rules, calculations and fixes they come first and must fail for the right reason.
 - **Plain language by default**, with every technical term explained once.
 - **Honest about maturity.** Every playbook and module says whether it has been used on a real project.
 - **Safe updates.** The kit (`nodfirst/`) and your project (`project/`, `specs/`) live in separate folders: updating means replacing one folder.
@@ -91,7 +92,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.8.1**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)). A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.9.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

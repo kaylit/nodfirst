@@ -14,7 +14,7 @@ Rules:
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- Write it last. At most five lines, in everyday words, in the language of the conversation (C12, C13): what changes for the people who use the product; what the agent decided on the human's behalf; what is left out; risks. Guided: only what the human can judge; technical choices in one line pointing to their section, said by their effect ("a test that sometimes fails is not retried, so problems are not hidden"), never by tool name or command. The human may approve from this box alone. -->
+<!-- Write it last (C12, C13): at most five lines, everyday words, the language of the conversation: what changes for users, what was decided on their behalf, what is left out, risks. Guided: technical choices only by their effect. -->
 
 ## 0. Sources
 <!-- Every item the human provided. Role: authoritative (follow it) | inspiration (borrow ideas). -->

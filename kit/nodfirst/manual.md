@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.8.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.9.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -68,7 +68,7 @@ NodFirst works the other way round. The method is called **Spec-Driven Developme
 Nothing else to start. If the agent needs a program installed, it tells you which one, in plain words, and stops until you have done it.
 
 **Good habits from day one**
-- **A new chat for every step and every task.** The agent does not remember earlier chats: it re-reads the files. That is intended.
+- **A new chat for every step, and after about five tasks.** The agent does not remember earlier chats: it re-reads the files. That is intended, and the agent offers the new chat when it is time.
 - **Keep saved copies.** With Git the agent saves a copy at each approval ([Keep saved copies with Git](#keep-saved-copies-with-git)). Without Git, copy the project folder before every step.
 - **Never paste passwords or keys into the chat.** The agent never needs to see them.
 
@@ -131,7 +131,7 @@ For a project that **already has code**, write `follow nodfirst/playbooks/adopt.
 You install nothing yourself. The short commands do not exist yet, which is why the first message names the file. At the end, the agent installs them for your tool, and from then on you type `/nodfirst-specify` instead of the file name. (In Codex, commands start with `$`.)
 
 ## 2. Answer the questions
-The first question is the most important: **what problem do you want to solve, for whom, and how will you know it worked?** Then the agent asks how you want to work, looks up what your kind of business must or should do, and proposes choices you accept or correct. You can always answer "your suggestion" or "I don't know". The details are in [Start a new project](#start-a-new-project).
+The first question is the most important: **what problem do you want to solve, and for whom?** Then: **in a month, what would tell you it was worth it?**, with a few examples to pick from, or "not sure yet". Then the agent asks how you want to work, looks up what your kind of business must or should do, and proposes choices you accept or correct. You can always answer "your suggestion" or "I don't know". The details are in [Start a new project](#start-a-new-project).
 
 ## 3. Approve the summary
 The agent shows a summary, starting with what you may have taken for granted, and waits. When you approve, it writes the project files and installs the commands.
@@ -147,11 +147,11 @@ The agent shows a summary, starting with what you may have taken for granted, an
 | Building, one step at a time | `/nodfirst-implement` | Does this step work? |
 | The independent check | `/nodfirst-verify`, in a new chat | Close the feature, or fix what was found |
 
-Two optional steps, for unclear ideas and for screens, are in [The cycle on one page](#the-cycle-on-one-page).
+Two optional steps, for unclear ideas and for screens, are in [The cycle on one page](#the-cycle-on-one-page). For a small feature the agent puts what, how and the steps in one file; to try an idea first, ask for a sketch ([Say what you want](#say-what-you-want)).
 
 ## Four rules worth remembering
 - **Nothing moves on without your yes.** If the agent goes ahead on its own, stop it.
-- **A new chat for every step.** The agent re-reads the files.
+- **A new chat for every step** (and after about five tasks). The agent re-reads the files.
 - **Never paste passwords or keys** into the chat.
 - **When in doubt, ask:** "Explain this in everyday words and tell me what it means for me."
 
@@ -163,7 +163,7 @@ Two optional steps, for unclear ideas and for screens, are in [The cycle on one 
 
 This is a real run, done on 4 December 2026 with kit 0.8.1, the Guided way of working and Claude Code. It follows one small product from the first message to the closed feature: a habit diary where people tick off their habits each day and look back at how it went. It took about three hours. What it cost is at the end.
 
-Every quoted box below is what the agent really wrote. Your project will differ in the details, not in the steps.
+Every quoted box below is what the agent really wrote. Your project will differ in the details, not in the steps. Where version 0.9.0 changed a step after this run, a note says how.
 
 ## 1. The first message
 In a new chat, inside an empty project folder with the kit copied in, the owner typed this (in Italian; write in your own language):
@@ -187,10 +187,10 @@ Then the agent searched the web and wrote a one-page `project/business.md`. Thre
 - **Anyone holding the phone can read the habits**, which may be personal (health, medicines). Said in the warning.
 - **The web address must be chosen before real people use the app:** a new address does not carry their diaries over.
 
-> **Note:** when the agent picked the "web" set of checks, it said that some of them have not been proven on real projects yet. It is an honest notice, not a problem: you can go on.
+> **Note:** when the agent picked the "web" set of checks, it said that some of them have not been proven on real projects yet. It is an honest notice, not a problem. From 0.9.0, in the Guided way of working, this is one line in the summary, and the agent tells you only when the work reaches such a part.
 
 ## 3. The spec
-`/nodfirst-specify` produced the spec. You read only the box at the top:
+`/nodfirst-specify` produced the spec. You read only the box at the top. (From 0.9.0 the agent first proposes a size: a diary like this one is *small*, one file in two parts instead of spec, plan and tasks.)
 
 > People create habits (every day or chosen weekdays), mark them done with one tap, fix up to 7 days back, and see a monthly calendar per habit.
 > Decided for you: names up to 60 characters and unique, at most 50 habits, no marks before a habit was created; deleting erases its history for good.
@@ -208,10 +208,10 @@ Then the agent searched the web and wrote a one-page `project/business.md`. Thre
 
 > **Stop the agent if:** it starts building after a change to the documents without a new check. In this run it caught itself: "the last check is older than the fixes".
 
-This is the slowest part of the cycle today: about half an hour here, before any code. A later version of the kit will make it shorter.
+This was the slowest part of the run: about half an hour, before any code. From 0.9.0, one run reports everything at once, the fixes it proposes are re-checked on their own without new approvals, and low findings never block.
 
 ## 6. Building
-`/nodfirst-implement` builds one step at a time: it writes the tests first, makes them fail, writes the code, runs every check and saves a copy with Git. The first steps took a minute or two; later ones took 5 to 20 minutes, because every step re-runs all the tests written so far, in two browsers and at two screen widths.
+`/nodfirst-implement` builds one step at a time: it writes the tests first, makes them fail, writes the code, runs every check and saves a copy with Git. The first steps took a minute or two; later ones took 5 to 20 minutes, because every step re-ran all the tests written so far, in two browsers and at two screen widths. From 0.9.0, each step uses one browser and one width, and all of them run at the end of each phase.
 
 Two moments needed the owner:
 - **A security warning** in a development tool. The agent proposed the newer version already allowed by the plan. The owner accepted; the plan was approved again.
@@ -247,7 +247,7 @@ The agent never skips approved steps in silence: it proposed the change, the own
 | Code | about 1,300 lines of app, 2,700 lines of tests |
 | Problems after building | 1, low |
 
-The documents are long for an app this small; making them proportionate is the first item of the kit's roadmap (`ROADMAP.md` in the NodFirst repository).
+The documents are long for an app this small. Version 0.9.0 answers with the small size: one file, with a word limit shown in each box.
 
 ## What to take away
 - **Read the boxes, not the documents.** Every approval in this run was decided from the box.
@@ -276,7 +276,7 @@ Help for one task at a time. Each guide says when you need it, what the agent do
 | Shows a summary and waits | Approve it, or say what to change |
 
 ## What it asks, in order
-1. **Your goal:** what problem you want to solve, for whom, and how you will know it worked. Every later question starts from your answer. Then it restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
+1. **Your goal:** what problem you want to solve and for whom; then how you will know it worked, asked as "In a month, what would tell you it was worth it?", with a few examples fitted to your goal. If nothing comes to mind, answer "not sure yet": it is written on your business page and asked again at the end of the first feature. Every later question starts from your answers. Then it restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
 2. **How you want to work:** Guided, Solo or Team ([Ways of working](#ways-of-working)), and whether to keep saved copies with Git ([Keep saved copies with Git](#keep-saved-copies-with-git)).
 3. **Your project:** who it is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked, what it will cost over time, and who will look after it.
 4. **Your business:** the agent searches the web for what your kind of business must or should do (laws on privacy and cookies, rights on images, details a business must show, risks and good practice), and writes it on one page, your [business page](#your-business-page). It asks only about what has no safe choice; the rest comes as a list of proposals, each with why it matters to you.
@@ -288,7 +288,7 @@ You may answer "I don't know" to any question: the agent then proposes a choice 
 > **Your part:** Specs and other documents are written in English unless you ask for another language; the agent always shows you this choice. The five lines you approve at the top of each document are always in your language.
 
 ## Which kind of project?
-NodFirst has **modules**: extra rules for each kind of project (websites, phone apps, AI features, automations…). The agent proposes the ones that fit, and you confirm. Most products need two. If a module has never been used on a real project, the agent tells you so and asks whether to continue. If you decline one, it tells you which checks you lose. See [Modules](#modules).
+NodFirst has **modules**: extra rules for each kind of project (websites, phone apps, AI features, automations…). The agent proposes the ones that fit, and you confirm. Most products need two. If a module has not been fully proven on real projects, the agent says so (in the Guided way of working, in one line of the summary), and tells you again when the work reaches a part that was never tried, with the extra check it adds. If you decline one, it tells you which checks you lose. See [Modules](#modules).
 
 ## Postponing the business research
 For a quick prototype, or a project whose business you know well, you can postpone the research. Your business page then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the product goes online.
@@ -341,9 +341,23 @@ You approve, and from then on new features follow the normal cycle. A new spec t
 - **A short idea:** `/nodfirst-specify Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks only questions that would change the spec, at most five, then writes it. If your idea only changes one thing the product already does, it tells you that [a small fix](#make-a-small-fix) is enough.
 - **Material you already have** (notes, a brief, screenshots, a design link): `/nodfirst-specify Mode C. Material: brief.docx, notes.txt, screens/home.png`. The agent keeps your words, shows where each sentence went, describes each image back to you for confirmation, and tells you what it could not place. See [Give the agent your material](#give-the-agent-your-material).
 - **A change to an existing spec** (Mode B): `/nodfirst-specify Mode B on 001: 1. The password must be at least 12 characters, not 8. 2. Remove the "remember me" option.` See [Change your mind](#change-your-mind).
+- **A prototype you tried and want to keep** (Mode D): `/nodfirst-specify from sketch 002`. Every shortcut the prototype took becomes a criterion to fix.
+
+## Three sizes
+Before writing, the agent proposes a size, with the reason in one line. You choose.
+
+| Size | When | What you get |
+|---|---|---|
+| **Small** | no money, accounts, personal data on a server, team, or product already in use | one file, `feature.md`, in two parts: what and why, then how and the steps. Two approvals, a word limit shown in each box |
+| **Standard** | any of those | spec, plan and tasks, as below |
+| **Sketch** | you want to try an idea first | one short file, `sketch.md`: the idea to test, how you will know, the shortcuts taken. One approval, then the agent builds it, labelled "prototype, not verified" |
+
+A sketch never closes a feature. When the idea works, Mode D turns it into a real feature. A *small feature* is not a [small fix](#make-a-small-fix): a fix changes one thing the product already does; a small feature adds something new.
+
+> **Not yet proven:** the small size and the sketch are new in 0.9.0.
 
 ## What you get
-`specs/001-name/spec.md`, status *Draft*, with:
+For the standard size, `specs/001-name/spec.md`, status *Draft*, with (a small feature has the same parts, shorter, in Part 1 of `feature.md`, and the criteria are the requirements):
 - **What you are approving** at the top: five lines in everyday words. Start there ([Approve something](#approve-something)).
 - **User stories** ("As a … I want … so that …").
 - **Requirements** (R1, R2…): what must happen. Each says MUST (obligatory), SHOULD (recommended) or MAY (optional).
@@ -387,6 +401,8 @@ If the spec has open questions, you wrote it yourself, or you feel the agent gue
 
 **Say what each item is worth:** *follow it* (the agent matches it) or *inspiration* (the agent borrows ideas). If you say nothing, the agent asks.
 
+> **Your part:** before attaching a file, remove or change the data of real people in it (names, emails, phone numbers, health, bank details). If the agent finds some, it says so and offers invented data or codes in the files it writes, and never puts real data in tests or saved copies. It cannot undo what it has already read: that has reached the AI service.
+
 **What the agent does with it**
 - It lists every item and tells you what it **read** from it ("a blue button labelled 'Sign in'"). You confirm or correct.
 - It never pretends to have read a link it could not open.
@@ -412,7 +428,7 @@ If the spec has open questions, you wrote it yourself, or you feel the agent gue
 
 # Design the screens
 
-**When:** the feature has screens, and you want to see and decide what people will see before anything is built. This step is optional. Command: [/nodfirst-design](#nodfirst-design).
+**When:** the feature has screens, and you want to see and decide what people will see before anything is built. This step is optional, and a small feature does not have it: its screens are described in the first part of `feature.md`. Command: [/nodfirst-design](#nodfirst-design).
 
 ```
 /nodfirst-design Screens: sign in, create account, "something went wrong". Material: design/signin.png (follow it), Figma link for the other screens (inspiration: colours and mood only).
@@ -473,14 +489,14 @@ Every report in the chat is **at most five lines**; say "show me the details" fo
 - **Money, accounts, people's data?** Anything that costs money, needs an account or touches personal data must be named. If it is not clear, ask "What does this mean for me?"
 
 ## 4. Answer
-Questions and approvals come with numbered choices, the suggested one first; if your tool shows them as buttons, click one. You can always write your own answer instead.
-- **Approve.** The agent writes your name (from your profile) and today's date in the file, and saves a copy if you use Git. You can also write it yourself: `Approved. Anna Rossi, 2026-12-01.` Then the agent stops: you start the next step.
+Questions and approvals come as choices, the suggested one first: buttons when your tool has them, otherwise a question in bold at the end of the message with one numbered option per line. The next step is offered the same way ("Move on to the plan?"): choose it, and the agent starts it; you do not need to type commands. You can always write your own answer instead.
+- **Approve** (for example "Approve the spec"). The agent writes your name (from your profile) and today's date in the file, and saves a copy if you use Git. You can also write it yourself: `Approved. Anna Rossi, 2026-12-01.` Then the agent stops and offers the next step.
 - **Change something.** Say what, in your own words. Before approval the agent simply edits the draft. After approval it first proposes the change and what it affects, and waits for your yes ([Change your mind](#change-your-mind)).
 - **Explain more.** It explains in everyday words, then asks again.
 
 > **Your part:** Approving does not mean "this is perfect". It means "I understand it and I accept it". Only you can approve.
 
-> **Stop the agent if:** it marks something approved by itself, starts the next step without you, or asks you to approve a document that still has open questions.
+> **Stop the agent if:** it marks something approved by itself, starts the next step without your choice, or asks you to approve a document that still has open questions.
 
 **Next:** [Review the plan](#review-the-plan)
 
@@ -494,7 +510,9 @@ Questions and approvals come with numbered choices, the suggested one first; if 
 
 **It never chooses for you.** If you do not know, say "Recommend one and explain the consequences", then decide.
 
-**What you get:** `specs/001-name/plan.md`, and for lasting decisions a short **decision record** in `docs/decisions/`.
+**What you get:** `specs/001-name/plan.md`, and for lasting decisions a short **decision record** in `docs/decisions/`. For a small feature, the second part of `feature.md`: the choices and the steps together, one approval.
+
+**Solved problems get known solutions.** For dates and time zones, sign-in and passwords, encryption, sync or payments, the plan uses a well-known, maintained solution and says in one line what it guarantees, never something home-made. It also states which updates of development tools are allowed without asking you again.
 
 **Before you approve**
 - For every decision, can you say in one sentence what was chosen and why?
@@ -519,14 +537,15 @@ Questions and approvals come with numbered choices, the suggested one first; if 
 - Every acceptance criterion has a task that tests it; the agent shows this check in its report.
 - Tasks that need **you** (create an account, buy a domain) are marked "Requires human action" and placed before they are needed.
 - The last task is a **final check** of the whole feature.
+- Each task says whether its test comes **first** (rules on data, money or security, calculations such as dates, and fixes) or **with the code** (layout, colours, texts), and its weight: light, normal or heavy. For a light task the agent may tell you that a faster, cheaper setting of your tool is enough.
 
 ## 2. The check of the documents
-`/nodfirst-analyze`, after approving the tasks, is **required** before the first task: `implement` stops and asks for it if it is missing. It is a read-only check that spec, plan and tasks agree with each other and with the rules. It writes `analysis.md` with findings by severity: **Critical** (something unspecified or untested), **High** (a requirement not properly proven, or documents that contradict each other), lower levels for wording. Ask the agent to fix the findings in the right file, then run analyze again. Start building only when no Critical or High finding is left, or you have accepted them knowingly.
+`/nodfirst-analyze`, after approving the tasks, is **required** before the first task: `implement` stops and asks for it if it is missing. It is a read-only check that spec, plan and tasks agree with each other and with the rules. It writes `analysis.md` with findings by severity: **Critical** (something unspecified or untested), **High** (a requirement not properly proven, or documents that contradict each other), lower levels for wording. One run reports everything at once. If you accept the fixes it proposes, they are applied and re-checked on their own, without a full new run or new approvals. Low findings never block. Start building only when no Critical or High finding is left, or you have accepted them knowingly.
 
 ## 3. Building
-`/nodfirst-implement` builds the next task (or a named one: `/nodfirst-implement T5`). **A new chat for each task.**
+`/nodfirst-implement` builds the next task (or a named one: `/nodfirst-implement T5`). It reads only the parts of the documents the task needs. After about five tasks in the same chat, it offers a new chat: the work is in the files, so nothing is lost.
 
-The agent writes the test first and shows it failing, writes the smallest change that makes it pass, runs the single check, and reports in **at most five lines**: what works now, the checks with the number of tests passed, anything you must do or decide, and deviations (or "none"). The details are in the saved copy; ask "show me the details" to see them.
+The agent writes the tests (first, when the task says so, and shows them failing), writes the smallest change that makes them pass, runs the single check, and reports in **at most five lines**: what works now, the checks with the number of tests passed, anything you must do or decide, and deviations (or "none"). The details are in the saved copy; ask "show me the details" to see them.
 
 **How to check, without reading code**
 - Does it say the checks passed, and how many tests?
@@ -534,6 +553,8 @@ The agent writes the test first and shows it failing, writes the smallest change
 - In the Guided way of working: **one task at a time**, even if you ask for more. The agent does the next task only, and offers the Solo way of working if you want longer runs.
 
 **When the agent stops.** If a task cannot be done because the spec or plan is wrong, a program is missing, or **you change your mind** about something already approved, the agent stops and proposes a **change request**: what changes and why, which documents, tasks and tests it touches, and which approvals you will give again. It edits nothing approved until you accept. That is good behaviour: you decide.
+
+Browser tests run on one browser and one screen size at each task, and on all of them at the end of each phase: this keeps each task to a few minutes. If a task seems stuck for several minutes, ask the agent; it should stop a test run that takes too long and tell you.
 
 > **Stop the agent if:** it says "done" without showing the check result, runs several tasks in a row in the Guided way of working, or lowers a version or skips a check "to continue".
 
@@ -549,8 +570,8 @@ The agent writes the test first and shows it failing, writes the smallest change
 
 **What you get:** `verification.md` with a verdict:
 - *not verified*: at least one serious problem (Critical or High: a security hole, lost data, missing behaviour, or people blocked, given a wrong result or misled about it);
-- *partly verified*: no serious problem found, but some checks only you can do are still open. They are in the list "Needs a human": tell the agent the result of each;
-- *verified*: no serious problem, and nothing left for you to check.
+- *partly verified*: no serious problem found, but some checks only you can do are still open now. They are in the list "Needs a human": tell the agent the result of each;
+- *verified*: no serious problem, and nothing left for you to check now. Checks that need the published product (for example the speed on a phone network) are listed apart, "at release": if you have not published yet, the verdict reads *verified; release checks deferred*.
 
 Each problem says in one line who could meet it in normal use and how likely, so you can judge it without reading code.
 
@@ -659,13 +680,15 @@ Steps in brackets are optional. Before the first feature, the project is set up 
 | Plan | `plan.md` | How it will be built, one decision at a time |
 | Tasks | `tasks.md` | Small, ordered steps that can each be checked |
 | Analyze | `analysis.md` | A read-only check that the documents agree; required before building |
-| Implement | the code and its tests | One task at a time, tests first |
+| Implement | the code and its tests | One task at a time; tests first for rules, calculations and fixes |
 | Verify | `verification.md` | An independent check of the result, in a new chat |
 | Close | your decision in `verification.md` | The feature is finished, with any problem left accepted knowingly |
 
 **Two tracks.**
 - The **full track** (all the steps) is for any new feature, a change to stored data, to a public interface, or anything about security.
 - The **light track** ([Make a small fix](#make-a-small-fix)) is for a bug or a change to one behaviour: a short spec, your approval, the fix, a short report. When in doubt, use the full track.
+
+**Three sizes** of a full-track feature ([Say what you want](#say-what-you-want)): *small* puts spec, plan and tasks in one file, `feature.md`, with two approvals and no design step; *standard* follows the table above; *sketch* is a prototype to try an idea, with one approval and no checks of the documents, labelled "not verified" until it becomes a real feature.
 
 **The active feature.** `specify` makes the new feature the *active feature* in `project/profile.md`, so the next commands know which one you mean.
 
@@ -706,7 +729,11 @@ The approvals never disappear: the ways of working change how much you read and 
 
 **Interpretations.** Whenever your words could be read in two ways, the agent says which reading it chose. It never decides silently: no feature, licence, setting or tool that nobody named.
 
-**Change requests.** An approved document is never edited first, not even when you change your mind. The agent first proposes the change: what changes and why, which documents, tasks and tests it touches, and which approvals you will give again. It edits only after you accept. This keeps every approved document true to what you approved. How to do it: [Change your mind](#change-your-mind).
+**Change requests.** An approved document is never edited first, not even when you change your mind. The agent first proposes the change: what changes and why, what it removes or makes unnecessary, which documents, tasks and tests it touches, and which approvals you will give again. It edits only after you accept. This keeps every approved document true to what you approved.
+
+**Two lighter cases** need your yes but no new approval: fixes that the check of the documents proposed, applied exactly as proposed and then re-checked; and a newer version of a development tool, within the rule the plan sets, to fix a known security problem. Each is written in the document's change log with your name and the date.
+
+**After an approval** the agent offers the next step as a choice; you never have to remember a command. How to do it: [Change your mind](#change-your-mind).
 
 **Next:** [Your business page](#your-business-page)
 
@@ -736,7 +763,7 @@ It holds:
 
 # Tests and quality, in plain words
 
-**A test** is a small program that checks one behaviour, for example "an empty name is refused". NodFirst asks for tests for every rule and every important flow, and in every task the test is written **before** the code, and shown failing first. A test that cannot fail proves nothing.
+**A test** is a small program that checks one behaviour, for example "an empty name is refused". NodFirst asks for tests for every rule and every important flow. For rules on data, money or security, for calculations such as dates, and for fixes, the test is written **before** the code and shown failing first; for layout, colours and texts it may come with the code. A test that cannot fail proves nothing. Each test carries the number of the criterion it proves (AC3), and the single check confirms that every criterion has one.
 
 **One single check.** All the automatic checks of your project (tests, style, known security problems in the components used) run with **one command**, written in your profile. A task is finished only when that command passes. You never need to run it yourself: the agent runs it and tells you the result, with the number of tests.
 
@@ -759,7 +786,7 @@ The agent that wrote the code should not be the only one to say it is right. So,
 - For each requirement says *met*, *partial*, *missing*, *contradicts* or *untested*.
 - Looks for things **nobody asked for** in the code.
 - Reviews security and privacy, and tries a few inputs meant to break each security rule.
-- Lists what only a person can check, as steps you can follow ("Needs a human").
+- Lists what only a person can check, as steps you can follow ("Needs a human"): those you can do now, and those that wait for the published product.
 
 **Problems by their effect on people.** Each problem is rated by what it means for the people who use the product (Critical, High, Medium, Low), and says in one line who could meet it in normal use and how likely. A wrong colour is not High; lost data is.
 
@@ -784,7 +811,7 @@ The agent remembers nothing between chats. Everything it needs is in files, so y
 | `project/roadmap.md` | The features in order, and the follow-ups left from verifications |
 | `project/behaviour.md` | What the product does today, one line per rule, updated at every closing |
 | `project/lessons.md` | What went wrong and the rule added so it does not happen again |
-| `specs/001-name/` | Everything about one feature: spec, design, plan, tasks, analysis, verification |
+| `specs/001-name/` | Everything about one feature: spec, design, plan, tasks, analysis, verification (a small feature: `feature.md`; a sketch: `sketch.md`) |
 | `docs/decisions/` | Lasting technical decisions, with what else was considered |
 
 **Who writes what:** the agent writes every file; you approve. You write only your idea, your material, your answers and your approvals.
@@ -803,7 +830,7 @@ When you set up the project, the agent proposes the modules that fit, and you co
 
 **Modules point to current sources.** No module chooses a technology for you, and each is checked against current sources when it is used: the agent looks for newer versions, standards and laws in its area. A module is a starting point, not the last word.
 
-**Not yet proven.** Each module says how far it has been used. If one has never been used on a real project, the agent tells you so and asks whether to continue. You can say yes: its rules are an informed starting point, some checks need you, and you are asked to note in `project/lessons.md` whatever turns out wrong. If you decline a module, the agent tells you which checks you lose, and keeps those topics in your business page.
+**Not yet proven.** Each module says how far it has been used. If one has not been fully proven, the agent tells you so and asks whether to continue (in the Guided way of working, one line in the set-up summary, approved with it; later it speaks up when the work reaches an untried part). You can say yes: its rules are an informed starting point, some checks need you, and you are asked to note in `project/lessons.md` whatever turns out wrong. If you decline a module, the agent tells you which checks you lose, and keeps those topics in your business page.
 
 **Accounts and consoles** (app stores, cloud services, certificates) are always created by you: the task list marks them "Requires human action". Checks that need a real phone or computer are done by you too, and the agent tells you exactly what to try.
 
@@ -904,7 +931,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 # /nodfirst-next
 
-**What it does.** Reads the project files and tells you, in a few lines, where you are, what is waiting for you, and the exact command to type next. It changes nothing.
+**What it does.** Reads the project files and tells you, in a few lines, where you are, what is waiting for you, and the next step, offered as a choice. It changes nothing until you choose.
 
 **When.** Any time: after a break, when you are unsure, or simply by asking "Where are we?".
 
@@ -913,7 +940,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 /nodfirst-next
 ```
 
-**What you get.** Where you are in one sentence; what is waiting for you (decisions, approvals, actions outside the computer); the next command, ready to copy, and whether to start a new chat; warnings, for example a document changed after you approved it, changes to the code made outside a task, or business research that is postponed or more than a year old.
+**What you get.** Where you are in one sentence; what is waiting for you (decisions, approvals, actions outside the computer); the next step as a choice (with its command, for reference), and whether to start a new chat; warnings, for example a document changed after you approved it, changes to the code made outside a task, or business research that is postponed or more than a year old.
 
 **For the agent:** [`next.md`](playbooks/next.md)
 
@@ -931,9 +958,9 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 /nodfirst-specify Mode B on 001: 1. The password must be at least 12 characters, not 8.
 /nodfirst-specify Mode C. Material: brief.docx, notes.txt, screens/home.png
 ```
-Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from material you wrote or collected.
+Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from material you wrote or collected; Mode D (`from sketch NNN`) turns a prototype into a feature. The agent first proposes a size: small, standard or sketch.
 
-**What you get.** `specs/NNN-name/spec.md` with the five-line box, user stories, requirements (R1…), acceptance criteria (AC1…), out of scope, security and privacy, and open questions.
+**What you get.** For the standard size, `specs/NNN-name/spec.md` (small: Part 1 of `feature.md`; sketch: `sketch.md`) with the five-line box, user stories, requirements (R1…), acceptance criteria (AC1…), out of scope, security and privacy, and open questions.
 
 **Before you approve.** It is what you want; each requirement is clear and proven by a criterion; numbers agree; edge cases are covered; nothing you did not ask for; no open question left.
 
@@ -1009,7 +1036,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 /nodfirst-plan
 ```
 
-**What you get.** `specs/NNN-name/plan.md`, and decision records in `docs/decisions/` for lasting choices.
+**What you get.** `specs/NNN-name/plan.md`, and decision records in `docs/decisions/` for lasting choices. For a small feature: Part 2 of `feature.md`, the plan and the steps together, one approval.
 
 **Before you approve.** Every decision explained in one sentence; costs, accounts and anything you cannot undo named; where people's data is kept and for how long; versions and prices with source and date; how it will be tested.
 
@@ -1019,7 +1046,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 # /nodfirst-tasks
 
-**What it does.** Cuts the plan into small, ordered steps, each with its tests.
+**What it does.** Cuts the plan into small, ordered steps, each with its tests; each step says whether its test comes first (rules, calculations, fixes) or with the code, and how heavy it is. A small feature has no separate tasks: its steps are in `feature.md`, written by `plan`.
 
 **When.** After the plan is approved.
 
@@ -1049,7 +1076,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 **What you get.** `specs/NNN-name/analysis.md`, with findings by severity and a verdict: ready to build, or not yet.
 
-**What you do.** Have the findings fixed in the right file and run it again, until no Critical or High finding is left, or you accept them knowingly.
+**What you do.** Accept the fixes it proposes (they are applied and re-checked on their own) or have them changed, until no Critical or High finding is left, or you accept them knowingly. Low findings never block. A sketch has no analysis.
 
 **Guide:** [Build, one step at a time](#build-one-step-at-a-time) · **For the agent:** [`analyze.md`](playbooks/analyze.md)
 
@@ -1057,9 +1084,9 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 
 # /nodfirst-implement
 
-**What it does.** Builds one task: the test first, shown failing; then the smallest change that makes it pass; then the single check of the whole project.
+**What it does.** Builds one task: its tests (first and shown failing, when the task says so); then the smallest change that makes them pass; then the single check of the whole project. It reads only the parts of the documents the task needs.
 
-**When.** After the analysis. **A new chat for each task.**
+**When.** After the analysis (a sketch needs only its approval). After about five tasks, the agent offers a new chat.
 
 **What you type**
 ```
@@ -1087,7 +1114,7 @@ Mode A (a new idea) is the default; Mode B revises a spec; Mode C starts from ma
 /nodfirst-verify close accept F3: the time is shown in UTC, fix it in the next feature
 ```
 
-**What you get.** `specs/NNN-name/verification.md` with a verdict (*not verified*, *partly verified*, *verified*), every problem with who could meet it and how likely, and the checks only you can do ("Needs a human"). When you close, your decision is added, `project/behaviour.md` is updated, and accepted problems become follow-ups in the roadmap.
+**What you get.** `specs/NNN-name/verification.md` with a verdict (*not verified*, *partly verified*, *verified*, or *verified; release checks deferred*), every problem with who could meet it and how likely, and the checks only you can do ("Needs a human"), split into *open now* and *at release*. When you close, your decision is added, `project/behaviour.md` is updated, and accepted problems become follow-ups in the roadmap.
 
 **Guide:** [Check and close a feature](#check-and-close-a-feature) · **For the agent:** [`verify.md`](playbooks/verify.md)
 
@@ -1128,10 +1155,12 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 | Plan | `/nodfirst-plan` | the box names every decision taken for you · your chosen stack is used, or the options were researched with sources and dates · every decision explained and recorded · covers every requirement, nothing extra · data and privacy clear · costs and commitments known · testing described · versions fixed |  |
 | Tasks | `/nodfirst-tasks` | the box names what needs you (accounts, costs) · small · every criterion tested · your own actions marked · final check last |  |
 | Analyze | `/nodfirst-analyze` | no Critical or High finding left, or accepted by you knowingly |  |
-| Implement | `/nodfirst-implement` (next task) | five-line report: what works now · checks passed, with the number of tests · what you must do · deviations explained · nothing unrequested added | yes, for each task |
+| Implement | `/nodfirst-implement` (next task) | five-line report: what works now · checks passed, with the number of tests · what you must do · deviations explained · nothing unrequested added | after about five tasks (the agent offers it) |
 | Verify | `/nodfirst-verify` | nothing to approve: read the verdict and the "Needs a human" list | yes |
 | Close | `/nodfirst-verify close accept F3: <reason>` | `verify` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "Needs a human" checks done by you, or accepted the same way |  |
 | Small fix | `/nodfirst-fix <what is wrong>` | the short spec says what you want and names the test · then, the report: the test failed first and passes now |  |
+| Small feature | `/nodfirst-specify`, then `/nodfirst-plan`, `/nodfirst-analyze`, `/nodfirst-implement`, `/nodfirst-verify` | the same checks, on the two parts of `feature.md` · the length is within the limit, or the box says why |  |
+| Sketch | `/nodfirst-specify <idea to try>`, choose "sketch", then `/nodfirst-implement` | the idea to test and how you will know are clear · the shortcuts are listed · at the end, write the result | |
 
 ---
 
@@ -1158,14 +1187,17 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 - **Git:** a tool that keeps the history of a project, so any saved copy can be restored.
 - **Interpretation:** a choice the agent made where your text could be read in two ways.
 - **Light track:** a short route for small fixes (`fix`).
-- **Mode A / B / C:** new spec / revise a spec / adopt material you wrote or collected.
+- **Mode A / B / C / D:** new spec / revise a spec / adopt material you wrote or collected / turn a sketch into a feature.
 - **Module:** extra rules for one kind of project (web, mobile, AI features, automations…).
 - **Plan:** how the feature will be built.
 - **Playbook:** the instructions file the agent follows for one step.
 - **Profile (project):** `project/profile.md`, the description of your project and how you work.
 - **Pull request:** in Git hosting services, a request to review and merge a branch.
 - **Quality checks:** automatic checks (style, correctness, tests) that run with one command.
-- **Requirement (R):** something the product must (MUST), should (SHOULD) or may (MAY) do.
+- **Requirement (R):** something the product must (MUST), should (SHOULD) or may (MAY) do. In a small feature, the acceptance criteria play this role.
+- **Shortcut:** in a sketch, a corner cut on purpose (for example "data is lost when the page closes"); each becomes a criterion if the sketch becomes a feature.
+- **Size:** how much paperwork a feature gets: *small* (one file, `feature.md`), *standard* (spec, plan, tasks) or *sketch* (a prototype to try an idea).
+- **Sketch:** a quick prototype to test an idea; labelled "not verified" until it becomes a real feature.
 - **Spec:** the written description of a feature.
 - **Task:** one small step of the work.
 - **Test:** a small program that checks one behaviour.
@@ -1187,7 +1219,7 @@ nodfirst/                THE KIT – replaced on update, never edited
   constitution.md        core rules C1–C14, ways of working, the cycle
   manual.md              this manual
   playbooks/             one instruction file per step
-  templates/             empty forms: spec, plan, tasks, design
+  templates/             empty forms: spec, plan, tasks, design, small feature, sketch
   modules/               extra rules by kind of project
   adapters/              command files for coding tools
 project/                 YOUR PROJECT – never touched by updates
@@ -1198,6 +1230,7 @@ project/                 YOUR PROJECT – never touched by updates
   lessons.md             what went wrong and which rule was added
   design-system.md       colours, fonts, components (created when needed)
 specs/001-name/          spec.md · design.md · plan.md · tasks.md · analysis.md · verification.md · design/ (images)
+                         (small: feature.md · analysis.md · verification.md; sketch: sketch.md)
 docs/decisions/          decision records
 ```
 
@@ -1216,15 +1249,16 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | `init` interview and profile, `specify` (Modes A and B), `plan`, `tasks`, `analyze`, `implement` | proven on two projects before the first release, used on a third after it |
 | Working profile Solo, Git checkpoints, command files for Cursor | used on one real project |
 | `design`, `verify` (with its re-run rule), closing a feature after `verify` | used on one real project and two trial runs (closing four times, once after a partial verification) |
-| Working profile Guided, command files for Claude Code, `next` with its drift warning, "What you are approving" box, `project/behaviour.md` | used twice, in trial runs (the maintainer playing a non-technical person); not yet used by one |
+| Working profile Guided, command files for Claude Code, "What you are approving" box, `project/behaviour.md` | used three times, in trial runs by the maintainer (the last one: the habit diary, 0.8.1); not yet used by a non-technical person |
+| `next` with its drift warning | used twice, in trial runs |
 | Working profile Team, command files for other tools | new in 0.1, not yet used |
 | `fix`, `init update` | used once |
 | `adopt` | new, not yet used |
 | Five-line reports, change requests before edits, the Guided stop rule, severity by impact in `verify`, grouped tasks, Follow-ups in the roadmap, lightest stack first | new in 0.4, used once (BuddySplit rerun) |
-| Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, class-of-input fixes | new in 0.5, not yet used |
-| Grouped test strategy, exceptions-only constitution check, default tests written once in tasks, messages by meaning in `design` | new in 0.6, tried once on rewritten documents (not on a run) |
-| Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, not yet used |
-| Numbered choices and buttons for questions and approvals, chosen stack in the profile | new in 0.8, not yet used |
+| Say each thing once in plan and tasks, likelihood line and when-to-close hint in `verify`, analysis required, grouped test strategy, default tests written once in tasks | new in 0.5 and 0.6, used once (habit diary) |
+| Goal first, business research and `project/business.md`, no fixed number of questions in `init` | new in 0.7, used once (habit diary) |
+| Numbered choices for questions and approvals, chosen stack in the profile | new in 0.8, used once (habit diary): choices were missed as plain text, fixed in 0.9 |
+| Three sizes (small feature, sketch), `specify` Mode D, reading only what a task needs, test runs on one configuration, re-check after fixes, checks open now and at release, personal data in your material, question tools named in the command files | new in 0.9, not yet used |
 | `specify` Mode C, `clarify`, `design-system` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |
@@ -1261,6 +1295,16 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.9.0 — the right size for the job
+From a real run, the habit diary of the tutorial, which needed about 13,700 words of documents for a small app.
+- **Three sizes.** Before writing, the agent proposes one: *small* (one file, `feature.md`, two approvals, a word limit shown in each box), *standard* (as before) or *sketch*, a prototype to try an idea, labelled "not verified", that can later grow into a real feature from its own notes.
+- **Fewer rounds.** The check of the documents reports everything in one run; the fixes it proposes are re-checked on their own, without new approvals; low findings never block. A development tool updated for security within the plan's rule needs no new approval.
+- **Faster and cheaper building.** Each task reads only the parts of the documents it needs; browser tests run on one configuration per task and on all of them at the end of each phase; the agent stops servers it started and never waits forever; after about five tasks it offers a new chat.
+- **Easier choices.** Questions and approvals use your tool's own question window, named in each command file; otherwise a clear block at the end of the message. The next step is offered as a choice, not as a command to type. The question about success comes with examples.
+- **Safer material.** If your files contain data of real people, the agent says so and offers invented data; real data never goes into tests or saved copies.
+- **Clearer results.** Tests written first only where they pay (rules, calculations, fixes), and named after the criteria they prove, with an automatic check. `verify` separates checks you can do now from checks at release, so an app you have not published can be *verified; release checks deferred*.
+- **To update:** replace `nodfirst/` and `AGENTS.md`, then run `/nodfirst-init update` to copy the new command files. Features in progress continue as before; the new sizes apply to new features.
 
 ## 0.8.1 — a new manual
 - **The manual, rewritten.** Organised like the documentation of well-known tools: Get started, Guides for one task at a time, Concepts, one page per command, Look up and Help with a FAQ. Every guide says what the agent does and what you do, what to check, and when to stop the agent. New pictures explain the ways of working, approvals, files and modules. A tutorial will follow.
@@ -1326,7 +1370,7 @@ Any tool where an AI can read and edit the files of a folder and run commands: C
 NodFirst is free and open source (MIT licence). Your AI tool may need a plan: Claude's Code tab needs a paid plan, Cursor has a free plan with limits. What you build may have costs too (hosting, paid services, accounts): the agent names each one before you decide, and your business page lists the recurring ones.
 
 ## How long does it take?
-It depends on the product. A whole small product, the BuddySplit example (one screen, twelve tasks), went from the first message to the closed feature in under an hour and a half. Each feature is a full round of approvals, so a first version that fits one screen is usually one feature.
+It depends on the product. A whole small product, the BuddySplit example (one screen, twelve tasks), went from the first message to the closed feature in under an hour and a half; the habit diary of the [tutorial](#tutorial-a-habit-diary) (seven screens, eighteen tasks) took about three hours with kit 0.8.1. Each feature is a full round of approvals, so a first version that fits one screen is usually one feature.
 
 ## Do I have to read every document?
 No. Every document starts with **What you are approving**: five lines in your language that are often enough to decide. The rest is mainly for the agent and the checks; read it when something in the box surprises you.
@@ -1335,7 +1379,7 @@ No. Every document starts with **What you are approving**: five lines in your la
 Yes. Talk to the agent in any language: everything it shows you is in your language. Specs and project documents are written in English unless you ask for another language; the agent shows you this choice at the start.
 
 ## Why a new chat for every step?
-The agent re-reads the files instead of relying on a long chat, so nothing depends on what it happens to remember. For `verify` it matters even more: an agent that did not write the code checks it with fresh eyes.
+The agent re-reads the files instead of relying on a long chat, so nothing depends on what it happens to remember, and a short chat costs less. While building, several tasks can share a chat; after about five, the agent offers a new one. For `verify` it matters even more: an agent that did not write the code checks it with fresh eyes.
 
 ## Can I stop and continue another day?
 Yes. Everything is in the files. When you come back, type `/nodfirst-next`: it tells you where you are and what to type.
@@ -1347,7 +1391,7 @@ Stop it and ask it to explain in everyday words. With Git you can go back to any
 Yes, at any time. The agent proposes a change request first, and changes nothing approved until you accept it. See [Change your mind](#change-your-mind).
 
 ## Is my data safe?
-NodFirst itself is a set of text files: it sends nothing anywhere. Your AI tool reads the files of your project, under the terms of its provider. Never paste passwords or keys into the chat; the agent is told never to read or print secrets. For the product you build, privacy is part of every spec and every verification.
+NodFirst itself is a set of text files: it sends nothing anywhere. Your AI tool reads the files of your project, under the terms of its provider. Never paste passwords or keys into the chat; the agent is told never to read or print secrets. Before attaching a file, remove or change the data of real people in it: if the agent finds some, it tells you and keeps it out of tests and saved copies, but what it has read has already reached the AI service. For the product you build, privacy is part of every spec and every verification.
 
 ## Can I use NodFirst on a project that already exists?
 Yes, with `adopt`: the agent reads the project without changing it and writes what it does today. See [Adopt a project that already has code](#adopt-a-project-that-already-has-code).
@@ -1371,6 +1415,9 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | The agent starts building before you approved | it broke the approval rule | "Stop. Nothing proceeds without my approval. Undo what you did after <file> and wait." With Git: "Bring the project back to the last approved copy." |
 | The agent runs several tasks in a row (Guided), or edits an approved document before you agreed | it broke the stop rule or the change-request rule | "Stop. One task at a time", or "Bring back the approved version and propose a change request first." Note it in `project/lessons.md` |
 | The agent adds something you did not ask for | it filled a gap on its own | "Remove it and explain why you added it." Note it in `project/lessons.md` |
+| A task seems stuck for many minutes, with nothing moving | a test run waiting, often for a test server left running | "Are you stuck? Stop the servers you started and run the tests once." |
+| The check of the documents keeps finding something new | each run should report everything; fixes it proposed need only a re-check | "Report all findings now, of every severity", then accept the fixes and ask for the re-check |
+| The agent asks you to type a command | the next step should be a choice | "Offer it as a choice and start it when I choose" |
 | The agent uses technical words | the plain-language rule is not followed | "Explain this in everyday words and say what it changes for users." If it keeps happening, check that the profile says Guided |
 | A task is blocked: a program is missing | the computer lacks something | install what it names (the agent explains how), then run the task again. Never accept "lower the version to continue" |
 | `/nodfirst-next` warns about changes made outside a task or a fix | someone changed the code without the method (a quick fix, another tool) | for each change: keep it with `/nodfirst-fix` (describe it, add its test), or ask the agent to bring back the approved version |

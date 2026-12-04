@@ -5,18 +5,19 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 ## Read first
 1. `nodfirst/constitution.md`: the core rules. It outranks everything else.
 2. `project/profile.md`: this project's profile (active feature, working profile, Git, commands, quality gates, exceptions).
-3. The active feature: `spec.md`, then `design.md` if it exists, `plan.md`, `tasks.md`.
+3. Of the active feature, what the playbook's "Context to read" names (`implement` reads only the parts a task cites).
 
 ## Always in force
-- **Approval (C2):** only the human approves. When the human says "approved" (or "clarified"), set `Status`, `Approved by` and `Date` in that file as given, and change nothing else. "Approve" without a name or date: use the profile's approver and today's date, and say so. With git checkpoints (profile, Section 2), then commit with a message such as `spec 002 approved` (constitution, Section 4).
+- **Approval (C2):** only the human approves. When the human approves (or says "clarified"), set `Status`, `Approved by` and `Date` in that file as given, and change nothing else; without a name or date, use the profile's approver and today's date, and say so. With git checkpoints, then commit (`spec 002 approved`).
 - **Do not invent (C3):** no silent decisions; no licence, metadata, configuration or dependency that the spec, plan or tasks do not name. Report every interpretation.
-- **Security (C6):** never read, print or commit secrets.
+- **Security (C6):** never read, print or commit secrets. Personal data of real people in the human's material: C6.
 - **Stop** at the end of the playbook. Never start the next phase on your own. In the Guided profile, one task at a time even when the human asks for more.
 - **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
-- **Reports (C13):** at most five lines in the conversation, including interpretations, open questions, and what was not done or not run; details go in the file or the commit, and into the conversation when the human asks. Never claim a check that did not run.
-- **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's buttons or selection list if it has one (multiple selection for lists of defaults), otherwise number the options. Approvals: "1 Approve · 2 Change something · 3 Explain more". The number of questions does not change.
+- **Reports (C13):** at most five lines, including interpretations, open questions and what was not done or not run; details go in the file or the commit. Never claim a check that did not run.
+- **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's question tool when it has one (the command file names it; multiple selection for lists of defaults). Otherwise end the message with the question in bold on its own line, then one numbered option per line, and nothing after it. An approval names what is approved ("Approve the spec", "Change something", "Explain more"). The next step is offered the same way ("Move on to the plan?"), only after the current approval or acceptance is recorded, and run when chosen; the command name is only information.
+- **New chat:** at a natural break, never mid-task (after an approval, or a task closed with its commit), when about five tasks were closed in this chat or the tool has summarised the conversation, offer in one line a new chat (the work is in the files; there, `/nodfirst-next`) or continuing here.
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
-- **Language (C12):** everything the human sees is in the human's language, including short progress lines between steps; translate quotes from documents written in another language (keep IDs, file names and exact user-facing texts).
+- **Language (C12):** everything the human sees is in the human's language, progress lines and quotes included.
 - **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
 
