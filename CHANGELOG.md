@@ -6,6 +6,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+- **Changed** documentation aligned with the 0.10.0 commands: `media/nodfirst-cycle.svg` (boxes labelled with the commands), `media/nodfirst-approval.svg` ("next step offered as a choice"), image descriptions in the manual, the README and the site; the README quick start lists the four commands a beginner needs, and its comparison table no longer says tests are always written first; phase names written for people in the manual (`verify`, `init`…) replaced by the commands.
 
 ## [0.10.0] — 2026-12-04 — shorter commands, in plain words
 

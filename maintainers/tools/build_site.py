@@ -323,7 +323,7 @@ def for_agents(manual_page, label=None):
             f"[{label}]({BASE}/manual/{manual_page}/).")
 
 
-CYCLE_IMAGE = "![The NodFirst cycle: set up once; then specify, optional clarify and design, plan, tasks, analyze, implement, verify in a new chat, close. You approve after every step.]({base}/assets/images/nodfirst-cycle.svg)\n\n"
+CYCLE_IMAGE = "![The NodFirst cycle: set up once with /nf-start or /nf-adopt; then /nf-idea, optional /nf-clarify and /nf-screens, /nf-plan, /nf-steps, /nf-check, /nf-build, /nf-review in a new chat, close. You approve after every step.]({base}/assets/images/nodfirst-cycle.svg)\n\n"
 
 
 def reference():

@@ -46,26 +46,25 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
    You install nothing yourself: the short commands do not exist yet, which is why the first message names the file.
 3. Answer the questions (or say "your suggestion"). At the end the agent installs the commands for your tool, and from then on:
    ```
-   /nf-idea   /nf-clarify  /nf-screens   /nf-plan
-   /nf-steps     /nf-check  /nf-build /nf-review
-   /nf-fix       /nf     /nf-style
+   /nf          where am I, what next?     /nf-idea    a new feature or change
+   /nf-build    build the next step        /nf-fix     a small fix
    ```
-   (in Codex: `$nodfirst-…`).
+   The agent offers the other steps as choices (`/nf-plan`, `/nf-steps`, `/nf-check`, `/nf-review`…). In Codex, type `$` instead of `/`.
 
 The documentation site, **[kaylit.github.io/nodfirst](https://kaylit.github.io/nodfirst/)**, has the full manual (written for non-technical readers, with a step-by-step start in Claude and Cursor), a reference page for every command, and the examples. The same manual is in the kit as [`kit/nodfirst/manual.md`](kit/nodfirst/manual.md), so it travels with your project.
 To see what the documents look like, open [`examples/`](examples/): a real deployed feature (Shortz), a whole small product in the Guided profile (BuddySplit), and a first draft with its review.
 
 ## The cycle
 
-![The NodFirst cycle: set up once with init or adopt; then for each feature specify, optional clarify and design, plan, tasks, analyze, implement one task at a time, verify in a new chat, close. You approve after every step.](media/nodfirst-cycle.svg)
+![The NodFirst cycle: set up once with /nf-start or /nf-adopt; then for each feature /nf-idea, optional /nf-clarify and /nf-screens, /nf-plan, /nf-steps, /nf-check, /nf-build one step at a time, /nf-review in a new chat, close. You approve after every step. Small fix: /nf-fix. Lost: /nf.](media/nodfirst-cycle.svg)
 
-`/nf` tells you at any moment where you are and what to type next. Small fixes take the light track: `/nf-fix`.
+`/nf` tells you at any moment where you are and offers the next step. Small fixes take the light track: `/nf-fix`.
 
 ## What makes it different
 
 - **Approval gates are the method, not an option.** Every phase ends with the human's explicit approval, recorded in the file.
 - **No silent decisions.** Every report lists the agent's *interpretations*: each place where your words could be read two ways and which reading it chose.
-- **Independent verification.** `verify` runs in a fresh chat (ideally another model), reads only the files and the code, and classifies every requirement as met, partial, missing, contradicting or untested — including anything nobody asked for.
+- **Independent verification.** `/nf-review` runs in a fresh chat (ideally another model), reads only the files and the code, and classifies every requirement as met, partial, missing, contradicting or untested — including anything nobody asked for.
 - **It starts from your goal and your business.** Before any technology, the agent asks what problem you want to solve and researches the legal obligations and risks of your kind of business, on one page you can share.
 - **Current facts, never from memory.** Versions, laws, prices and the formats of other tools are looked up when they are used, with source and date.
 - **The right size for the job.** A small feature gets one short file; an idea to try gets a sketch that can later grow into a real feature.
@@ -83,16 +82,16 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 | Install | copy a folder | a command-line tool (Python and uv) |
 | Primary reader | someone who may not write code; profiles for solo developers and teams | developers |
 | Approval between phases | built into every playbook | available through workflows and extensions |
-| Tests | required in every task, written first | generated when the spec or the user asks for them |
-| Check of the code against the spec | `verify`, in a separate session | `converge` |
-| Screens and design system | `design`, `design-system` | through extensions |
+| Tests | required in every task; written first for rules, calculations and fixes | generated when the spec or the user asks for them |
+| Check of the code against the spec | `/nf-review`, in a separate session | `converge` |
+| Screens and design system | `/nf-screens`, `/nf-style` | through extensions |
 | Ecosystem | small and new | large: many agent integrations, extensions and presets |
 
 If you are a developer who wants the widest integration and a large community, Spec Kit is the mature choice. NodFirst aims at people who want the agent to stop, explain and wait.
 
 ## Status
 
-Version **0.10.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `init` to `verify` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `init` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.10.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 
