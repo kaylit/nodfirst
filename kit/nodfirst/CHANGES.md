@@ -2,6 +2,11 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.10.2
+- **Replace:** `nodfirst/`. No change to `AGENTS.md`, the command files or the profile skeleton.
+- **`implement` (sketch):** a step only the human can do stays `[!]` with its checklist; the human's report closes it and becomes "Result"; a choice the profile left as DECIDE and a sketch settles is recorded there as `provisional (sketch NNN)`. **`next`:** asks how the trial went when a sketch step is `[!]` or "Result" is empty. **`init`:** a short profile when the first aim is a sketch.
+- **Module `automation` (0.2):** partly proven (AU7 with n8n, once).
+
 ## 0.10.1
 - **Replace:** `nodfirst/`. No change to `AGENTS.md` or the command files.
 - **Profile:** the line "Proving ground for the kit" is no longer used; it may be deleted. Section 9 (feedback loop) is filled only if the human asks for it.

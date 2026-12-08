@@ -1,10 +1,10 @@
 # Module: Automations and integrations
 
-> **⚠ NOT YET PROVEN.** This module has never been used on a real project. Its rules come from current guidance (sources at the end, verified on 2026-12-03). `init` asks the human to confirm before using it, and the first project that uses it reviews every rule.
+> **⚠ PARTLY PROVEN.** Used once, on a sketch: an n8n workflow file (AU7) imported into the owner's own n8n and worked once the owner linked their credentials (2026-12-08). The other rules come from current guidance (sources at the end, verified on 2026-12-03); `init` asks the human to confirm before using this module.
 
-**Version:** 0.1
+**Version:** 0.2
 **Scope:** work that connects existing services: workflows started by a schedule or an event, webhooks, sync between apps, scripts. Built as code or in an automation tool (n8n, Make, Zapier or similar; the tool is chosen in the plan after research). If the project also runs a service of its own, activate `backend`; if a step calls a generative model, `ai`.
-**State:** not yet proven.
+**State:** partly proven (AU7 with n8n, once).
 
 ## Rules (in addition to the constitution)
 
@@ -37,4 +37,5 @@ Code or tool (and which), where it runs, who is told of failures, test accounts,
 n8n documentation: export and import of workflows (JSON; credentials re-linked after import), data pinning (manual testing only). Make help: scenario blueprints (connections recreated after import). Webhook practice: verify signatures on the raw body, deduplicate by event ID, assume each event can arrive twice.
 
 ## Proven and not yet proven
-- **Not yet proven:** every rule above; in particular AU7 for each tool.
+- **Proven once:** AU7 with n8n (a sketch of 14 steps: form, alert, daily summary, failure notice; imported and working, credentials linked by the owner, 2026-12-08); AU4 (no credentials in the file) held.
+- **Not yet proven:** the other rules; AU7 for Make and other tools; AU8 test cases run on a test copy and reported.

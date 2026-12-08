@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.10.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.10.2 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -363,7 +363,7 @@ Before writing, the agent proposes a size, with the reason in one line. You choo
 | **Standard** | any of those | spec, plan and tasks, as below |
 | **Sketch** | you want to try an idea first | one short file, `sketch.md`: the idea to test, how you will know, the shortcuts taken. One approval, then the agent builds it, labelled "prototype, not verified" |
 
-A sketch never closes a feature. When the idea works, Mode D turns it into a real feature. A *small feature* is not a [small fix](#make-a-small-fix): a fix changes one thing the product already does; a small feature adds something new.
+When you have tried a sketch, tell the agent how it went (for example by ticking the trial list it gave you): it writes the result in the file. A sketch never closes a feature. When the idea works, Mode D turns it into a real feature. A *small feature* is not a [small fix](#make-a-small-fix): a fix changes one thing the product already does; a small feature adds something new.
 
 > **Not yet proven:** the small size and the sketch are new in 0.9.0.
 
@@ -866,7 +866,7 @@ For a package other code uses. It adds: the public interface as a contract, fixe
 For chat, summaries, answers from documents, classification, agents that use tools. It adds: the AI's answers are treated as untrusted, hidden instructions in data are expected, an agent gets the least freedom that works, costs have limits, people are told when they talk with an AI where the law requires it, and answers are checked with an evaluation set ([Tests and quality, in plain words](#tests-and-quality-in-plain-words)). *New in 0.8, not yet proven.*
 
 ## automation — connecting existing services
-For workflows started by a schedule or an event, webhooks, syncing apps, scripts; in code or in tools such as n8n or Make. It adds: failures are never silent, running twice is safe, incoming calls are verified, and passwords and keys never go in files. A workflow built in a tool is delivered as **the file you import into the tool**, a short setup guide and test cases. You create the connections to your accounts yourself. Each time it writes the file, the agent first checks the tool's current documentation for the version you use; it may ask which version you have. *New in 0.8, not yet proven.*
+For workflows started by a schedule or an event, webhooks, syncing apps, scripts; in code or in tools such as n8n or Make. It adds: failures are never silent, running twice is safe, incoming calls are verified, and passwords and keys never go in files. A workflow built in a tool is delivered as **the file you import into the tool**, a short setup guide and test cases. You create the connections to your accounts yourself. Each time it writes the file, the agent first checks the tool's current documentation for the version you use; it may ask which version you have. *Partly proven: an n8n file made this way was imported and worked (0.10.2).*
 
 ## data — data and reports
 For imports, cleaning, spreadsheets, reports and dashboards. It adds: every input is checked before use, rules on data run as checks, every figure has a written definition, results can be reproduced, and every report shows the date of its data. *New in 0.8, not yet proven.*
@@ -1277,7 +1277,8 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Module `web` | partly proven, on two projects and two trial runs |
 | Module `backend` | used once, not yet reviewed line by line |
 | Modules `mobile`, `desktop` | written from standard practice, not yet used |
-| Modules `ai`, `automation`, `data` | new in 0.8, written from current guidance, not yet used |
+| Module `automation` | partly proven: an n8n workflow file imported and working, on one sketch |
+| Modules `ai`, `data` | new in 0.8, written from current guidance, not yet used |
 
 Every "not yet used" part improves with its first real use: note what you find in `project/lessons.md`.
 
@@ -1308,6 +1309,14 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.10.2 — what a first automation taught
+From a real sketch: a contact-form automation for n8n, built in about ten minutes and imported into the owner's n8n, where it worked once the owner linked their accounts.
+- **A sketch ends with your result.** A step only you can do (importing, trying) waits for you with its checklist; when you say how it went, the agent writes the result in the sketch.
+- **Choices made in a sketch are kept.** If the sketch settles something the profile left open (for example the tool's version), the profile records it as provisional.
+- **A shorter profile for a first sketch.** If you start by trying an idea, set-up fills only the essential parts of the profile; the rest comes if the sketch grows.
+- The `automation` module is now partly proven.
+- **To update:** replace `nodfirst/`.
 
 ## 0.10.1 — one question less
 - Setting up a project no longer asks whether you are also using it to give feedback on NodFirst: that question was for the kit's makers, not for you.

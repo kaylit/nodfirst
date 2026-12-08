@@ -7,6 +7,20 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.10.2] — 2026-12-08 — what a first automation taught
+
+**Updating from 0.10.1:** replace `nodfirst/`.
+
+From the first real sketch: an n8n contact-form automation (Guided, kit 0.10.1), set up and built in about ten minutes; the importable file worked in the owner's own n8n once their credentials were linked. Documents: about 2,100 words in all, the sketch 561 (limit 600).
+
+### The kit (`kit/`)
+- **Changed** `implement`: a sketch step only the human can do (importing, trying) stays `[!]` with its checklist, and the human's report closes it and fills "Result" (what was seen, who, date; confirmed, rejected or to revise). Before: the human had to fill "Result" alone, and the step stayed open. A choice the profile left as DECIDE and a sketch step settles is recorded in the profile as `provisional (sketch NNN)` (before: settled only in step notes, the profile still said DECIDE).
+- **Changed** `next`: asks how the trial went when a sketch step is `[!]` or "Result" is empty.
+- **Changed** `init`: when the first aim is a sketch, the profile fills only Sections 0-4 and 6 (at most three gates); the others say `N/A – completed if the sketch grows` (the profile of the trial was 740 words, longer than the sketch).
+- **Changed** module `automation` (0.2): partly proven (AU7 with n8n, once; AU4 held).
+- **Changed** wording shortened in `implement` and `init` to pay for the additions: rules 19,340 → 19,355 words.
+- **Changed** `nodfirst/manual.md` (0.10.2): sketches end with your result; module `automation`; status of the kit; What's new.
+
 ## [0.10.1] — 2026-12-08 — one question less
 
 **Updating from 0.10.0:** replace `nodfirst/`. Existing profiles may keep or delete their "Proving ground for the kit" line; nothing reads it any more.

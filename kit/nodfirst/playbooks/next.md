@@ -16,7 +16,7 @@ Follow the working profile's language (constitution, Section 2). Read only; chan
 2. **Find the active feature** (profile, Section 0). If none is set, list the features in `specs/` with their state, and the first idea in `project/roadmap.md`.
 3. **Work out the state of the active feature** from the files, in this order, and stop at the first gap:
    - **light track** (`Track: Light` in the spec): spec `Draft` → review and approval; approved but not implemented → `/nf-fix` in a new chat to implement it; implemented but the report not yet accepted → the human reviews it; accepted and security-relevant, no verification → `/nf-review` in a new chat; verification without **Closure** → the human closes it (`/nf-review close`); otherwise → finished. Skip the rest of this list.
-   - **sketch** (`sketch.md`): `Draft` → review and approval; steps not all `[x]` → `implement`; done, no "Result" → the human fills it in; result recorded → finished as a prototype: suggest growing it (`specify`, Mode D) or the next roadmap item. Skip the rest of this list.
+   - **sketch** (`sketch.md`): `Draft` → review and approval; steps not all `[x]` → `implement`; a step `[!]` or no "Result" → ask how the trial went and record it (`implement`); result recorded → finished as a prototype: suggest growing it (`specify`, Mode D) or the next roadmap item. Skip the rest of this list.
    - **small** (`feature.md`): read "spec" as Part 1, "plan" and "tasks" as Part 2, with no design step; then as below.
    - no active feature and Follow-ups marked `(first)` in the roadmap → suggest those before the Features list;
    - no spec → `specify`;
