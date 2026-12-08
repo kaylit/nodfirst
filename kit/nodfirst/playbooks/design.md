@@ -5,7 +5,7 @@
 **Prompt:** `/nf-screens` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md` (including Section 7), the modules it lists (`nodfirst/modules/`), `nodfirst/templates/design-template.md`, `project/design-system.md` if it exists, the active feature's `spec.md`, and the reference material the human attached or linked.
 
 ## Preconditions

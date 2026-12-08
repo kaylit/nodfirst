@@ -5,7 +5,7 @@
 **Prompt:** `/nf` (or mention `nodfirst/playbooks/next.md`), or simply ask "where are we?".
 **Output:** a short answer in the chat. **No file changes.**
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `project/profile.md`, the header of `project/business.md` and `project/roadmap.md` if they exist, and for every folder in `specs/`: the header (status, approval) of `spec.md`, `feature.md` (both parts), `sketch.md`, `design.md`, `plan.md`, `tasks.md`, `analysis.md`, `verification.md`, and the task checkboxes. With Git: the commit list since the last `feature NNN closed`, `fix NNN done` or `nodfirst: project adopted` commit; with several repositories, the commits of each since that commit's date.
 
 ## Instructions for the agent

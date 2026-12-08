@@ -5,7 +5,7 @@
 **Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
 **Output:** `project/profile.md` filled in, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `nodfirst/VERSION`, `nodfirst/CHANGES.md` (for an update), `project/profile.md`, `nodfirst/modules/README.md` and the modules it lists, `nodfirst/adapters/README.md`, and the list of files in the repository.
 
 ## What this playbook does not do

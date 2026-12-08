@@ -5,7 +5,7 @@
 **Prompt:** `/nf-style` (or mention `nodfirst/playbooks/design-system.md`) and, below it, the direction and any files or links. Extra instructions below.
 **Output:** `project/design-system.md`, status `Draft`.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md` (Sections 4 and 7), the modules it lists (`nodfirst/modules/`), the decision record of the UI library or toolkit if the project uses one, the existing `project/design-system.md` if any, and the material the human attached or linked.
 
 ## Preconditions

@@ -5,7 +5,7 @@
 **Prompt:** `/nf-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
 **Output:** `project/profile.md`, `specs/000-current-behaviour/spec.md` (status `Draft`), `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, command files for the human's tool. **No change to the existing code.**
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `nodfirst/VERSION`, `project/profile.md` (skeleton), `nodfirst/modules/README.md` and the modules it lists, `nodfirst/adapters/README.md`, `nodfirst/templates/spec-template.md`, and the existing repository: README and docs, build and package files, configuration, tests, CI files, and the source tree.
 
 ## Instructions for the agent
@@ -13,7 +13,7 @@
 Follow `nodfirst/constitution.md`, especially C1, C2, C3 and C13. Until the working profile is chosen, speak as in the **Guided** profile.
 
 1. **Do steps 1 to 4 of `init`** (preconditions, goal and restatement, working profile, Git), with two differences: the existing code is expected, and the residue audit lists only leftovers of the kit or of another project, never the project's own files. **Several Git repositories** (for example one per app): list them, ask where code commits go (default: the repository of the app a task changes) and whether NodFirst's own files get a repository of their own; if the root folder is not one, offer `git init` there with the app folders in `.gitignore`, or no checkpoints for those files. Record it all in the profile, Section 2.
-2. **Map the existing project** (read, do not run anything that changes state; before reading data files, exports or test fixtures, say once that real personal data found there is handled as C6 says):
+2. **Map the existing project** (read as AGENTS.md says; run nothing that changes state; before reading data files, exports or test fixtures, say once that real personal data found there is handled as C6 says):
    - kind of project and matching modules (with the proven-state warning of `init`, step 5.2);
    - languages, frameworks and runtimes with their versions, from the project files;
    - how to install, build, run and test it (from README, package files, scripts, CI); **run the test command once** if the human agrees, and record the result (number of tests, failures, time); record it, or `unknown (tests not run at adoption)`, as the Baseline of each app in the profile, Section 5;

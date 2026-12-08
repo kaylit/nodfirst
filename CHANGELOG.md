@@ -7,6 +7,20 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.10.3] — 2026-12-08 — reading less
+
+**Updating from 0.10.2:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added). Optionally add quiet options to the profile's quality command.
+
+From a review of token-saving tools for coding agents (Spotify's shunt, caveman, command-output compressors) and of published measurements: a session's tokens are mostly what the agent reads (files, command output, the conversation resent each turn), not what it writes; independent tests of terse reply styles found small output savings (about 8.5% on 86 tasks). NodFirst takes the reading side, as rules, with no hooks or dependencies.
+
+### The kit (`kit/`)
+- **Added** `AGENTS.md`, "Reading and running": a file over about 350 lines the agent will not edit, and that the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks), is searched and only the needed parts are read, or the tool's helper agent, if any, answers a precise question with `file:line` and a short note; a file is re-read only when it changed, the chat was summarised or a playbook says so; tests, builds and installs run so that only the counts (passed, failed, skipped), the failures and security warnings reach the chat (quiet options; full output in a temporary file outside the project, searched on failure, then deleted).
+- **Changed** `implement` (quality gates run quietly) and `adopt` (mapping the project) point to the new rule.
+- **Changed** `project/profile.md`, Section 5: the single quality command records its quiet options.
+- **Changed** the "Context to read" heading of every playbook: "do not ask the human to attach it" now appears once, in `AGENTS.md`. An example dropped from the final verification of `implement`: rules 19,355 → 19,354 words.
+- **Not adopted:** a terse "caveman" reply style (small measured gain; NodFirst reports are already at most five lines, and what a non-technical person approves must stay clear), compressing the kit's own files (read in a fixed order and cached), hooks and proxies (dependencies).
+- **Changed** `nodfirst/manual.md` (0.10.3): What's new, Status of the kit, a question on token-saving tools; `nodfirst/CHANGES.md` names the update command `/nf-start update`.
+
 ## [0.10.2] — 2026-12-08 — what a first automation taught
 
 **Updating from 0.10.1:** replace `nodfirst/`.

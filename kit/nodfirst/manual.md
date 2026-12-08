@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.10.2 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.10.3 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -1272,6 +1272,7 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Goal first, business research and `project/business.md`, no fixed number of questions in `/nf-start` | new in 0.7, used once (habit diary) |
 | Numbered choices for questions and approvals, chosen stack in the profile | new in 0.8, used once (habit diary): choices were missed as plain text, fixed in 0.9 |
 | Three sizes (small feature, sketch), `/nf-idea` Mode D, reading only what a task needs, test runs on one configuration, re-check after fixes, checks open now and at release, personal data in your material, question tools named in the command files | new in 0.9, not yet used |
+| Reading big files by searching, no re-reading, quiet test and install runs | new in 0.10.3, not yet used |
 | `/nf-idea` Mode C, `/nf-clarify`, `/nf-style` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |
@@ -1309,6 +1310,13 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.10.3 — reading less
+Most of what an AI tool spends goes on what the agent reads, not on what it writes: files, and the output of the commands it runs. So the agent now reads less, without answering more tersely.
+- **Big files by searching.** A long file the agent will not change (code, data, logs; never the documents you approve) is searched, and only the part it needs is read, or your tool's helper agent reads it and returns a short answer.
+- **Nothing read twice.** A file already read in the chat is read again only when it changed, the chat was summarised or a step asks for it.
+- **Quiet test runs.** Tests, builds and installs show only the summary, the failures and security warnings; the full output goes to a temporary file outside your project, searched when something fails and then deleted. The profile's quality command now records its quiet options.
+- **To update:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added). Optionally, add the quiet options to the quality command in Section 5 of your profile.
 
 ## 0.10.2 — what a first automation taught
 From a real sketch: a contact-form automation for n8n, built in about ten minutes and imported into the owner's n8n, where it worked once the owner linked their accounts.
@@ -1433,6 +1441,9 @@ Any tool where an AI can read and edit the files of a folder and run commands: C
 
 ## How much does it cost?
 NodFirst is free and open source (MIT licence). Your AI tool may need a plan: Claude's Code tab needs a paid plan, Cursor has a free plan with limits. What you build may have costs too (hosting, paid services, accounts): the agent names each one before you decide, and your business page lists the recurring ones.
+
+## Can I add a tool that saves tokens?
+Yes. Tools that shorten command output or the agent's replies work alongside NodFirst, which already keeps reports to five lines and reads only what each step needs. NodFirst does not make the agent write telegraphically: what you approve must stay clear. If you add such a tool, compare what your AI tool reports for the same kind of work with and without it.
 
 ## How long does it take?
 It depends on the product. A whole small product, the BuddySplit example (one screen, twelve tasks), went from the first message to the closed feature in under an hour and a half; the habit diary of the [tutorial](#tutorial-a-habit-diary) (seven screens, eighteen tasks) took about three hours with kit 0.8.1. Each feature is a full round of approvals, so a first version that fits one screen is usually one feature.

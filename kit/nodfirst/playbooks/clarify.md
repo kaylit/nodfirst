@@ -5,7 +5,7 @@
 **Prompt:** `/nf-clarify` (or mention `nodfirst/playbooks/clarify.md`) (add a feature number only if it is not the active one). Extra instructions below.
 **Output:** the spec updated in place (revision rules of `specify`, Mode B), with no open questions left. When the human says the spec is clarified, the agent records the status `Clarified` (C2).
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`, the active feature's `spec.md` (small: Part 1 of `feature.md`), the other specs (for terms and overlaps), and any reference material the human attached or listed in the spec (images, documents, links).
 
 ## Preconditions

@@ -1,6 +1,12 @@
 # What changed in each version
 
-Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
+Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
+
+## 0.10.3
+- **Replace:** `nodfirst/` and `AGENTS.md` (keep blocks other tools added). No change to the command files.
+- **`AGENTS.md`, "Reading and running":** a file over about 350 lines that the agent will not edit and the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks) is searched and read in parts (or read by the tool's helper agent, which returns `file:line` and a short note); no re-reading of unchanged files; tests, builds and installs run with quiet options (counts of passed, failed and skipped tests, failures, security warnings), the full output in a temporary file outside the project, deleted afterwards. `implement` (quality gates) and `adopt` (mapping the project) point to it.
+- **Profile, Section 5 (optional):** add the quiet options to the single quality command, so only the summary, failures and security warnings reach the chat.
+- **Playbooks:** "Context to read" headings no longer repeat "do not ask the human to attach it" (now once in `AGENTS.md`).
 
 ## 0.10.2
 - **Replace:** `nodfirst/`. No change to `AGENTS.md`, the command files or the profile skeleton.

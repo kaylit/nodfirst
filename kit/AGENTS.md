@@ -5,7 +5,7 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 ## Read first
 1. `nodfirst/constitution.md`: the core rules. It outranks everything else.
 2. `project/profile.md`: this project's profile (active feature, working profile, Git, commands, quality gates, exceptions).
-3. Of the active feature, what the playbook's "Context to read" names (`implement` reads only the parts a task cites).
+3. Of the active feature, what the playbook's "Context to read" names.
 
 ## Always in force
 - **Approval (C2):** only the human approves. When the human approves (or says "clarified"), set `Status`, `Approved by` and `Date` in that file as given, and change nothing else; without a name or date, use the profile's approver and today's date, and say so. With git checkpoints, then commit (`spec 002 approved`).
@@ -16,13 +16,14 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 - **Reports (C13):** at most five lines, including interpretations, open questions and what was not done or not run; details go in the file or the commit. Never claim a check that did not run.
 - **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's question tool when it has one (the command file names it; multiple selection for lists of defaults). Otherwise end the message with the question in bold on its own line, then one numbered option per line, and nothing after it. An approval names what is approved ("Approve the spec", "Change something", "Explain more"). The next step is offered the same way ("Move on to the plan?"), only after the current approval or acceptance is recorded, and run when chosen; the command name is only information.
 - **New chat:** at a natural break, never mid-task (after an approval, or a task closed with its commit), when about five tasks were closed in this chat or the tool has summarised the conversation, offer in one line a new chat (the work is in the files; there, `/nf`) or continuing here.
+- **Reading and running:** a file over about 350 lines that you will not edit and the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks): search it and read only what you need, or give your tool's helper agent, if any, a precise question and keep only its answer (`file:line`, a short note). Re-read a file only when it changed, the chat was summarised or a playbook says so. Run tests, builds and installs so that only the counts (passed, failed, skipped), the failures and security warnings reach the chat (quiet options; full output in a temporary file outside the project, searched on failure, then deleted).
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
 - **Language (C12):** everything the human sees is in the human's language, progress lines and quotes included.
 - **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
 
 ## Playbooks
-The human names a playbook (by its command, for example `/nf-idea`, or as `nodfirst/playbooks/specify.md`) and adds a few words. Read everything else from the files listed in the playbook's "Context to read".
+The human names a playbook (by its command, for example `/nf-idea`, or as `nodfirst/playbooks/specify.md`) and adds a few words. Read everything else from the files its "Context to read" lists; never ask the human to attach them.
 If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/next.md`.
 
 ## Where things live

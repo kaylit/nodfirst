@@ -5,7 +5,7 @@
 **Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`; for a small feature, Part 2 of `feature.md` (plan and steps together, one approval).
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md` (small: `nodfirst/templates/feature-template.md` and `nodfirst/playbooks/tasks.md`), the active feature's `spec.md` or Part 1 of `feature.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
 
 ## Preconditions

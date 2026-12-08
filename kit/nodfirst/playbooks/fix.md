@@ -5,7 +5,7 @@
 **Prompt:** `/nf-fix` (or mention `nodfirst/playbooks/fix.md`) and, below it, what is wrong or what should change, in your own words.
 **Output:** `specs/NNN-short-name/spec.md` with `Track: Light`, a test, the change, and the records updated.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists, the specs that describe the behaviour involved, and the code concerned.
 
 ## Instructions for the agent

@@ -5,7 +5,7 @@
 **Prompt:** `/nf-review` (or mention `nodfirst/playbooks/verify.md`), **in a new chat**, ideally with another model or another agent than the one that implemented the feature. To close the feature afterwards: `/nf-review close` followed by the findings you accept, each with a reason (any chat).
 **Output:** `specs/NNN-feature-name/verification.md` (the only file you may create or overwrite). Nothing else changes, except the lines named in "Closing the feature" when the human closes it.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), and for the active feature `spec.md`, `design.md` if any, `plan.md`, `tasks.md`, `analysis.md` (small: `feature.md` and `analysis.md`; a light fix has only `spec.md`: read the specs it changes instead; a sketch is not verified); then the code and tests the tasks name, and the rest of the code base as needed.
 
 ## Preconditions

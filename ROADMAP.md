@@ -106,6 +106,7 @@ Validate before changing the medium and low items: the colleague's run (below) i
 - [ ] Manual in other languages (decision so far: English only).
 
 ## Done
+- [x] 0.10.3: reading less (from Spotify's shunt, caveman and command-output compressors): big files searched or read by a helper agent, no re-reading, quiet test and install runs; not yet measured (to do on a new project, comparing what the tool reports with 0.10.2).
 - [x] 0.10.2: from the first real sketch (an n8n automation): sketch steps for the human close with the result, choices settled in a sketch kept in the profile as provisional, a short profile for a first sketch; module `automation` partly proven.
 - [x] 0.10.1: the "proving ground" question removed from `init` and the profile; documentation aligned with the new commands.
 - [x] 0.10.0: commands renamed with the prefix `nf` and plain words (`/nf`, `/nf-start`, `/nf-idea`, `/nf-build`, `/nf-review`…); playbook files unchanged; the update removes the old command files.

@@ -5,7 +5,7 @@
 **Prompt:** `/nf-idea` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
 **Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), the template of the chosen size (`nodfirst/templates/spec-template.md`, `feature-template.md` or `sketch-template.md`), `project/business.md` if it exists; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; for an adopted product, also the code and tests of what the idea changes; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
 
 ## Instructions for the agent

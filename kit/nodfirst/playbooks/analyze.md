@@ -5,7 +5,7 @@
 **Prompt:** `/nf-check` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.
 
-## Context to read (do not ask the human to attach it)
+## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), and for the active feature: `spec.md`, `plan.md`, `tasks.md` and `design.md` if it exists (small: `feature.md`), and the previous `analysis.md` if it exists. A sketch has no analysis.
 
 ## Preconditions

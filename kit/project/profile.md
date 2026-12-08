@@ -52,7 +52,7 @@ Rules for whoever fills this in:
 ## 5. Commands
 <!-- Filled by the scaffolding task of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
 - **Set-up:** TBD
-- **Single quality command (runs every gate below):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
+- **Single quality command (runs every gate below; quiet options, so only the summary, failures and security warnings reach the chat):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
 - **Baseline:** <for each app: tests, failures, time, date | unknown (tests not run at adoption)>
 - **Other:** TBD
 
