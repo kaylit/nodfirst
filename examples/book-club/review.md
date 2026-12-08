@@ -42,7 +42,7 @@ What a careful reader finds before approving. Severity as in `analyze`: **High**
 ## The change request to send
 
 ```
-/nodfirst-specify Mode B on 001:
+/nf-idea Mode B on 001:
 1. Section 6: offline is out of scope for v1. Move it to Out of scope and remove "(assumption)".
 2. Section 10: when the owner accepts a request, the other pending requests for the same book stay waiting [or: are declined, with the message "…"]. Make it R7 with a criterion; remove the marker.
 3. Add a requirement: a request is visible only to the owner of the book and to the member who asked. Add a criterion.

@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.10.0" src="https://img.shields.io/badge/version-0.10.0-1B4A7A">
+    <img alt="Version 0.10.1" src="https://img.shields.io/badge/version-0.10.1-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
   </p>
@@ -19,6 +19,12 @@
 </div>
 
 ---
+
+## See it in one minute
+
+<a href="https://kaylit.github.io/nodfirst/#see-it-in-one-minute"><img src="media/nodfirst-demo-thumbnail.jpg" alt="Watch the one-minute NodFirst demo: one prompt, the agent's questions, your approvals, one tested step at a time" width="720"></a>
+
+<sub>One prompt, the agent's questions, your approvals and one tested step at a time, in 53 seconds (<a href="media/nodfirst-demo.mp4">video file</a>). Music: Burgundy – Chances, from Free To Use (freetouse.com/music); the music is not covered by this repository's licence.</sub>
 
 ## What it is
 
@@ -91,7 +97,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.10.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.10.1**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

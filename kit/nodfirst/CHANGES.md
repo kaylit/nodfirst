@@ -2,6 +2,11 @@
 
 Read by `/nodfirst-init update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.10.1
+- **Replace:** `nodfirst/`. No change to `AGENTS.md` or the command files.
+- **Profile:** the line "Proving ground for the kit" is no longer used; it may be deleted. Section 9 (feedback loop) is filled only if the human asks for it.
+- **`init`:** no longer asks whether the project is used to give feedback on NodFirst.
+
 ## 0.10.0
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep blocks other tools added). Then run `init` in update mode: it copies the new command files and removes the old ones.
 - **Commands renamed** (playbook files unchanged): `nodfirst-next` → `nf`, `nodfirst-init` → `nf-start`, `nodfirst-adopt` → `nf-adopt`, `nodfirst-specify` → `nf-idea`, `nodfirst-clarify` → `nf-clarify`, `nodfirst-design-system` → `nf-style`, `nodfirst-design` → `nf-screens`, `nodfirst-plan` → `nf-plan`, `nodfirst-tasks` → `nf-steps`, `nodfirst-analyze` → `nf-check`, `nodfirst-implement` → `nf-build`, `nodfirst-verify` → `nf-review`, `nodfirst-fix` → `nf-fix`.

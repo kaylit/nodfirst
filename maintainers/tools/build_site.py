@@ -251,6 +251,11 @@ def home():
     head = re.sub(r"\s*<p><a href=\"https://kaylit\.github\.io/nodfirst/\">.*?</a></p>", "", head)  # the site links to itself
     head = re.sub(r"\s*<source media=\"\(prefers-color-scheme: dark\)\"[^>]*>", "", head)  # the site is always light
     body = rewrite_links(head + "\n\n" + "\n\n".join(keep), "README.md") + links
+    # The demo: on GitHub a picture linking here; on the site, the video itself (after link rewriting).
+    body = re.sub(r'<a href="https://kaylit\.github\.io/nodfirst/#see-it-in-one-minute"><img [^>]*></a>',
+                  f'<video controls preload="metadata" playsinline width="100%" poster="{BASE}/assets/images/nodfirst-demo-poster.jpg" src="{BASE}/assets/images/nodfirst-demo.mp4">Your browser cannot play this video: <a href="{BASE}/assets/images/nodfirst-demo.mp4">download it</a>.</video>',
+                  body)
+    body = body.replace('href="media/', f'href="{BASE}/assets/images/')  # HTML links to media files
     write_page("/", body, title="Home", layout="home", nav_order=1, description="Nothing gets built until you say yes.")
 
 

@@ -22,7 +22,6 @@ Rules for whoever fills this in:
 <!-- 3-5 sentences: product, users, kind of project, language of user-facing text and documentation. -->
 - **Modules:** <web | library | backend | mobile | desktop | none> (`nodfirst/modules/`)
 - **Modules not fully proven, accepted by the human:** <none | module names, date of confirmation>
-- **Proving ground for the kit:** <yes | no>
 
 ## 2. Way of working
 - **Who approves:** <name, or for Team: role → name for spec, design, plan, tasks, code>
@@ -68,7 +67,7 @@ Rules for whoever fills this in:
 <!-- Legal regimes, personal data, retention, ownership of data, project-specific threats. -->
 - 
 
-## 9. Feedback loop (only if the project is a proving ground)
+## 9. Feedback loop (only if the human asks for one)
 - Keep `project/lessons.md`: where an agent misunderstood, improvised or skipped a gate; which template section was missing or useless; which rule was vague. Review after each feature.
 
 ## 10. Exceptions to the constitution

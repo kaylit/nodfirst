@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.10.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.10.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -27,6 +27,8 @@ What NodFirst is, what you need, and your first project.
 # What NodFirst is
 
 Building software with an AI agent without a plan is like asking a builder to build a house with no blueprint: the builder decides everything, and you find out at the end.
+
+> **Note:** a one-minute video shows how it feels: [watch the demo](https://kaylit.github.io/nodfirst/#see-it-in-one-minute).
 
 NodFirst works the other way round. The method is called **Spec-Driven Development** (SDD):
 
@@ -276,7 +278,7 @@ Help for one task at a time. Each guide says when you need it, what the agent do
 | Shows a summary and waits | Approve it, or say what to change |
 
 ## What it asks, in order
-1. **Your goal:** what problem you want to solve and for whom; then how you will know it worked, asked as "In a month, what would tell you it was worth it?", with a few examples fitted to your goal. If nothing comes to mind, answer "not sure yet": it is written on your business page and asked again at the end of the first feature. Every later question starts from your answers. Then it restates your project to check it understood. It may ask whether you are also using the project to give feedback to the people who make NodFirst; if not, answer no.
+1. **Your goal:** what problem you want to solve and for whom; then how you will know it worked, asked as "In a month, what would tell you it was worth it?", with a few examples fitted to your goal. If nothing comes to mind, answer "not sure yet": it is written on your business page and asked again at the end of the first feature. Every later question starts from your answers. Then it restates your project to check it understood.
 2. **How you want to work:** Guided, Solo or Team ([Ways of working](#ways-of-working)), and whether to keep saved copies with Git ([Keep saved copies with Git](#keep-saved-copies-with-git)).
 3. **Your project:** who it is for, what is in the first version and what is not, which kind of project it is, which languages it speaks, how careful to be with personal data, how quality is checked, what it will cost over time, and who will look after it.
 4. **Your business:** the agent searches the web for what your kind of business must or should do (laws on privacy and cookies, rights on images, details a business must show, risks and good practice), and writes it on one page, your [business page](#your-business-page). It asks only about what has no safe choice; the rest comes as a list of proposals, each with why it matters to you.
@@ -1306,6 +1308,12 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.10.1 — one question less
+- Setting up a project no longer asks whether you are also using it to give feedback on NodFirst: that question was for the kit's makers, not for you.
+- The README, the manual and the pictures now use the new commands everywhere.
+- A one-minute demo video is on the home page of the documentation site.
+- **To update:** replace `nodfirst/`.
 
 ## 0.10.0 — shorter commands, in plain words
 The commands now start with `nf` and use everyday words; `/nf` alone tells you where you are and offers the next step. Most of the time you only need `/nf`, `/nf-start` (or `/nf-adopt`), `/nf-idea` and `/nf-fix`: after each approval the agent offers the next step as a choice.

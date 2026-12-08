@@ -6,7 +6,18 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+
+## [0.10.1] — 2026-12-08 — one question less
+
+**Updating from 0.10.0:** replace `nodfirst/`. Existing profiles may keep or delete their "Proving ground for the kit" line; nothing reads it any more.
+
+### The kit (`kit/`)
+- **Removed** the `init` question "are you also using this project to give feedback to the people who make NodFirst?" and the profile line "Proving ground for the kit". It concerned the kit's maintainers, not the person building a product. Section 9 of the profile (feedback loop) stays, filled only if the human asks for it; `project/lessons.md` works as before. Files: `init.md`, `project/profile.md`, `manual.md` ("Start a new project").
 - **Changed** documentation aligned with the 0.10.0 commands: `media/nodfirst-cycle.svg` (boxes labelled with the commands), `media/nodfirst-approval.svg` ("next step offered as a choice"), image descriptions in the manual, the README and the site; the README quick start lists the four commands a beginner needs, and its comparison table no longer says tests are always written first; phase names written for people in the manual (`verify`, `init`…) replaced by the commands.
+
+### The repository
+- **Added** a one-minute demo video (`media/nodfirst-demo.mp4`, re-encoded from the original to 3.1 MB, with `media/nodfirst-demo-poster.jpg`, the maintainer's thumbnail, and `media/nodfirst-demo-thumbnail.jpg`, the same with a play button for the README): a picture linking to it in the README, the video itself on the documentation site's home page (`maintainers/tools/build_site.py`), and a link from the manual's "What NodFirst is". Music credited as its licence requires (Burgundy – Chances, Free To Use).
+- **Changed** `examples/book-club/review.md` (the change request uses `/nf-idea`), `examples/README.md` (a note: Shortz and BuddySplit were written with the old command names), `ROADMAP.md` (old names in still-open items).
 
 ## [0.10.0] — 2026-12-04 — shorter commands, in plain words
 
