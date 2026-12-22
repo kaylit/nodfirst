@@ -114,7 +114,7 @@ Framework files, code identifiers and machine-readable values (error codes, enum
 Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`. A report in the conversation is at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every document proposed for approval starts with **What you are approving**: at most five lines in everyday words, enough to approve without reading the rest. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); a technical choice takes one line, said by its effect, not by a tool name ("a test that sometimes fails is not retried, so problems are not hidden", not "Playwright retries: 0"). **Say each thing once:** a later document cites an earlier one by ID and adds only what is new. A longer document is not a better one.
 
 **C14 – Independent verification.**
-The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution.
+The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution. Then the human tries the product, step by step.
 
 ## 4. Agent conduct
 
