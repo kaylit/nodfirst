@@ -63,11 +63,11 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 11. **Stop.** Offer the next step as a choice: writing the first feature from the roadmap (`/nf-idea`).
 
 ## After a kit update (`/nf-start update`)
-Use when the human has replaced the `nodfirst/` folder with a newer version.
-1. Compare `nodfirst/VERSION` with the version in the profile header. Read `nodfirst/CHANGES.md` for every version between the two, and list what it says to replace (for example `AGENTS.md`): if a listed file still differs from the new kit, tell the human. Ask what changed only if `CHANGES.md` is missing.
+Use when the `nodfirst/` folder was replaced with a newer version, by the human or by `INSTALL.md` (which already updated `AGENTS.md`).
+1. Compare `nodfirst/VERSION` with the version in the profile header. Read `nodfirst/CHANGES.md` for every version between the two, and list what it says to replace: if one still differs from the new kit (for `AGENTS.md`, its NodFirst block), tell the human. Ask what changed only if `CHANGES.md` is missing.
 2. If `project/business.md` is missing, postponed or verified more than 12 months ago, draft it (or a refreshed version, changes marked) as step 5 says, and write it when the human approves. List the sections or fields the new profile skeleton expects (step 7) and propose those that apply (for example "Repositories" only with several Git repositories); never remove or rewrite the human's content. Create the project files, and add the sections to existing ones, that `CHANGES.md` names, drafted from the existing documents as it says, and propose any move it describes; never overwrite an existing file. The human approves.
 3. Re-copy the command files for the human's tool (`nodfirst/adapters/README.md`), replacing only files named `nf` or starting with `nf-`, and removing the old `nodfirst-*` command files as that file says.
-   **Kit files outside `nodfirst/`** (`AGENTS.md`, `CLAUDE.md`) are replaced only when `CHANGES.md` says so, keeping every block another tool added (for example between `<!-- BEGIN:… -->` and `<!-- END:… -->` lines) at the end; list what you kept.
+   **Kit files outside `nodfirst/`** change only when `CHANGES.md` says so. In `AGENTS.md` NodFirst owns only the block between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->`: never touch the rest.
 4. List any playbook or rule that changed in a way that affects work in progress (a feature between phases). Do not change existing specs, plans or tasks.
 5. Stop for approval; then update the kit version in the profile header.
 

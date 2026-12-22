@@ -12,7 +12,7 @@
   <p>
     <img alt="Version 0.10.3" src="https://img.shields.io/badge/version-0.10.3-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
-    <img alt="No install" src="https://img.shields.io/badge/install-copy%20a%20folder-0D2240">
+    <img alt="Install with one sentence" src="https://img.shields.io/badge/install-one%20sentence-0D2240">
   </p>
 
   <p><a href="https://kaylit.github.io/nodfirst/"><strong>Read the documentation →</strong></a></p>
@@ -42,20 +42,20 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
 
 ## Quick start
 
-1. Copy **everything inside** [`kit/`](kit/) into your project folder.
-2. Open the folder in your coding tool and write:
+1. Open your project folder (empty, or with code) in your coding tool and paste:
    ```
-   follow nodfirst/playbooks/init.md
-   A web app where a small gym books classes. Italian and English.
+   Install NodFirst in this folder: read https://raw.githubusercontent.com/kaylit/nodfirst/main/INSTALL.md and follow it. Talk to me in my language.
    ```
-   For a project that already has code, use `nodfirst/playbooks/adopt.md` instead.
-   You install nothing yourself: the short commands do not exist yet, which is why the first message names the file.
-3. Answer the questions (or say "your suggestion"). At the end the agent installs the commands for your tool, and from then on:
+   The agent says what it will add, waits for your yes, and keeps the files you already have. You install no program.
+2. Choose the next step it offers, and say what you want to build in a few words: "A web app where a small gym books classes. Italian and English."
+3. Answer the questions (or say "your suggestion"). At the end the agent adds the commands for your tool, and from then on:
    ```
    /nf          where am I, what next?     /nf-idea    a new feature or change
    /nf-build    build the next step        /nf-fix     a small fix
    ```
    The agent offers the other steps as choices (`/nf-plan`, `/nf-steps`, `/nf-check`, `/nf-review`…). In Codex, type `$` instead of `/`.
+
+**By hand:** copy everything inside [`kit/`](kit/) into an **empty** folder and write `follow nodfirst/playbooks/init.md`. If the folder already has an `AGENTS.md`, a `CLAUDE.md`, `project/`, `specs/` or `docs/`, use the sentence above: copying by hand could replace them.
 
 The documentation site, **[kaylit.github.io/nodfirst](https://kaylit.github.io/nodfirst/)**, has the full manual (written for non-technical readers, with a step-by-step start in Claude and Cursor), a reference page for every command, and the examples. The same manual is in the kit as [`kit/nodfirst/manual.md`](kit/nodfirst/manual.md), so it travels with your project.
 To see what the documents look like, open [`examples/`](examples/): a real deployed feature (Shortz), a whole small product in the Guided profile (BuddySplit), and a first draft with its review.
@@ -85,7 +85,7 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 
 | | NodFirst | Spec Kit |
 |---|---|---|
-| Install | copy a folder | a command-line tool (Python and uv) |
+| Install | one sentence to your agent, or copy a folder | a command-line tool (Python and uv) |
 | Primary reader | someone who may not write code; profiles for solo developers and teams | developers |
 | Approval between phases | built into every playbook | available through workflows and extensions |
 | Tests | required in every task; written first for rules, calculations and fixes | generated when the spec or the user asks for them |
@@ -104,7 +104,8 @@ Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGE
 ## Repository layout
 
 ```
-kit/              what you copy into your project
+INSTALL.md        what the agent follows to install or update the kit
+kit/              what goes into your project
   AGENTS.md  CLAUDE.md
   nodfirst/       the kit: constitution, playbooks, templates, modules, adapters, manual
   project/        your project's profile and lessons (skeletons)

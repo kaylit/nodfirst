@@ -1,3 +1,4 @@
+<!-- BEGIN:nodfirst -->
 # AGENTS.md
 
 This project uses **NodFirst**, a Spec-Driven Development kit: specs come before code, and nothing moves to the next phase until the human approves.
@@ -31,3 +32,4 @@ If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/nex
 - `project/`: this project's profile, business and risks, lessons log, roadmap, design system.
 - `specs/`: one folder per feature.
 - `docs/decisions/`: decision records.
+<!-- END:nodfirst -->
