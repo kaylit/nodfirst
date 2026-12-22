@@ -2,6 +2,13 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.11.1
+- **Replace:** `nodfirst/` and the NodFirst block of `AGENTS.md` (the new rule is there). No change to the command files, to `project/` or to the profile.
+- **`AGENTS.md`, "Show the file":** before asking the human to approve, accept or decide something about files, link each one in the chat; open it too if the tool can show it beside the chat. "Git follows the profile" is now only in the constitution (Section 4).
+- **Templates:** a new sketch carries a warning in its box (not online, no real people's data). Sketches already written do not change; when one is next shown, say the warning once.
+- **Cursor** was renamed Grok Build on 30 November 2026: same command files, same folder (`.cursor/commands/`).
+- **Work in progress:** nothing to redo; the rule applies from the next question.
+
 ## 0.11.0
 - **Replace:** `nodfirst/`, and in `AGENTS.md` the NodFirst part, which now stands between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->` (from now on only that block is replaced; everything outside it belongs to others). An `AGENTS.md` from before has no such lines: its NodFirst part goes from its title to the list "Where things live". `INSTALL.md` in the NodFirst repository does both steps.
 - **New project file `project/approvals.md`.** If it is missing, create it with a title, two lines saying that a document is approved only when it has a line here, that the agent adds lines only after the human's yes and never changes or removes them, and that approvals given before 0.11.0 stay in their documents; then the table `| Date | What | Decision | By | Note |`. **Do not copy old approvals into it and do not ask for them again.** Team: add `project/approvals.md merge=union` to `.gitattributes`.

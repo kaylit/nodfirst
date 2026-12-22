@@ -7,7 +7,17 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.11.1] — 2026-12-22 — see what you approve
+
+**Updating from 0.11.0:** paste the installation sentence of the README (or replace `nodfirst/` and the NodFirst block of `AGENTS.md`).
+
+From a real use in Grok Build (formerly Cursor): the agent asked to approve spec 001 and showed the box, but neither a link nor the document. The kit never asked for it; in Claude the file was visible only because of its interface.
+
+- **Added** `AGENTS.md`, "Show the file": in every tool and profile, the files a question is about are linked in the chat before it, and opened beside the chat where the tool can. Not yet tried in the tools.
 - **Changed** `nodfirst/templates/sketch-template.md` (0.2): the box the human approves warns not to put a prototype online or enter real people's data; `nodfirst/manual.md` says the same.
+- **Changed** `nodfirst/adapters/README.md`, `nodfirst/playbooks/init.md`, `nodfirst/manual.md`, `README.md`: Cursor is named Grok Build (formerly Cursor); its command files and folder stay.
+- **Changed** `nodfirst/manual.md` (0.11.1): approving, "Something went wrong", status, what's new.
+- **Removed** repetitions, to pay for the addition: in `AGENTS.md` (Git), `nodfirst/constitution.md` (what to read first, what rule IDs are for, an example in C13), `implement` (everyday words, already in the constitution, Section 4), `init` (open decisions). `AGENTS.md`, constitution and playbooks together: 19,354 words, as before.
 
 ## [0.11.0] — 2026-12-22 — easier to install, harder to skip your yes
 

@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.11.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.11.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -63,7 +63,7 @@ NodFirst works the other way round. The method is called **Spec-Driven Developme
 
 # What you need
 
-1. **An AI coding tool.** A program where an AI can read the files of a project folder, create and change them, and run checks. For example Claude (desktop app or Claude Code), Cursor, GitHub Copilot in agent mode, or OpenAI Codex. This manual calls it "your tool", and the AI inside it "the agent".
+1. **An AI coding tool.** A program where an AI can read the files of a project folder, create and change them, and run checks. For example Claude (desktop app or Claude Code), Grok Build (formerly Cursor), GitHub Copilot in agent mode, or OpenAI Codex. This manual calls it "your tool", and the AI inside it "the agent".
 2. **A folder for your project** on your computer. It can be empty, or hold a project that already exists.
 3. **The NodFirst kit:** a set of text files. Your agent downloads them and puts them in your folder.
 
@@ -94,8 +94,8 @@ Two common tools, described for someone who has never used them. Menus may chang
 
 Developers can use Claude Code in the terminal instead: install it, open the project folder in a terminal, type `claude`.
 
-**Cursor** — has a free plan with limits.
-1. Download Cursor from cursor.com, install it, open it and sign in (you can create an account there).
+**Grok Build (formerly Cursor)** — has a free plan with limits.
+1. Download the desktop app from cursor.com (it was renamed on 30 November 2026), install it, open it and sign in (you can create an account there).
 2. **File → Open Folder**, and pick your project folder.
 3. Open the Agent panel: **Cmd + I** on Mac, **Ctrl + I** on Windows.
 4. Paste the sentence of step 2 below. For a new chat later: **Cmd + N** (Mac) or **Ctrl + N** (Windows) in the panel.
@@ -489,12 +489,14 @@ The agent **calculates** the contrast of every text colour, so text stays readab
 
 | The agent | You |
 |---|---|
-| Writes the document, then stops | Read the five lines at the top |
+| Writes the document, shows the five lines and a link to the file, then stops | Read the five lines; open the file if you want more |
 | Lists the choices it made for you, and its open questions | Answer them, or correct a choice |
 | Records your approval in `project/approvals.md` | Choose **Approve**, or write it; in Claude Code, confirm the line |
 
 ## 1. Read the box first
 Every document starts with **What you are approving**: at most five lines, in your language. They say what changes for the people who use the product, what the agent decided for you, what is left out, and the risks. Often they are enough to decide. In the Guided way of working the box holds only what you can judge; technical choices take one line that says where they are. Read the rest of the document only when something in the box surprises you: the rest is mainly for the agent and the checks.
+
+**The file is always linked.** Before every question about a document or a finished task, the agent links the files it is asking about. Tools that can show a file beside the chat may open it too. If the link does not open, its text is the path: find the file there in your project folder.
 
 > **Example:** From the spec of BuddySplit, a small product built with NodFirst:
 > - One screen: add the housemates, record expenses and see at once who owes whom, with the fewest possible payments.
@@ -1314,6 +1316,7 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Reading big files by searching, no re-reading, quiet test and install runs | new in 0.10.3, not yet used |
 | The confirmation on the approvals record in Claude Code | tried once, in a test folder, with edits accepted automatically: it asked, and a refusal wrote nothing |
 | Installing and updating with one sentence, the approvals record in a whole feature, tasks built and accepted as two states, *Try it yourself*, closing that reads only what it needs | new in 0.11, not yet used |
+| A link to the files before every approval | new in 0.11.1, not yet used |
 | `/nf-idea` Mode C, `/nf-clarify`, `/nf-style` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |
@@ -1351,6 +1354,12 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.11.1 — see what you approve
+- **The file is always linked.** Whenever the agent asks you to approve, accept or decide something about files, it links them first, in any tool; where the tool can show a file beside the chat, it opens it too. Before, this depended on the tool.
+- **A clearer warning on sketches.** The box you approve says not to put a prototype online or enter real people's data.
+- **Cursor is now called Grok Build:** the manual uses the new name; the command files stay where they were.
+- **To update:** paste the installation sentence ([Update NodFirst](#update-nodfirst)). Features in progress continue.
 
 ## 0.11.0 — easier to install, harder to skip your yes
 - **One sentence to install, and to update.** You paste it in your tool and the agent does the rest, keeping the files you already have. Copying the folder by hand still works for an empty folder.
@@ -1487,10 +1496,10 @@ Answers to common questions, what to do when something goes wrong, and the sente
 No. You decide and approve; the agent writes, checks and explains. The Guided way of working, the default, uses everyday words and explains every technical term once.
 
 ## Which AI tool should I use?
-Any tool where an AI can read and edit the files of a folder and run commands: Claude (desktop app or Claude Code), Cursor, GitHub Copilot in agent mode, OpenAI Codex and similar. The steps for Claude and Cursor are in [Install the kit and set up your tool](#install-the-kit-and-set-up-your-tool). NodFirst works the same in all of them; only how commands look may change (in Codex they start with `$`).
+Any tool where an AI can read and edit the files of a folder and run commands: Claude (desktop app or Claude Code), Grok Build (formerly Cursor), GitHub Copilot in agent mode, OpenAI Codex and similar. The steps for Claude and Grok Build are in [Install the kit and set up your tool](#install-the-kit-and-set-up-your-tool). NodFirst works the same in all of them; only how commands look may change (in Codex they start with `$`).
 
 ## How much does it cost?
-NodFirst is free and open source (MIT licence). Your AI tool may need a plan: Claude's Code tab needs a paid plan, Cursor has a free plan with limits. What you build may have costs too (hosting, paid services, accounts): the agent names each one before you decide, and your business page lists the recurring ones.
+NodFirst is free and open source (MIT licence). Your AI tool may need a plan: Claude's Code tab needs a paid plan, Grok Build has a free plan with limits. What you build may have costs too (hosting, paid services, accounts): the agent names each one before you decide, and your business page lists the recurring ones.
 
 ## Can I add a tool that saves tokens?
 Yes. Tools that shorten command output or the agent's replies work alongside NodFirst, which already keeps reports to five lines and reads only what each step needs. NodFirst does not make the agent write telegraphically: what you approve must stay clear. If you add such a tool, compare what your AI tool reports for the same kind of work with and without it.
@@ -1540,6 +1549,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | You do not know where you are | normal after a break | `/nf` |
 | Your tool asks you to confirm a change to `project/approvals.md` | the agent is recording an approval | say yes only if you just gave it; otherwise refuse, and ask "What are you approving, and why?" |
 | In Claude Code no confirmation appears when you approve | the rule is not active: it was just installed, or it is missing | start a new chat; if it still does not appear, "Install the NodFirst commands and rules for Claude Code" |
+| The agent asks you to approve something but shows no link to the file | it skipped a rule, or the kit is older than 0.11.1 | "Link the file you are asking me about", then decide |
 | The agent starts building before you approved | it broke the approval rule | "Stop. Nothing proceeds without my approval. Undo what you did after <file> and wait." With Git: "Bring the project back to the last approved copy." |
 | The agent runs several tasks in a row (Guided), or edits an approved document before you agreed | it broke the stop rule or the change-request rule | "Stop. One task at a time", or "Bring back the approved version and propose a change request first." Note it in `project/lessons.md` |
 | The agent adds something you did not ask for | it filled a gap on its own | "Remove it and explain why you added it." Note it in `project/lessons.md` |

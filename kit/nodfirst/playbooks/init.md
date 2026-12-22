@@ -10,7 +10,7 @@
 
 ## What this playbook does not do
 - It does not change the constitution or anything else in `nodfirst/`. If a rule does not fit, record an **exception** in the profile (Section 10) with the reason and ask for explicit approval.
-- It does not choose technology for the human. It proposes options with pros and cons; the human decides. Undecided choices go to "Open decisions".
+- It does not choose technology for the human. It proposes options with pros and cons; the human decides.
 - It does not write feature specs, code or scaffolding. Scaffolding is a task inside the first feature's plan.
 
 ## Instructions for the agent
@@ -55,7 +55,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
    - `project/lessons.md`: keep the empty log unless the human chose to keep entries.
    - `project/behaviour.md`: keep the empty skeleton; it fills as features close.
    - `specs/` and `docs/decisions/` with `.gitkeep`.
-   - **Commands for the human's tool.** Ask which coding tool the human uses (Claude Code, Cursor, GitHub Copilot, Codex, other). Follow `nodfirst/adapters/README.md` to copy the matching command files. For another tool, say that the playbooks work by mentioning their file, and show one example.
+   - **Commands for the human's tool.** Ask which coding tool the human uses (Claude Code, Grok Build (formerly Cursor), GitHub Copilot, Codex, other). Follow `nodfirst/adapters/README.md` to copy the matching command files. For another tool, say that the playbooks work by mentioning their file, and show one example.
    - Record the approval (C2): one line, `set-up (profile, business page)`, and `Status` in both headers.
    - With git checkpoints: commit the kit (`AGENTS.md`, `CLAUDE.md`, `nodfirst/`), the command files, `project/` and the new folders, with the message `nodfirst: project set up` (constitution, Section 4).
 10. **Verify and report:** `project/business.md` has the goal and either sourced, dated risks within one page or the postponement line; the profile does not repeat the constitution; every "DECIDE" is in Open decisions; gates are checkable; Section 0 says `Active feature: none yet`; Commands are TBD; no names or terms of another project; nothing outside the listed files changed.

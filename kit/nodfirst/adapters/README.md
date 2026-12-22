@@ -8,7 +8,7 @@ Each playbook can be started with a short command (for example `/nf-idea`). The 
 |---|---|---|---|
 | Claude Code | `nodfirst/adapters/claude/` (the `nf` and `nf-*` folders) | `.claude/skills/` | `/nf-idea …` |
 | OpenAI Codex | `nodfirst/adapters/codex/` (the `nf` and `nf-*` folders) | `.agents/skills/` | `$nf-idea …` (or `/skills`) |
-| Cursor | `nodfirst/adapters/cursor/*.md` | `.cursor/commands/` | `/nf-idea …` |
+| Grok Build (formerly Cursor) | `nodfirst/adapters/cursor/*.md` | `.cursor/commands/` | `/nf-idea …` |
 | GitHub Copilot (VS Code, Visual Studio) | `nodfirst/adapters/copilot/*.prompt.md` | `.github/prompts/` | `/nf-idea …` |
 | Any other tool | — | — | mention the playbook file: "follow `nodfirst/playbooks/specify.md`" |
 

@@ -1,6 +1,6 @@
 # NodFirst constitution
 
-> Version: 0.11.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
+> Version: 0.11.1 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
 > Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent.
@@ -9,7 +9,6 @@ What is specific to one project lives in **`project/profile.md`** (the project p
 **Modules** (`nodfirst/modules/*.md`) add rules, checklists and typical quality gates for a kind of project (list: `modules/README.md`). The profile lists the modules that apply. A module never weakens a core rule. Each module states whether it is **proven** (used end to end on a project), **partly proven** or **not yet proven**; using one that is not fully proven requires the human's explicit confirmation (Guided: one plain line in the set-up summary, approved with it), recorded in the profile; when work later reaches an unproven part, the agent says so in one line, with the extra check it adds.
 
 Keywords **MUST**, **MUST NOT**, **SHOULD**, **MAY** are used as in RFC 2119.
-Rule IDs (C1, C2, …) exist so specs, plans, tasks and reviews can reference them.
 
 ---
 
@@ -111,14 +110,13 @@ When behaviour changes, the spec changes in the same change set, together with t
 Framework files, code identifiers and machine-readable values (error codes, enum values, field names) are in English; user-facing text follows the profile. Specs and project documents are in English unless the profile names another language, one language per document body. "What you are approving", and everything the agent says to the human (progress lines included), are in the human's language; a quote from a document in another language is translated, except IDs, file names and exact user-facing texts.
 
 **C13 – Brevity.**
-Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`. A report in the conversation is at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every document proposed for approval starts with **What you are approving**: at most five lines in everyday words, enough to approve without reading the rest. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); a technical choice takes one line, said by its effect, not by a tool name ("a test that sometimes fails is not retried, so problems are not hidden", not "Playwright retries: 0"). **Say each thing once:** a later document cites an earlier one by ID and adds only what is new. A longer document is not a better one.
+Write what a reader needs and nothing more. A template section that does not apply keeps its heading and one line: `N/A – reason`. A report in the conversation is at most five lines; details go in the file or the commit, and into the conversation only when the human asks or the playbook requires them. Every document proposed for approval starts with **What you are approving**: at most five lines in everyday words, enough to approve without reading the rest. In the Guided profile the box holds only what the human can judge (what users will see or lose, costs, accounts, risks); a technical choice takes one line, said by its effect, not by a tool name. **Say each thing once:** a later document cites an earlier one by ID and adds only what is new.
 
 **C14 – Independent verification.**
 The agent that wrote the code does not certify it alone. Before a feature is called finished, `verify` runs in a **new session** (a new chat, ideally another model or another agent), reads only the files, and checks the code against spec, plan and constitution. Then the human tries the product, step by step.
 
 ## 4. Agent conduct
 
-- Read this constitution, `project/profile.md`, `AGENTS.md` and what the playbook's "Context to read" names before changing anything.
 - Work on one task at a time. State which task and which requirement IDs you address.
 - Report deviations, blockers and gaps instead of working around them. When something the task needs is missing (a runtime, a tool, a permission), stop and say so; never lower a constraint to continue. Exception: a component that a dependency pinned in the plan installs with its own command (for example the browsers of an end-to-end test tool), into the project or the user's cache, with no account, licence, payment or administrator rights, may be installed; say so in the report.
 - **Change requests.** An approved spec, design, plan, tasks, feature or sketch file is never edited first (a sketch's "Shortcuts taken" and "Result" excepted), whether the work shows it is wrong or the human changes their mind. Propose a change request in the conversation: what changes and why, the files, tasks and tests it touches, and which approvals it resets (Guided: in everyday words, with the count of documents and tasks). It also says what it removes or makes unnecessary, so documents do not only grow. Only after the human accepts it, edit the files, add a line to each file's change log, and ask for the approvals again. Two lighter cases need the human's yes in the conversation but no new approval: fixes applied exactly as `analyze` proposed them (then re-checked by `analyze`), and a development tool raised to a version the plan's version rule allows, to fix a known vulnerability that fails a gate (never a library the product ships). Record each in the file's change log with the human's name and date.

@@ -3,7 +3,7 @@
 
 This project uses **NodFirst**, a Spec-Driven Development kit: specs come before code, and nothing moves to the next phase until the human approves.
 
-## Read first
+## Read first, before changing anything
 1. `nodfirst/constitution.md`: the core rules. It outranks everything else.
 2. `project/profile.md`: this project's profile (active feature, working profile, Git, commands, quality gates, exceptions).
 3. Of the active feature, what the playbook's "Context to read" names.
@@ -16,11 +16,11 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 - **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
 - **Reports (C13):** at most five lines, including interpretations, open questions and what was not done or not run; details go in the file or the commit. Never claim a check that did not run.
 - **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's question tool when it has one (the command file names it; multiple selection for lists of defaults). Otherwise end the message with the question in bold on its own line, then one numbered option per line, and nothing after it. An approval names what is approved ("Approve the spec", "Change something", "Explain more"). The next step is offered the same way ("Move on to the plan?"), only after the current approval or acceptance is recorded, and run when chosen; the command name is only information.
+- **Show the file (every profile):** whenever you ask the human to approve, accept or decide something about files, link each one in the chat, before the question or its dialog: `[specs/001-name/spec.md](specs/001-name/spec.md)`. The text is the path, for tools without clickable links. For a built task, link the files worth opening, at most five. Links do not count in the five lines. If your tool can show files beside the chat, open them too; never start another program for that.
 - **New chat:** at a natural break, never mid-task (after an approval, or a task closed with its commit), when about five tasks were closed in this chat or the tool has summarised the conversation, offer in one line a new chat (the work is in the files; there, `/nf`) or continuing here.
 - **Reading and running:** a file over about 350 lines that you will not edit and the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks): search it and read only what you need, or give your tool's helper agent, if any, a precise question and keep only its answer (`file:line`, a short note). Re-read a file only when it changed, the chat was summarised or a playbook says so. Run tests, builds and installs so that only the counts (passed, failed, skipped), the failures and security warnings reach the chat (quiet options; full output in a temporary file outside the project, searched on failure, then deleted).
 - **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
 - **Language (C12):** everything the human sees is in the human's language, progress lines and quotes included.
-- **Git** follows `project/profile.md`.
 - **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
 
 ## Playbooks

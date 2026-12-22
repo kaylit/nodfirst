@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-1B4A7A">
+    <img alt="Version 0.11.1" src="https://img.shields.io/badge/version-0.11.1-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="Install with one sentence" src="https://img.shields.io/badge/install-one%20sentence-0D2240">
   </p>
@@ -30,7 +30,7 @@
 
 NodFirst turns "build me an app" into a sequence of short documents you can read and approve: **what** you want (spec), **how** it will be built (plan), **small steps** (tasks), then **one step at a time** with tests, and finally an **independent check** of the result. After every phase the agent stops and waits for your nod.
 
-It is plain Markdown: no program to install, no account, works with Claude Code, Cursor, GitHub Copilot, OpenAI Codex and any agent that can read and edit files. The kit is written in English; you can talk to the agent in any language. Specs are written in English unless you ask for another language, and the short summary you approve is always in yours.
+It is plain Markdown: no program to install, no account, works with Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and any agent that can read and edit files. The kit is written in English; you can talk to the agent in any language. Specs are written in English unless you ask for another language, and the short summary you approve is always in yours.
 
 ## Who it is for
 
@@ -57,7 +57,7 @@ It is plain Markdown: no program to install, no account, works with Claude Code,
 
 **By hand:** copy everything inside [`kit/`](kit/) into an **empty** folder and write `follow nodfirst/playbooks/init.md`. If the folder already has an `AGENTS.md`, a `CLAUDE.md`, `project/`, `specs/` or `docs/`, use the sentence above: copying by hand could replace them.
 
-The documentation site, **[kaylit.github.io/nodfirst](https://kaylit.github.io/nodfirst/)**, has the full manual (written for non-technical readers, with a step-by-step start in Claude and Cursor), a reference page for every command, and the examples. The same manual is in the kit as [`kit/nodfirst/manual.md`](kit/nodfirst/manual.md), so it travels with your project.
+The documentation site, **[kaylit.github.io/nodfirst](https://kaylit.github.io/nodfirst/)**, has the full manual (written for non-technical readers, with a step-by-step start in Claude and Grok Build), a reference page for every command, and the examples. The same manual is in the kit as [`kit/nodfirst/manual.md`](kit/nodfirst/manual.md), so it travels with your project.
 To see what the documents look like, open [`examples/`](examples/): a real deployed feature (Shortz), a whole small product in the Guided profile (BuddySplit), and a first draft with its review.
 
 ## The cycle
@@ -98,7 +98,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.11.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less; 0.11.0 from a review of the whole kit and of similar tools, and its new parts are still to be used on a real project. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.11.1**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less; 0.11.0 from a review of the whole kit and of similar tools, and its new parts are still to be used on a real project; 0.11.1 from a use in Grok Build, where the file to approve was not shown. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 
