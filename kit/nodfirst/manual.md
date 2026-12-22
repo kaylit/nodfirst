@@ -1312,7 +1312,8 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Numbered choices for questions and approvals, chosen stack in the profile | new in 0.8, used once (habit diary): choices were missed as plain text, fixed in 0.9 |
 | Three sizes (small feature, sketch), `/nf-idea` Mode D, reading only what a task needs, test runs on one configuration, re-check after fixes, checks open now and at release, personal data in your material, question tools named in the command files | new in 0.9, not yet used |
 | Reading big files by searching, no re-reading, quiet test and install runs | new in 0.10.3, not yet used |
-| Installing and updating with one sentence, the approvals record and its confirmation in Claude Code, tasks built and accepted as two states, *Try it yourself*, closing that reads only what it needs | new in 0.11, not yet used |
+| The confirmation on the approvals record in Claude Code | tried once, in a test folder, with edits accepted automatically: it asked, and a refusal wrote nothing |
+| Installing and updating with one sentence, the approvals record in a whole feature, tasks built and accepted as two states, *Try it yourself*, closing that reads only what it needs | new in 0.11, not yet used |
 | `/nf-idea` Mode C, `/nf-clarify`, `/nf-style` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |

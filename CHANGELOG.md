@@ -7,7 +7,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
-## [0.11.0] — unreleased — easier to install, harder to skip your yes
+## [0.11.0] — 2026-12-22 — easier to install, harder to skip your yes
 
 **Updating from 0.10.3:** paste the installation sentence of the README (or replace `nodfirst/` and the NodFirst part of `AGENTS.md`), then `/nf-start update`. Earlier approvals and features in progress stay as they are.
 
@@ -15,7 +15,7 @@ From a review of the whole kit, of similar tools (Spec Kit, OpenSpec, BMAD, Kiro
 
 ### The kit (`kit/`)
 - **Added** `project/approvals.md`: one line for each approval or closing; a document without a line is not approved. Constitution (C2, Sections 2 and 4), `AGENTS.md`, `init`, `adopt`, `analyze`, `next`, `verify`; approval lines removed from all templates, `profile.md` and `business.md`.
-- **Added** `nodfirst/adapters/claude/settings.json`: Claude Code asks the human before `project/approvals.md` is edited and before `git push`; merged into the project's settings (`adapters/README.md`), never replacing them. Not yet tried in the tool.
+- **Added** `nodfirst/adapters/claude/settings.json`: Claude Code asks the human before `project/approvals.md` is edited and before `git push`; merged into the project's settings (`adapters/README.md`), never replacing them. Tried in Claude Code (accept edits, 2026-12-22): an ordinary file was created without asking, the approvals record asked; accepted, the line was written; refused, nothing was. Auto mode not yet tried.
 - **Added** the task state `[?]`, built and waiting for the human's yes (`implement`, `next`, `verify`, `tasks-template.md`); accepting and building the next task is one choice.
 - **Added** *Try it yourself* in `verify` (0.9): the checks a person does on the product, one at a time, yes, no or not now; replaces the list "open now"; the answers update the verdict without a new run. Constitution C14.
 - **Changed** `AGENTS.md`: its content stands between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->`; updates replace only that block (`init`).
