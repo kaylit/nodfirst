@@ -1,5 +1,5 @@
 <!--
-SKETCH TEMPLATE v0.1 — copy to specs/NNN-feature-name/sketch.md
+SKETCH TEMPLATE v0.2 — copy to specs/NNN-feature-name/sketch.md
 Rules (constitution, Section 1 "Three sizes"): a prototype to test an idea. One approval, no `analyze`, no `verify`.
 Everything built from it is "prototype, not verified": it cannot close a feature and does not enter `project/behaviour.md`.
 Tests only for logic on data, money or security (C5). No real personal data (C6). At most 600 words.
@@ -13,7 +13,8 @@ Remove all <!-- comments --> when done.
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- At most five lines, in the language of the conversation: what will be tried, what is left out, what the human must do. -->
+<!-- At most five lines, in the language of the conversation: what will be tried, what is left out, what the human must do. The last of the five is the warning below: keep it, in the human's language. -->
+This is a prototype to try an idea: do not put it online, and do not enter real people's data.
 
 ## Hypothesis
 <!-- The idea to test, in one sentence. -->

@@ -7,6 +7,8 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+- **Changed** `nodfirst/templates/sketch-template.md` (0.2): the box the human approves warns not to put a prototype online or enter real people's data; `nodfirst/manual.md` says the same.
+
 ## [0.11.0] — 2026-12-22 — easier to install, harder to skip your yes
 
 **Updating from 0.10.3:** paste the installation sentence of the README (or replace `nodfirst/` and the NodFirst part of `AGENTS.md`), then `/nf-start update`. Earlier approvals and features in progress stay as they are.

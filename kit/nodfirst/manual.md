@@ -376,7 +376,7 @@ Before writing, the agent proposes a size, with the reason in one line. You choo
 | **Standard** | any of those | spec, plan and tasks, as below |
 | **Sketch** | you want to try an idea first | one short file, `sketch.md`: the idea to test, how you will know, the shortcuts taken. One approval, then the agent builds it, labelled "prototype, not verified" |
 
-When you have tried a sketch, tell the agent how it went (for example by ticking the trial list it gave you): it writes the result in the file. A sketch never closes a feature. When the idea works, Mode D turns it into a real feature. A *small feature* is not a [small fix](#make-a-small-fix): a fix changes one thing the product already does; a small feature adds something new.
+When you have tried a sketch, tell the agent how it went (for example by ticking the trial list it gave you): it writes the result in the file. A sketch never closes a feature, and it is not ready for use: do not put it online or enter real people's data in it. When the idea works, Mode D turns it into a real feature. A *small feature* is not a [small fix](#make-a-small-fix): a fix changes one thing the product already does; a small feature adds something new.
 
 > **Not yet proven:** the small size and the sketch are new in 0.9.0.
 
