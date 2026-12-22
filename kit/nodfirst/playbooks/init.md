@@ -1,6 +1,6 @@
 # Playbook: Init (new project)
 
-**Version:** 0.8 (proven on two projects, used on three more; 0.7 and 0.8 changes not yet proven)
+**Version:** 0.9 (proven on two projects, used on three more; changes since 0.7 not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
 **Output:** `project/profile.md` filled in, `project/approvals.md`, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
@@ -10,12 +10,12 @@
 
 ## What this playbook does not do
 - It does not change the constitution or anything else in `nodfirst/`. If a rule does not fit, record an **exception** in the profile (Section 10) with the reason and ask for explicit approval.
-- It does not choose technology for the human. It proposes options with pros and cons; the human decides.
-- It does not write feature specs, code or scaffolding. Scaffolding is a task inside the first feature's plan.
+- It does not choose technology for the human.
+- It does not write feature specs, code or scaffolding.
 
 ## Instructions for the agent
 
-Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working profile is chosen (step 3), speak as in the **Guided** profile: everyday words, one question at a time. **Open with one sentence** that says what will happen: a quick look at the folder, then the goal, then how the human wants to work, then questions about the project and its business, then a summary to approve.
+Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working profile is chosen (step 3), speak as in the **Guided** profile: everyday words, one question at a time. **Open with one sentence** that says what will happen, up to the summary to approve.
 
 1. **Check preconditions.**
    - `nodfirst/constitution.md` exists. If not, stop and tell the human to copy the kit (manual, "Install the kit and set up your tool").
@@ -35,12 +35,12 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
    Record the answer in the profile, Sections 0 and 2.
 5. **Interview the human.** One question at a time (Solo and Team: up to three per message), each with your proposed default and a short reason. Skip what the description already answers. Cover these topics in order:
    1. Product and people: who uses it and who else it affects, v1 scope, out of scope, future plans.
-   2. Platforms and **modules**: web, mobile, desktop, backend only, library, AI features, automations and integrations, data and reports; offline needs; installability. Match the answer with `nodfirst/modules/` and propose the modules that apply (several are normal: for example `web` with `backend`, or `mobile` with `backend`).
+   2. Platforms and **modules**: web, mobile, desktop, backend only, library, AI features, automations and integrations, data and reports; offline needs; installability. Match the answer with `nodfirst/modules/` and propose the modules that apply (several are normal).
       - **A module the human declines:** say in everyday words what is lost (for example "no checks on cookies and privacy") and carry those items into `project/business.md`.
       - **Proven state.** Read the `State` line of every proposed module. **Solo and Team:** for each module that is not yet proven or only partly proven, say so plainly (never used on a real project, or which parts never were) and that some checks may be wrong, incomplete or only doable by the human; wait for an explicit yes. **Guided:** no warning when the module is chosen; one plain line in the summary (step 8): "Some of the checks I will use are newer than others; when we reach one, I will tell you and add a check." Record the module and the date in the profile, Section 1; later, when work reaches an unproven part, say so in one line with the extra check you add. If the human declines, use the core rules only.
       - If the kind of project has no module (for example a game or a device), say so: use the core rules only, and record in the profile that no module exists and which checklists you could not apply.
    3. Accounts and data: login, personal data, ownership, sharing. If the human will share files (documents, spreadsheets, screenshots), say once that data of real people is best removed or changed before attaching it (C6).
-   4. Language and regions: UI languages now and later; **language of specs and other project documents** (default: English, whatever language the human writes in; one language per document body; C12), always shown to the human as a question or a default to approve; **language of messages and documentation versus language of identifiers**; legal regimes.
+   4. Language and regions: UI languages now and later; **language of specs and other project documents** (default: English, whatever language the human writes in; one language per document body; C12), always shown to the human as a question or a default to approve, saying that "What you are approving" stays in their language; **language of messages and documentation versus language of identifiers**; legal regimes.
    5. Technology: ask whether the human, or whoever will maintain the product, already wants a language, framework or hosting (a **chosen stack**, also a house stack a team reuses). If so, record it as decided and say only where it conflicts with the spec, `project/business.md` or a quality gate. If not, record open decisions whose criteria come from the goal, `project/business.md` and who will maintain the product; the plan researches the options.
    6. Hosting, budget, operations: anything that costs money or creates an account is named as such; recurring costs, who maintains the product after release, and how data leaves if the human changes supplier.
    7. Quality: test policy (layers, critical flows), accessibility target, security level, performance. **Without CI, define one single local command that runs all quality gates** (it is written in Section 5 once the project is scaffolded).

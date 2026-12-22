@@ -7,6 +7,18 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.11.2] — 2026-12-23 — never approve what you cannot see
+
+**Updating from 0.11.1:** paste the installation sentence of the README, then `/nf-start update` (in Grok Build it replaces the command files).
+
+From a real use in Grok Build (0.11.1): the agent asked "Do you accept this change to the task list?" twice, the second time after being asked to write the change out, and no change was visible. A defect with the same description is reported on the tool's forum: the text written before an `AskQuestion` card is not shown (https://forum.cursor.com/t/160652, last report 2026-12-03). The kit told the agent to use that card for every question, approvals included.
+
+- **Fixed** `nodfirst/adapters/cursor/`: questions and approvals as text with numbered options, never with `AskQuestion`. Not yet tried in the tool.
+- **Changed** `AGENTS.md`: a question tool that hides the text before it is not used; "Show the file" is now "Show what you ask about", and a change not yet in a file is written in the chat before asking to accept it.
+- **Changed** `nodfirst/playbooks/init.md` (0.9): when the language of specs is chosen, the agent says that the box stays in the human's language.
+- **Changed** `nodfirst/manual.md` (0.11.2): approving, language of the documents, "Something went wrong", status, what's new; the last mentions of Cursor. Also `.github/ISSUE_TEMPLATE/lesson.md` and `maintainers/tools/build_adapters.py`.
+- **Removed** repetitions in `AGENTS.md` and `init`, to pay for the additions. `AGENTS.md`, constitution and playbooks together: 19,354 words, as before.
+
 ## [0.11.1] — 2026-12-22 — see what you approve
 
 **Updating from 0.11.0:** paste the installation sentence of the README (or replace `nodfirst/` and the NodFirst block of `AGENTS.md`).

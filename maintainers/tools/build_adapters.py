@@ -31,12 +31,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "kit" / "nodfirst" / "adapters"
 
 # The question tool each tool offers, checked on 2026-12-04 (Claude Code: AskUserQuestion;
-# Cursor: AskQuestion, only with some models; VS Code Copilot: askQuestions; Codex: request_user_input,
+# VS Code Copilot: askQuestions; Codex: request_user_input,
 # by default only in Plan mode). Re-check these names when a tool changes.
+# Grok Build (formerly Cursor; key and folder names stay "cursor"): its AskQuestion card can hide the text the
+# agent wrote before it. Seen on 2026-12-23 in a real project; reported at
+# https://forum.cursor.com/t/160652 (last report 2026-12-03). Name the tool again only after checking it is fixed.
 ASK = {
     "claude":  "Ask every question with options, approvals included, with the AskUserQuestion tool.",
     "codex":   "Ask every question with options, approvals included, with the request_user_input tool when it is available (by default only in Plan mode); otherwise as AGENTS.md says.",
-    "cursor":  "Ask every question with options, approvals included, with the AskQuestion tool when it is available; otherwise as AGENTS.md says.",
+    "cursor":  "Ask every question, approvals included, as text in the chat with numbered options, as AGENTS.md says. Do not use the AskQuestion tool: Grok Build can hide the text written before it, so the human would answer without seeing what they are asked about.",
     "copilot": "Ask every question with options, approvals included, with the askQuestions tool when it is available; otherwise as AGENTS.md says.",
 }
 
@@ -67,7 +70,7 @@ def main():
         (d / "SKILL.md").write_text(
             f"---\nname: {cmd}\ndescription: NodFirst – {desc} Use only when the user explicitly invokes {cmd}.\n---\n\n"
             + body(name, "The human's input is the rest of their message.", "codex"))
-        # Cursor: .cursor/commands/<cmd>.md (plain Markdown, no front matter)
+        # Grok Build (formerly Cursor): .cursor/commands/<cmd>.md (plain Markdown, no front matter)
         d = OUT / "cursor"; d.mkdir(parents=True, exist_ok=True)
         (d / f"{cmd}.md").write_text(f"# {cmd}\n\n{desc}\n\n" + body(name, "The human's input is the rest of their message.", "cursor"))
         # GitHub Copilot: .github/prompts/<cmd>.prompt.md

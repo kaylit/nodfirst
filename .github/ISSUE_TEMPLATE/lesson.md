@@ -7,7 +7,7 @@ labels: lesson
 
 **Phase and playbook:** <!-- e.g. plan (nodfirst/playbooks/plan.md) -->
 **Working profile:** <!-- Guided / Solo / Team -->
-**Coding tool and model:** <!-- e.g. Cursor with …, Claude Code with … -->
+**Coding tool and model:** <!-- e.g. Grok Build with …, Claude Code with … -->
 **Kit version:** <!-- nodfirst/VERSION -->
 
 **What happened:**

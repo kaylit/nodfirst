@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.11.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.11.2 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -300,7 +300,7 @@ Help for one task at a time. Each guide says when you need it, what the agent do
 
 You may answer "I don't know" to any question: the agent then proposes a choice with its reason, for you to approve. The number of questions is not fixed: only what has no safe answer is asked; everything else comes as proposals you approve together.
 
-> **Your part:** Specs and other documents are written in English unless you ask for another language; the agent always shows you this choice. The five lines you approve at the top of each document are always in your language.
+> **Your part:** Specs and other documents are written in English unless you ask for another language; the agent always shows you this choice. The five lines you approve at the top of each document are always in your language, so a spec in English starts with a box in yours. To read whole documents in your language, choose it for the specs too.
 
 ## Which kind of project?
 NodFirst has **modules**: extra rules for each kind of project (websites, phone apps, AI features, automations…). The agent proposes the ones that fit, and you confirm. Most products need two. If a module has not been fully proven on real projects, the agent says so (in the Guided way of working, in one line of the summary), and tells you again when the work reaches a part that was never tried, with the extra check it adds. If you decline one, it tells you which checks you lose. See [Modules](#modules).
@@ -515,7 +515,7 @@ Every report in the chat is **at most five lines**; say "show me the details" fo
 - **Money, accounts, people's data?** Anything that costs money, needs an account or touches personal data must be named. If it is not clear, ask "What does this mean for me?"
 
 ## 4. Answer
-Questions and approvals come as choices, the suggested one first: buttons when your tool has them, otherwise a question in bold at the end of the message with one numbered option per line. The next step is offered the same way ("Move on to the plan?"): choose it, and the agent starts it; you do not need to type commands. You can always write your own answer instead.
+Questions and approvals come as choices, the suggested one first: buttons when your tool has them, otherwise a question in bold at the end of the message with one numbered option per line (answer with the number). In Grok Build they are always numbered: its question window can hide the text the agent wrote before it. The next step is offered the same way ("Move on to the plan?"): choose it, and the agent starts it; you do not need to type commands. You can always write your own answer instead.
 - **Approve** (for example "Approve the spec"). The agent adds a line with your name (from your profile) and today's date to the record of your approvals, `project/approvals.md`, and saves a copy if you use Git. **In Claude Code the tool then asks you to confirm that line:** say yes only if it is the approval you just gave. You can also write it yourself: `Approved. Anna Rossi, 2026-12-01.` Then the agent stops and offers the next step.
 - **Change something.** Say what, in your own words. Before approval the agent simply edits the draft. After approval it first proposes the change and what it affects, and waits for your yes ([Change your mind](#change-your-mind)).
 - **Explain more.** It explains in everyday words, then asks again.
@@ -1299,7 +1299,7 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Part | State |
 |---|---|
 | `/nf-start` interview and profile, `/nf-idea` (Modes A and B), `/nf-plan`, `/nf-steps`, `/nf-check`, `/nf-build` | proven on two projects before the first release, used on a third after it |
-| Working profile Solo, Git checkpoints, command files for Cursor | used on one real project |
+| Working profile Solo, Git checkpoints, command files for Grok Build (then called Cursor) | used on one real project |
 | `/nf-screens`, `/nf-review` (with its re-run rule), closing a feature after `/nf-review` | used on one real project and two trial runs (closing five times, once after a partial verification) |
 | Working profile Guided, command files for Claude Code, "What you are approving" box, `project/behaviour.md` | used three times, in trial runs by the maintainer (the last one: the habit diary, 0.8.1); not yet used by a non-technical person |
 | `/nf` with its drift warning | used twice, in trial runs |
@@ -1316,7 +1316,7 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 | Reading big files by searching, no re-reading, quiet test and install runs | new in 0.10.3, not yet used |
 | The confirmation on the approvals record in Claude Code | tried once, in a test folder, with edits accepted automatically: it asked, and a refusal wrote nothing |
 | Installing and updating with one sentence, the approvals record in a whole feature, tasks built and accepted as two states, *Try it yourself*, closing that reads only what it needs | new in 0.11, not yet used |
-| A link to the files before every approval | new in 0.11.1, not yet used |
+| A link to the files before every approval; questions as text in Grok Build | new in 0.11.1 and 0.11.2, not yet used |
 | `/nf-idea` Mode C, `/nf-clarify`, `/nf-style` | written, not yet used |
 | Module `library` | proven (on a sandbox project) |
 | Module `web` | partly proven, on two projects and two trial runs |
@@ -1354,6 +1354,12 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.11.2 — never approve what you cannot see
+- **Changes written out first.** Before asking you to accept a change, the agent writes the exact change in the chat, and why.
+- **In Grok Build, questions are text with numbered options.** Its question window can hide what the agent wrote before it, so you were asked to accept changes you could not see. In the other tools the buttons stay.
+- **The language of specs is clearer:** when you choose it, the agent says that the five lines you approve stay in your language.
+- **To update:** paste the installation sentence ([Update NodFirst](#update-nodfirst)), then accept `/nf-start update`, which replaces the commands. Features in progress continue.
 
 ## 0.11.1 — see what you approve
 - **The file is always linked.** Whenever the agent asks you to approve, accept or decide something about files, it links them first, in any tool; where the tool can show a file beside the chat, it opens it too. Before, this depended on the tool.
@@ -1550,6 +1556,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | Your tool asks you to confirm a change to `project/approvals.md` | the agent is recording an approval | say yes only if you just gave it; otherwise refuse, and ask "What are you approving, and why?" |
 | In Claude Code no confirmation appears when you approve | the rule is not active: it was just installed, or it is missing | start a new chat; if it still does not appear, "Install the NodFirst commands and rules for Claude Code" |
 | The agent asks you to approve something but shows no link to the file | it skipped a rule, or the kit is older than 0.11.1 | "Link the file you are asking me about", then decide |
+| The agent asks "Do you accept this change?" and you see no change | it did not write it, or the tool's question window hides it (known in Grok Build) | do not accept, and do not press Skip. Answer in the free field: "Not accepted. Do not use the question window: write the proposal as a normal message, with numbered options, and stop." |
 | The agent starts building before you approved | it broke the approval rule | "Stop. Nothing proceeds without my approval. Undo what you did after <file> and wait." With Git: "Bring the project back to the last approved copy." |
 | The agent runs several tasks in a row (Guided), or edits an approved document before you agreed | it broke the stop rule or the change-request rule | "Stop. One task at a time", or "Bring back the approved version and propose a change request first." Note it in `project/lessons.md` |
 | The agent adds something you did not ask for | it filled a gap on its own | "Remove it and explain why you added it." Note it in `project/lessons.md` |

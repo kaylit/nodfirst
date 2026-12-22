@@ -2,6 +2,12 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.11.2
+- **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and **in Grok Build (formerly Cursor) the command files** in `.cursor/commands/`. The command files of the other tools did not change; nothing changes in `project/`.
+- **Grok Build:** ask every question as text with numbered options, this update included; never with `AskQuestion`, whose window can hide the text written before it.
+- **`AGENTS.md`, "Show what you ask about"** (was "Show the file"): a change not yet in a file is written in the chat, exact text and reason, before asking to accept it.
+- **Work in progress:** a change request waiting for an answer is shown again in full before asking. In Grok Build, offer once to show the changes accepted earlier, which the human may not have seen.
+
 ## 0.11.1
 - **Replace:** `nodfirst/` and the NodFirst block of `AGENTS.md` (the new rule is there). No change to the command files, to `project/` or to the profile.
 - **`AGENTS.md`, "Show the file":** before asking the human to approve, accept or decide something about files, link each one in the chat; open it too if the tool can show it beside the chat. "Git follows the profile" is now only in the constitution (Section 4).
