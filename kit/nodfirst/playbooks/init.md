@@ -1,6 +1,6 @@
 # Playbook: Init (new project)
 
-**Version:** 0.7 (proven on two projects, used on three more; 0.7 changes not yet proven)
+**Version:** 0.8 (proven on two projects, used on three more; 0.7 and 0.8 changes not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
 **Output:** `project/profile.md` filled in, `project/approvals.md`, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
@@ -9,7 +9,7 @@
 `AGENTS.md`, `nodfirst/constitution.md`, `nodfirst/VERSION`, `nodfirst/CHANGES.md` (for an update), `project/profile.md`, `nodfirst/modules/README.md` and the modules it lists, `nodfirst/adapters/README.md`, and the list of files in the repository.
 
 ## What this playbook does not do
-- It does not change the constitution. If a rule does not fit, record an **exception** in the profile (Section 10) with the reason and ask for explicit approval.
+- It does not change the constitution or anything else in `nodfirst/`. If a rule does not fit, record an **exception** in the profile (Section 10) with the reason and ask for explicit approval.
 - It does not choose technology for the human. It proposes options with pros and cons; the human decides. Undecided choices go to "Open decisions".
 - It does not write feature specs, code or scaffolding. Scaffolding is a task inside the first feature's plan.
 
@@ -69,6 +69,3 @@ Use when the `nodfirst/` folder was replaced with a newer version, by the human 
    **Kit files outside `nodfirst/`** change only when `CHANGES.md` says so. In `AGENTS.md` NodFirst owns only the block between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->`: never touch the rest.
 4. List any playbook or rule that changed in a way that affects work in progress (a feature between phases). Do not change existing specs, plans or tasks.
 5. Stop for approval; then update the kit version in the profile header.
-
-## Do not
-- Edit the constitution or anything in `nodfirst/`, pick the stack for the human, create specs, plans, tasks or code, or continue past step 8 without approval.

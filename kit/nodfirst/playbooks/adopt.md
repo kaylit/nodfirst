@@ -1,6 +1,6 @@
 # Playbook: Adopt (existing project)
 
-**Version:** 0.5 (used once, on a live product with three repositories; 0.5 changes not yet proven)
+**Version:** 0.6 (used once, on a live product with three repositories; 0.5 and 0.6 changes not yet proven)
 **Purpose:** bring NodFirst into a project that already has code: write the project profile from what exists, describe today's behaviour as a starting spec, and list the risks, so that new features follow the normal cycle.
 **Prompt:** `/nf-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
 **Output:** `project/profile.md`, `project/approvals.md`, `specs/000-current-behaviour/spec.md` (status `Draft`), `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, command files for the human's tool. **No change to the existing code.**
@@ -30,4 +30,3 @@ Follow `nodfirst/constitution.md`, especially C1, C2, C3 and C13. Until the work
 ## Do not
 - Change, format, upgrade or "clean up" existing code, dependencies or configuration.
 - Describe behaviour you did not see in the code, tests or documentation.
-- Read or print the value of a secret.

@@ -1,12 +1,12 @@
 # Playbook: Implement
 
-**Version:** 0.9 (used on six features; 0.8 and 0.9 changes not yet proven)
+**Version:** 0.10 (used on six features; changes since 0.8 not yet proven)
 **Purpose:** carry out one task of an approved task list: tests first, minimal code, quality gates, honest report.
 **Prompt:** `/nf-build` (or mention `nodfirst/playbooks/implement.md`) (next task) or add `T5` (a named task).
 **Output:** the code and tests of the task, and its task list updated (`tasks.md`, Part 2 of `feature.md`, or the steps of `sketch.md`).
 
 ## Context to read
-Always in this order, so the tool can reuse what it already read: `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`); then, of the active feature, **only what the task needs**: the task and the header of its task list, the requirements and criteria in its "Covers" line, the plan sections and design screens it cites or that hold its files, and whatever those cite in turn. Read the whole spec, plan and tasks only for the last task, or when the task is unclear; for anything outside the cited parts (a dependency, a possible conflict), read the relevant section before deciding.
+Always in this order, so the tool can reuse what it already read: `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`; skip their "Checklists", "Typical open decisions" and "Sources": the tasks already carry them); then, of the active feature, **only what the task needs**: the task and the header of its task list, the requirements and criteria in its "Covers" line, the plan sections and design screens it cites or that hold its files, and whatever those cite in turn. Read the whole spec, plan and tasks only for the last task, or when the task is unclear; for anything outside the cited parts (a dependency, a possible conflict), read the relevant section before deciding.
 
 ## Preconditions
 - Spec, plan and tasks are `Approved` (small: both parts of `feature.md`; sketch: `sketch.md`), and `analysis.md` exists, has no Critical or High left (or the human accepted them), and is newer than the last change to them, apart from changes it re-checked and development-tool versions recorded as constitution Section 4 allows. If not, say in one line what is missing and offer the check as a choice. A light fix and a sketch have no analysis.
@@ -34,11 +34,4 @@ The report of the last task is **incomplete** without all four items:
 3. A search for `TBD` in the docs and `project/profile.md`, with the result.
 4. A list of files that do not belong to the project (leftovers, notes of other projects, editor files).
 
-Then suggest the next step: run `/nf-review` **in a new chat**, ideally with another model or agent (C14). A sketch has no verification: a step only the human can do (importing, trying) stays `[!]` with its checklist; when the human reports, mark it `[x]` and write "Result" from their words (what was seen, who, date; confirmed, rejected or to revise). It may grow with `/nf-idea` (Mode D). The feature is finished only when the human closes it after the verification (`verify`, "Closing the feature").
-
-## Safety
-- Never run destructive commands (data deletion, force push, dropping tables, mass file removal) without explicit approval.
-- Do not touch files outside the task's scope.
-
-## Extra instructions
-<!-- Write below this line when you use the playbook. -->
+Then suggest the next step: run `/nf-review` **in a new chat**, ideally with another model or agent (C14). A sketch has no verification: a step only the human can do (importing, trying) stays `[!]` with its checklist; when the human reports, mark it `[x]` and write "Result" from their words (what was seen, who, date; confirmed, rejected or to revise). It may grow with `/nf-idea` (Mode D). The feature is finished only when the human closes it after the verification (`close`).

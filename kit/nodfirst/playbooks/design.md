@@ -2,7 +2,7 @@
 
 **Version:** 0.5 (used on two features, not yet with images; 0.5 change not yet proven)
 **Purpose:** for a feature with a user interface, describe what users see and do: flows, screens, states, components, copy, and accessibility. The human may provide a written description, images, links to design tools (for example Figma), or any mix.
-**Prompt:** `/nf-screens` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links. Extra instructions below.
+**Prompt:** `/nf-screens` (or mention `nodfirst/playbooks/design.md`) and, below it, the screens to cover and any files or links.
 **Output:** `specs/NNN-feature-name/design.md`, status `Draft`. Reference images and exports go in `specs/NNN-feature-name/design/`.
 
 ## Context to read
@@ -47,18 +47,4 @@ You are describing the interface, not building it. Follow `nodfirst/constitution
 
 ## Do not
 - Choose libraries or frameworks, or write code.
-- Add or change design-system tokens or components. Propose them.
-- Mark the design as `Approved`.
 - Redraw or "improve" an authoritative design on your own.
-
-## Example
-Prompt:
-```
-/nf-screens
-Screens: sign-in, registration, "something went wrong".
-Files: design/signin.png (authoritative), Figma link for the registration frames (inspiration, colours only).
-```
-Agent: "I cannot open the Figma link from here. Please export the frames as images, or paste the colour and font values. For signin.png I read: logo at the top, two fields (email, password), a primary button 'Sign in', a link 'Forgot password?' (not in the spec: recovery is out of scope). Do I read this correctly?"
-
-## Extra instructions
-<!-- Write below this line when you use the playbook. -->

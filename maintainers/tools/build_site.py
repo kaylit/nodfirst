@@ -9,7 +9,7 @@ Standard library only. The site is built from the repository's own files, so it 
   examples/            -> Examples
   CHANGELOG.md, ROADMAP.md, CONTRIBUTING.md -> project pages
 Static files (configuration, colours, includes) live in site/.
-Exit code 1 if a generated page links to a site page that does not exist.
+Exit code 1 if a generated page links to a site page that does not exist, or if a file names another version.
 """
 import pathlib
 import re
@@ -41,6 +41,9 @@ LABELS = {
     "fix": "Fix: small changes",
     "next": "Next: where are we?",
 }
+
+# Playbook files without a command of their own -> the manual page that explains them.
+PARTS = {"close": "check-and-close-a-feature", "specify-modes": "say-what-you-want"}
 
 # Menu titles that would clash with other pages of the site.
 MANUAL_TITLES = {"Modules": "Modules explained"}
@@ -188,6 +191,7 @@ def plan_urls():
         "kit/nodfirst/adapters/README.md": "/reference/command-files/",
         "kit/project/profile.md": "/reference/templates/profile/",
         "kit/project/business.md": "/reference/templates/business/",
+        "kit/project/approvals.md": "/reference/templates/approvals/",
         "examples": "/examples/",
         "examples/README.md": "/examples/",
         "examples/shortz": "/examples/shortz/",
@@ -356,6 +360,13 @@ def reference():
                  f"Without commands, tell your agent: follow `nodfirst/playbooks/{name}.md`.\n")
         write_page(f"/reference/playbooks/{name}/", rewrite_links(first + intro + rest, src),
                    title=LABELS[name], parent="Playbooks", grand_parent="Reference", nav_order=i)
+    # Files a playbook sends the agent to (no command of their own).
+    extra = [p.stem for p in sorted((ROOT / "kit/nodfirst/playbooks").glob("*.md")) if p.stem not in COMMANDS]
+    for i, name in enumerate(extra, len(COMMANDS) + 1):
+        src = f"kit/nodfirst/playbooks/{name}.md"
+        first, _, rest = read(src).partition("\n")
+        write_page(f"/reference/playbooks/{name}/", rewrite_links(first + "\n\n" + for_agents(PARTS[name]) + "\n" + rest, src),
+                   title=first.replace("# Playbook: ", ""), parent="Playbooks", grand_parent="Reference", nav_order=i)
 
     write_page("/reference/modules/", rewrite_links(read("kit/nodfirst/modules/README.md"), "kit/nodfirst/modules/README.md"),
                title="Modules", parent="Reference", nav_order=3, has_children=True)
@@ -371,7 +382,7 @@ def reference():
     write_page("/reference/templates/",
                "# Templates\n\nThe empty forms agents fill in. They are shown as plain text, so you can see the guidance comments the agent reads.\n",
                title="Templates", parent="Reference", nav_order=4, has_children=True)
-    templates = [("kit/project/profile.md", "profile", "Project profile"), ("kit/project/business.md", "business", "Business and risks")] + [
+    templates = [("kit/project/profile.md", "profile", "Project profile"), ("kit/project/business.md", "business", "Business and risks"), ("kit/project/approvals.md", "approvals", "Approvals")] + [
         (f"kit/nodfirst/templates/{p.name}", p.stem, p.stem.replace("-template", "").capitalize() + " template")
         for p in sorted((ROOT / "kit/nodfirst/templates").glob("*.md"))
     ]
@@ -455,6 +466,22 @@ def check_links():
     return not bad
 
 
+def check_versions():
+    """The version must be the same everywhere a person or an installing agent reads it."""
+    v = read("kit/nodfirst/VERSION").strip()
+    expected = {
+        "README.md": [f"badge/version-{v}-", f"Version **{v}**"],
+        "INSTALL.md": [f"version **{v}**", f"`v{v}`", f"tags/v{v}.zip", f"says {v};"],
+        "kit/nodfirst/manual.md": [f"**Version:** {v} ", f"\n## {v} "],
+        "kit/nodfirst/CHANGES.md": [f"\n## {v}\n"],
+        "CHANGELOG.md": [f"\n## [{v}]"],
+    }
+    bad = [(f, s) for f, texts in expected.items() for s in texts if s not in read(f)]
+    for f, s in bad:
+        print(f"VERSION: {f} does not contain {s.strip()!r}")
+    return not bad
+
+
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "site", OUT)
@@ -464,7 +491,7 @@ def main():
         shutil.copy(f, images / f.name)
     plan_urls()
     home(); manual(); reference(); examples(); compare(); project_pages()
-    ok = check_links()
+    ok = check_links() & check_versions()
     print(f"{len(PAGES)} pages written to {OUT.relative_to(ROOT)}")
     sys.exit(0 if ok else 1)
 

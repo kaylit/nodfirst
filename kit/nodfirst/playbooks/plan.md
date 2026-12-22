@@ -2,7 +2,7 @@
 
 **Version:** 0.7 (used on six projects; 0.7 changes not yet proven)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
-**Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one). Extra instructions go below.
+**Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/plan.md`, status `Draft`; for a small feature, Part 2 of `feature.md` (plan and steps together, one approval).
 
 ## Context to read
@@ -59,13 +59,7 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
 Write Part 2 of `feature.md` instead of `plan.md` and `tasks.md`: the choices, data, tests and steps, following this playbook and `tasks` in short form, within the template's word limit. Same preconditions, decisions and stop; one approval. Part 1 is not changed: a gap in it is a change request.
 
 ## Checklist for every project (core)
-State where state lives; how failures surface to callers; what is logged; what the tests run against; tools and versions. Project-kind checklists (security mechanisms for web, text parsing and public APIs for libraries, and so on) are in the modules listed in the profile.
+State where state lives; how failures surface to callers; what is logged; what the tests run against; tools and versions.
 
 ## Revising an existing plan
 Edit in place, keep a change log at the end, re-run the checks of step 5, and show two lists (changes and interpretations). **Parts the change request does not mention stay identical** (no "..." in tables); compare with the previous version before showing it. **When the spec changed, update every plan sentence that quotes a changed requirement or criterion** (test strategy, security table, interfaces) in the same round, or list it as an open change request.
-
-## Do not
-- Choose technology without the human's decision, invent versions, limits or prices, edit the spec, create tasks or code, or mark the plan `Approved`.
-
-## Extra instructions
-<!-- Write below this line when you use the playbook. -->

@@ -1,6 +1,6 @@
 # Playbook: Next (where are we, what now?)
 
-**Version:** 0.7 (drift warning used twice; light-track states and 0.6-0.7 changes not yet proven)
+**Version:** 0.8 (drift warning used twice; light-track states and changes since 0.6 not yet proven)
 **Purpose:** read the project files and tell the human, in a few lines, where the project stands and what to do next. Safe to run at any time.
 **Prompt:** `/nf` (or mention `nodfirst/playbooks/next.md`), or simply ask "where are we?".
 **Output:** a short answer in the chat. **No file changes.**
@@ -10,7 +10,7 @@
 
 ## Instructions for the agent
 
-Follow the working profile's language (constitution, Section 2). Read only; change nothing.
+Follow the working profile's language (constitution, Section 2). Read only: change, start and approve nothing.
 
 1. **Set-up.** If `project/profile.md` is still the empty skeleton: the next step is `/nf-start` (new project) or `/nf-adopt` (existing code); say which one fits. If it is filled in but not `Approved`: the human reviews and approves the profile. In both cases, answer (step 5) and stop.
 2. **Find the active feature** (profile, Section 0). If none is set, list the features in `specs/` with their state, and the first idea in `project/roadmap.md`.
@@ -42,6 +42,3 @@ Follow the working profile's language (constitution, Section 2). Read only; chan
    - **Warnings**, if any.
 
 6. **Stop.**
-
-## Do not
-- Change any file, start the next phase, or approve anything.

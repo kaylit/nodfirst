@@ -2,7 +2,7 @@
 
 **Version:** 0.1 (not yet proven)
 **Purpose:** create or revise `project/design-system.md`: the visual and interaction rules every feature must follow (tokens, components, states, responsive behaviour), for a web, mobile or desktop UI. The human may describe the direction in words, provide brand material, images, a design-tool file (for example Figma), or any mix.
-**Prompt:** `/nf-style` (or mention `nodfirst/playbooks/design-system.md`) and, below it, the direction and any files or links. Extra instructions below.
+**Prompt:** `/nf-style` (or mention `nodfirst/playbooks/design-system.md`) and, below it, the direction and any files or links.
 **Output:** `project/design-system.md`, status `Draft`.
 
 ## Context to read
@@ -40,17 +40,3 @@ Follow `nodfirst/constitution.md`, especially C3, C7, C8 and Section 7 of the pr
 ## Do not
 - Choose the UI library or toolkit.
 - Invent brand identity without the human's input.
-- Mark the design system as `Approved`.
-- Change a given value without telling the human.
-
-## Example
-Prompt:
-```
-/nf-style
-Direction: calm and clear, airy, light and dark. Brand colour #2F5D8A from our logo (authoritative).
-Material: brand/logo.png, Figma link (inspiration for shapes only).
-```
-Agent: "I cannot open the Figma link: please export the main screen as an image. The brand colour on white has contrast 6.7:1 (passes AA for text). On the dark background it would need a lighter variant: I propose #7FA9D6 (7.9:1), marked 'proposed'. Do you accept?"
-
-## Extra instructions / visual direction
-<!-- Write below this line when you use the playbook. -->

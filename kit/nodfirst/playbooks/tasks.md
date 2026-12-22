@@ -13,7 +13,7 @@ The spec and the plan are `Approved`, with no open questions. If not, stop and s
 
 ## Instructions for the agent
 
-You are planning the work, not doing it. Follow `nodfirst/constitution.md`, especially C1, C4, C5, C8 and C9.
+You are planning the work, not doing it: no code, no commands, nothing the plan does not contain. Follow `nodfirst/constitution.md`, especially C1, C4, C5, C8 and C9.
 
 1. **Derive tasks** from the plan, in dependency order, applying the "Tasks" checklist of every active module:
    - **Phase 1: setup and foundation.** Scaffolding and configuration; the runtimes and tools the plan lists, each checked; the environment; **a smoke test that proves the test runner before any task needs it**; the **single quality-gate command**, including the check that tests carry criterion IDs (C4), and Section 5 (Commands) of `project/profile.md`; CI if the project has one; migrations and how they run in production; shared helpers. **Keep it minimal:** with a small stack, one set-up task. It lists the tools' default settings that weaken a gate (for example a type checker not in strict mode) for the human to decide, and ignores operating-system and editor files.
@@ -41,9 +41,3 @@ You are planning the work, not doing it. Follow `nodfirst/constitution.md`, espe
 
 ## Revising existing tasks
 Apply only the requested changes, keep untouched tasks identical, update dependencies and totals, re-check traceability (also when the spec's criteria changed, so test names and covers match the current text), and show two lists (changes and interpretations).
-
-## Do not
-- Write code or run commands, add behaviour, libraries or decisions the plan does not contain, or mark the tasks `Approved`.
-
-## Extra instructions
-<!-- Write below this line when you use the playbook. -->

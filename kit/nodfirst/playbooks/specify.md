@@ -1,6 +1,6 @@
 # Playbook: Specify
 
-**Version:** 0.7 (Modes A and B used; Modes C and D, the sizes and reading the code of an adopted product not yet proven)
+**Version:** 0.8 (Modes A and B used; Modes C and D, the sizes and reading the code of an adopted product not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nf-idea` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
 **Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.
@@ -40,37 +40,8 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
    - **No `[NEEDS CLARIFICATION]` marker remains in a spec proposed for approval:** resolve it, or turn it into an explicit deferral to the plan with the reason.
 8. **Stop.** Show "What you are approving" first; then goal, number of requirements and criteria, open questions, assumptions, decisions you took on the human's behalf. Do not start any other phase (C2).
 
-### Mode B: revise an existing spec
-
-1. Read the spec (small: Part 1 of `feature.md`, with `feature-template.md`) and the change requests. Edit only the spec.
-2. **IDs are stable:** never renumber or reuse. A removed requirement stays in the table as `Withdrawn` with the reason and where it moved. New items get the next free ID.
-3. Resolved open questions: remove the marker, apply the decision, delete the entry from "Open questions".
-4. **Parts the change request does not mention stay identical** (no compaction of tables).
-5. After a change to a rule or form, **re-read every criterion and edge case that mentions the same token.**
-6. Re-run the checks of Mode A step 7. Update "Last updated". Set the status to `Draft`.
-7. **Stop.** Show three lists:
-   - **Changes:** what changed, with IDs added, changed or withdrawn.
-   - **Interpretations:** every ambiguity in the change request, the reading you chose and the alternative. Never resolve an ambiguity silently.
-   - **Downstream impact:** the other specs, plan sections and tasks that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
-
-### Mode C: adopt material the human wrote or collected
-
-For a spec, document, notes, brief, screenshots, mockups or links (for example Figma) the human already has.
-
-1. **List what you received** (each file or link, with what it appears to contain). Links you cannot open: say so and ask for an export (image, PDF or text); never guess their content. Personal data of real people in the material: C6. Before the human attaches anything, say once that removing or changing such data first is safest.
-2. **Keep the human's words;** do not rewrite meaning. Map each statement to the template (story, requirement, criterion, out of scope, open question) and show the **mapping list**: source sentence → place in the spec. What does not fit goes to "Open questions".
-3. **Images and mockups are evidence of behaviour only when they show it.** Write down what you *read* from each (screens, actions, texts, states) for the human to confirm. A screen does not prove a rule (a limit, a permission, a lifetime): such rules become open questions. Visual style goes to the design phase.
-4. **Conflicts are reported, never resolved silently:** between two documents, between text and image, or between the material and the constitution. Order of authority when the human has not said otherwise: the human's explicit statement in this conversation > written spec text > images and mockups > inferred intent.
-5. Then continue as in Mode A from step 4 (mark unknowns, look for what is missing, keep it technology-free, check, stop). Add to "Stop": the mapping list, the reading of each image, and the conflicts found.
-
-### Mode D: grow a sketch into a product
-
-1. Read `sketch.md`, its result and the code it produced.
-2. The hypothesis and the result become the goal. **Each shortcut becomes a criterion**, or an out-of-scope item the human accepts; none is dropped silently. Behaviour the code has but the sketch never named is listed for the human to keep or drop.
-3. Propose a size (small or standard), then continue as in Mode A from step 3. The new spec cites the sketch; the sketch file stays as history.
+### Modes B, C and D
+Revising an existing spec (B), material the human wrote or collected (C), or growing a sketch (D): follow that mode in `nodfirst/playbooks/specify-modes.md`.
 
 ## Do not
 - Invent features "that would be nice", copy technical choices from the profile, or mark the spec `Clarified` or `Approved` by yourself.
-
-## Feature idea or change requests
-<!-- Write below this line when you use the playbook. -->
