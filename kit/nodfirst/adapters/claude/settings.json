@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/project/approvals.md)",
+      "Bash(git push *)"
+    ]
+  }
+}

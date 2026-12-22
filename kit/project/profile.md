@@ -2,7 +2,7 @@
 
 > Owned by this project. Written by `init` (new project) or `adopt` (existing code). Kit updates never replace this file.
 > Section 0 is updated by the playbooks as work moves on; changing it does not undo the approval of the profile.
-> Status: Draft | Approved · Approved by: · Date:
+> Status: Draft | Approved (who and when: `project/approvals.md`)
 > Written with NodFirst kit version: <!-- copied from nodfirst/VERSION by init or adopt -->
 
 <!--

@@ -26,7 +26,7 @@ Rules:
 <!-- Write it last (C12, C13): at most five lines, everyday words, the language of the conversation: what changes for users, what was decided on their behalf, what is left out, risks. Guided: technical choices only by their effect. -->
 
 ## Legend
-- `[ ]` to do · `[~]` in progress · `[x]` done · `[!]` blocked (add a note)
+- `[ ]` to do · `[~]` in progress · `[?]` built, waiting for the human's yes · `[x]` accepted · `[!]` blocked (add a note)
 - `[P]` can run in parallel with the previous task (no shared files or dependencies)
 - **Requires human action:** work outside the repository (consoles, accounts, secrets, keys); listed under the task
 
@@ -63,7 +63,3 @@ Rules:
 
 ## Interpretations
 <!-- Every reading of an ambiguous instruction. -->
-
-## Approval
-- Approved by: 
-- Date: 

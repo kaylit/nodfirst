@@ -10,7 +10,7 @@
 
 ## Preconditions
 - **Light fix** (`Track: Light` in the spec): there is no `tasks.md`. The change is the commit or commits of the fix (`fix NNN done`, in every repository the profile lists); verify against the light spec, the specs and plan decisions it changes, and that diff. This is not a partial verification.
-- **Full track:** all tasks of the feature are `[x]`. If not, say which are open and ask whether to verify what exists (a partial verification says so in its header).
+- **Full track:** all tasks of the feature are `[x]` (one still `[?]`: ask the human to accept it first). If not, say which are open and ask whether to verify what exists (a partial verification says so in its header).
 - **Independence:** if this chat also wrote code for the feature, say so and recommend a new chat; continue only if the human insists, and write it in the header.
 
 ## Instructions for the agent
@@ -54,6 +54,7 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
 The human decides, never you (C2): **fix** (findings become tasks or change requests, then `verify` again) or **close**, with `/nf-review close …` or in words ("close feature 001, accept F3 and F7"). Even a `verified` feature is finished only when the human closes it. Closing needs no new chat: it records a decision and checks nothing. Then:
 1. **Open tasks.** If tasks of the feature are not done, list them and ask whether they become a follow-up, a later feature, or are dropped. **Every Critical or High finding left, and every check open now under Needs a human, is named by the human as accepted** (or, for a Needs-a-human item, reported as done), each with a reason and a follow-up (a roadmap item, a later feature, or "none"). Ask for whatever is missing. Anything the human does not name stays open, and the feature is not closed. Checks *at release* are recorded with the follow-up "at publishing" unless the human says otherwise. Before recording an accepted Critical or security finding, say in one sentence what it means for the people who use the product (Guided profile: in everyday words).
 2. **Record the decision,** changing nothing else:
+   - `project/approvals.md`: one line, `<NNN> feature` (or `fix`), decision `closed`, the accepted findings in the note;
    - `verification.md`: a final section **Closure** with closed by, date (as the human gives them), the verdict at closure (unchanged), and a table finding or check → reason → follow-up (for a feature with nothing left: "Nothing left open");
    - `project/behaviour.md`: add, change or remove the lines of the requirements this feature or fix changed (one line each, ID first, under its area; withdrawn ones disappear). With tasks still open, write only the requirements whose tasks are done, and say in the area heading what is open;
    - `project/profile.md`, Section 0: `Active feature: none`, if it names this feature;

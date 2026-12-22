@@ -4,7 +4,7 @@
 Run from the repository root:  python3 maintainers/tools/build_adapters.py
 Standard library only. Re-run after adding, renaming or describing a playbook.
 """
-import pathlib, shutil
+import json, pathlib, shutil
 
 COMMANDS = {
     "init":          ("Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands.", "a few lines about the project, or 'update'"),
@@ -40,6 +40,10 @@ ASK = {
     "copilot": "Ask every question with options, approvals included, with the askQuestions tool when it is available; otherwise as AGENTS.md says.",
 }
 
+# Permission rules for Claude Code, merged into the project's .claude/settings.json (adapters/README.md):
+# the tool itself asks the human before the approvals record changes and before a push (docs checked on 2026-12-22).
+CLAUDE_SETTINGS = {"permissions": {"ask": ["Edit(/project/approvals.md)", "Bash(git push *)"]}}
+
 def body(name, args_line, tool):
     return (f"Follow `nodfirst/playbooks/{name}.md` exactly, from its \"Context to read\" to its \"Stop\".\n"
             f"Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.\n"
@@ -71,6 +75,7 @@ def main():
         (d / f"{cmd}.prompt.md").write_text(
             f"---\ndescription: NodFirst – {desc}\nagent: agent\n---\n\n"
             + body(name, "The human's input is the rest of their message.", "copilot"))
+    (OUT / "claude" / "settings.json").write_text(json.dumps(CLAUDE_SETTINGS, indent=2) + "\n")
     print(f"{len(COMMANDS)} commands written to {OUT.relative_to(ROOT)}")
 
 if __name__ == "__main__":

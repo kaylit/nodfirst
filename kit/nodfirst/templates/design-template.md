@@ -65,7 +65,3 @@ Rules:
 ## 7. Conflicts, gaps and open questions
 <!-- Conflicts between sources or with the spec; spec items shown nowhere; states no source shows; questions. -->
 - [ ] 
-
-## 8. Approval
-- Approved by: 
-- Date: 

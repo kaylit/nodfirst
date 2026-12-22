@@ -3,7 +3,7 @@
 **Version:** 0.7 (proven on two projects, used on three more; 0.7 changes not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
-**Output:** `project/profile.md` filled in, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
+**Output:** `project/profile.md` filled in, `project/approvals.md`, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
 
 ## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `nodfirst/VERSION`, `nodfirst/CHANGES.md` (for an update), `project/profile.md`, `nodfirst/modules/README.md` and the modules it lists, `nodfirst/adapters/README.md`, and the list of files in the repository.
@@ -31,7 +31,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 4. **Git.** Check whether the folder is a git repository (run `git rev-parse --is-inside-work-tree`) and whether `git` is installed.
    - **Guided:** explain in two sentences: "Git keeps a saved copy of every approved step, so we can always go back. I would save one after each of your approvals and never send anything online unless you ask." Ask before running `git init`. If git is missing, give plain install steps, or continue without and recommend a backup copy of the folder before every phase.
    - **Solo:** ask whether checkpoint commits are wanted.
-   - **Team:** git is required; ask the branch naming and the review rule.
+   - **Team:** git is required; ask the branch naming and the review rule. Add `project/approvals.md merge=union` to `.gitattributes`, so approvals given on two branches merge.
    Record the answer in the profile, Sections 0 and 2.
 5. **Interview the human.** One question at a time (Solo and Team: up to three per message), each with your proposed default and a short reason. Skip what the description already answers. Cover these topics in order:
    1. Product and people: who uses it and who else it affects, v1 scope, out of scope, future plans.
@@ -52,12 +52,11 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 8. **Show a summary and stop for approval** (C2): first, in at most five lines, **what you may have taken for granted** (the business risks the human did not name); then working profile, Git, decisions, assumptions, open decisions, exceptions, machine check, residue decisions, and the **modules not yet proven** (Guided: the one plain line of step 5.2).
 9. **After approval, create the supporting files:**
    - `project/roadmap.md`: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), prerequisites first, then the riskiest; **Follow-ups** (empty at first; one line each, `- <what> – from <source>`); **Open decisions** (ID and when, from the profile, Section 11). Under one page. When the whole first version fits one screen and a few rules, propose one feature; split only into parts a person could use on their own, and say that each feature is a full round of approvals.
-   - `project/business.md`: record the approval in its header.
    - `project/lessons.md`: keep the empty log unless the human chose to keep entries.
    - `project/behaviour.md`: keep the empty skeleton; it fills as features close.
    - `specs/` and `docs/decisions/` with `.gitkeep`.
    - **Commands for the human's tool.** Ask which coding tool the human uses (Claude Code, Cursor, GitHub Copilot, Codex, other). Follow `nodfirst/adapters/README.md` to copy the matching command files. For another tool, say that the playbooks work by mentioning their file, and show one example.
-   - Record the approval in the profile header (Status `Approved`, name, date as the human gave them).
+   - Record the approval (C2): one line, `set-up (profile, business page)`, and `Status` in both headers.
    - With git checkpoints: commit the kit (`AGENTS.md`, `CLAUDE.md`, `nodfirst/`), the command files, `project/` and the new folders, with the message `nodfirst: project set up` (constitution, Section 4).
 10. **Verify and report:** `project/business.md` has the goal and either sourced, dated risks within one page or the postponement line; the profile does not repeat the constitution; every "DECIDE" is in Open decisions; gates are checkable; Section 0 says `Active feature: none yet`; Commands are TBD; no names or terms of another project; nothing outside the listed files changed.
 11. **Stop.** Offer the next step as a choice: writing the first feature from the roadmap (`/nf-idea`).

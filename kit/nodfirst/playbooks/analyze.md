@@ -6,7 +6,7 @@
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), and for the active feature: `spec.md`, `plan.md`, `tasks.md` and `design.md` if it exists (small: `feature.md`), and the previous `analysis.md` if it exists. A sketch has no analysis.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/approvals.md`, the modules it lists (`nodfirst/modules/`), and for the active feature: `spec.md`, `plan.md`, `tasks.md` and `design.md` if it exists (small: `feature.md`), and the previous `analysis.md` if it exists. A sketch has no analysis.
 
 ## Preconditions
 The spec, plan and tasks exist (small: both parts of `feature.md`).
@@ -18,7 +18,7 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
 
 1. **Read** every file completely.
    **Re-check after fixes.** When the only changes since the last run are fixes the human accepted as that run proposed them, check just those changes and every sentence that quotes what they changed; add to the header `Re-check <date>: fixes applied <IDs>; new findings: <IDs or none>`, then give the verdict (step 7) and stop.
-2. **Report approval status separately, never as a finding:** for spec, plan and tasks give Status, who approved, date, and whether the file was **modified after its approval stamp** (compare content with the other files' change logs and dates), except changes recorded in a change log as a lighter case (constitution, Section 4). Open questions and open change requests go here too.
+2. **Report approval status separately, never as a finding:** for spec, plan and tasks give Status, who approved and when (`project/approvals.md`, or the document's header before kit 0.11.0; `Approved` with neither is reported first), and whether the file was **modified after its approval** (compare content with the other files' change logs and dates), except changes recorded in a change log as a lighter case (constitution, Section 4). Open questions and open change requests go here too.
 3. **Build the traceability matrix** (small feature: no matrix; the findings say what is missing): each active requirement → the acceptance criteria that **prove** it → plan section and test level → tasks → the test the plan or task names, if any. Withdrawn items are listed apart. Add a second table: each criterion → task → test, with "does the test really verify it?".
 4. **Run all these checks to the end,** even after a Critical, and record each problem as a finding: one run reports everything, of every severity.
    - **Proof:** every MUST requirement has at least one criterion that would **fail if the requirement were removed**. A criterion that lists the requirement in "Covers" but does not observe it is not proof.
@@ -33,7 +33,7 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
 5. **Severity:**
    - **Critical:** a behaviour that is **not specified or not tested**; a contradiction between spec, plan and tasks that would make two correct implementations differ; a constitution violation; a security item with no mechanism.
    - **High:** a requirement with no proving criterion (the behaviour is tested only by chance or only in tasks); a criterion with no test; a task with no source; an unverified decision stated as fact; an unjustified dependency.
-   - **Medium:** stale or inconsistent text between documents while the behaviour is still specified and tested; ambiguity; tasks too large, or too many for the feature (tasks playbook, size check); a document body in the wrong language; stale approval stamp (except changes recorded in a change log as a lighter case (constitution, Section 4)).
+   - **Medium:** stale or inconsistent text between documents while the behaviour is still specified and tested; ambiguity; tasks too large, or too many for the feature (tasks playbook, size check); a document body in the wrong language; a file changed after its approval (except changes recorded in a change log as a lighter case (constitution, Section 4)).
    - **Low:** wording, order, duplication, cosmetic.
 6. **For every finding** give: ID, severity, where (file and item), what is wrong, the smallest fix and the file that must change (a spec fix is a change request).
 7. **Verdict:** `ready to implement` only with no Critical and no High (a High the human has accepted is listed with that decision). Otherwise `not ready`, with the minimal path. Medium findings do not block: they are listed for the human to fix or accept. Low findings never block and need no change request: they wait for the next revision.

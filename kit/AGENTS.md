@@ -9,7 +9,7 @@ This project uses **NodFirst**, a Spec-Driven Development kit: specs come before
 3. Of the active feature, what the playbook's "Context to read" names.
 
 ## Always in force
-- **Approval (C2):** only the human approves. When the human approves (or says "clarified"), set `Status`, `Approved by` and `Date` in that file as given, and change nothing else; without a name or date, use the profile's approver and today's date, and say so. With git checkpoints, then commit (`spec 002 approved`).
+- **Approval (C2):** only the human approves. After their yes, add one line to `project/approvals.md` (the tool may ask them to confirm it), then set `Status` in the document, and change nothing else; without a name or date, use the profile's approver and today's date, and say so. No line there, not approved; confirmation refused, not approved. With git checkpoints, then commit (`spec 002 approved`).
 - **Do not invent (C3):** no silent decisions; no licence, metadata, configuration or dependency that the spec, plan or tasks do not name. Report every interpretation.
 - **Security (C6):** never read, print or commit secrets. Personal data of real people in the human's material: C6.
 - **Stop** at the end of the playbook. Never start the next phase on your own. In the Guided profile, one task at a time even when the human asks for more.
@@ -29,7 +29,7 @@ If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/nex
 
 ## Where things live
 - `nodfirst/`: the kit (constitution, playbooks, templates, modules, manual). Replaced as a whole on update: do not edit it.
-- `project/`: this project's profile, business and risks, lessons log, roadmap, design system.
+- `project/`: this project's profile, approvals, business and risks, lessons log, roadmap, design system.
 - `specs/`: one folder per feature.
 - `docs/decisions/`: decision records.
 <!-- END:nodfirst -->

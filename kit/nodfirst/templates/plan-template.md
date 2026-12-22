@@ -92,7 +92,3 @@ All other rules (C1-C14): complied with, no exception.
 
 ## 13. Open questions
 - [ ] 
-
-## 14. Approval
-- Approved by: 
-- Date: 

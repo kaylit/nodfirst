@@ -14,7 +14,7 @@ Rules (constitution, Section 1 "Three sizes", C4, C13):
 - **Last updated:** YYYY-MM-DD
 
 ## Part 1 — What and why
-- **Status:** Draft | Approved · **Approved by:** · **Date:**
+- **Status:** Draft | Approved
 
 ### What you are approving
 <!-- At most five lines, in the language of the conversation (C12, C13): what changes for the people who use the product; what was decided on their behalf; what is left out; risks. After the five lines, the length. -->
@@ -41,7 +41,7 @@ Rules (constitution, Section 1 "Three sizes", C4, C13):
 <!-- None may remain when Part 1 is proposed for approval. -->
 
 ## Part 2 — How, and the steps
-- **Status:** Draft | Approved · **Approved by:** · **Date:**
+- **Status:** Draft | Approved
 
 ### What you are approving
 <!-- As in Part 1: costs, accounts, what the human must do, risks; technical choices in one line, by their effect. After the five lines, the length. -->

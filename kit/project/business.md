@@ -1,7 +1,7 @@
 # Business and risks
 
 > Owned by this project. Written by `init` or `adopt` from the human's goal and a web search; read by `specify` and `verify`. At most one page, written so that someone outside the project (a client, an accountant, a lawyer) can read it.
-> Status: Draft | Approved · Approved by: · Date: · Research verified on: YYYY-MM-DD
+> Status: Draft | Approved · Research verified on: YYYY-MM-DD
 
 ## Goal
 <!-- The problem, for whom, and how the human will know it worked (a measurable sign). Two or three lines. -->

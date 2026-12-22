@@ -10,7 +10,7 @@ Remove all <!-- comments --> when done.
 # Sketch NNN: <Idea>
 
 - **Size:** Sketch · prototype, not verified
-- **Status:** Draft | Approved · **Approved by:** · **Date:**
+- **Status:** Draft | Approved
 
 ## What you are approving
 <!-- At most five lines, in the language of the conversation: what will be tried, what is left out, what the human must do. -->

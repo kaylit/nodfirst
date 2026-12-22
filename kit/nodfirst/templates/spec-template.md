@@ -74,7 +74,3 @@ Rules for whoever fills this in (human or agent):
 ## 12. Impact on existing specs (only if this spec extends or changes another)
 <!-- List every requirement, criterion, edge case or out-of-scope item of other specs that this spec contradicts or extends (001-R5, 001-AC16…), and the tests that will need updating. Do not edit the other spec here: it is revised separately (Mode B). Write "N/A" if the spec is self-contained. -->
 - 
-
-## 13. Approval
-- Approved by: 
-- Date: 
