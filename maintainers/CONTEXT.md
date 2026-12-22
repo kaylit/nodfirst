@@ -21,7 +21,7 @@ Three working profiles: **Guided** (people who do not write code), **Solo** (a d
 - **Name:** NodFirst ("nothing gets built until you say yes").
 - **Licence:** MIT, © Luca Lanzano'.
 - **Language:** framework files, manual, prompts and identifiers in **English only**. The author talks to agents in Italian; product specs may be in any language (C12).
-- **Markdown only:** no CLI, no script required in user projects. A document checker may be evaluated after real use (ROADMAP backlog). Maintainer tools (`maintainers/tools/`) may use Python's standard library.
+- **Markdown only:** no CLI, no script required in user projects. A tool's own settings file (for example `.claude/settings.json`) is allowed when it needs no program (0.11). A document checker may be evaluated after real use (ROADMAP backlog). Maintainer tools (`maintainers/tools/`) may use Python's standard library.
 - **Layout:** `kit/` is what users copy. Inside it, `nodfirst/` belongs to the kit (replaced on update), `project/`, `specs/`, `docs/` belong to the user's project. A kit update never needs the user to merge text by hand.
 - **Role of the human:** decide and approve. The agent never approves, never starts the next phase, never decides silently (C2, C3). Profiles change tone, length and batching, never the gates, the tests or the security rules.
 - **Plain language** by default (Guided); technical language only when the profile says Solo or Team.
@@ -33,6 +33,8 @@ Three working profiles: **Guided** (people who do not write code), **Solo** (a d
 - **Light to approve (0.3):** every document proposed for approval opens with "What you are approving" (five lines, everyday words); the human may approve from it. Details stay below for whoever wants them.
 - **Guided means short and plain (0.4):** reports of five lines in every profile, the approval box only with what the human can judge, one task at a time even under pressure, change requests before any edit of an approved file; specs in English by default, the box in the human's language. From the BuddySplit trial (`trials/`).
 - **Size follows the product (0.4):** one feature when v1 fits one screen, the lightest stack first, grouped tasks with a size check.
+- **Approvals in one record (0.11):** `project/approvals.md`, one line each, so a tool can be told to ask the human before that single file changes. Honest limit: a script in the terminal can still write it.
+- **Easy to install (0.11):** one sentence, `INSTALL.md`, nothing of the user overwritten, no program.
 - **One page for today's behaviour (0.3):** `project/behaviour.md`, updated at every closing; no CLI, no delta files, no archive step (compared with OpenSpec and Spec Kit, November 2026).
 - **Context and tokens:** reduce only where it costs nothing in rigour (short task notes, no duplicated tables). `implement` reads only the parts a task cites (0.9); `analyze` and `verify` always read everything, because that is where defects are found.
 - **Sandbox first, then real use:** rules are added only with the defect that justified them (see `lessons-origin.md`).

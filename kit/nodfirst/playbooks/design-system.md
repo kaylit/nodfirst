@@ -39,4 +39,4 @@ Follow `nodfirst/constitution.md`, especially C3, C7, C8 and Section 7 of the pr
 
 ## Do not
 - Choose the UI library or toolkit.
-- Invent brand identity without the human's input.
+- Invent brand identity without the human's input, or change a given value silently.

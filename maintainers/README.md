@@ -6,10 +6,13 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - Work on short branches merged into `main`. Versions `0.x`, tagged `v0.1.0`, `v0.2.0`, …
 - Small changes: edit the file, add a line under `[Unreleased]` in `CHANGELOG.md` naming the files (paths inside `kit/`).
 - A lesson from a project (something an agent got wrong, a rule that was vague) becomes: (1) a line in that project's `project/lessons.md`; (2) if general, a change to a playbook, template, module or the constitution here; (3) a line in `CHANGELOG.md`; (4) the playbook's `Version` bumped.
-- To release: move `[Unreleased]` entries under a new version with the date, update `kit/nodfirst/VERSION`, `kit/nodfirst/CHANGES.md` (what a project must replace, profile changes, effect on work in progress), the version badge in `README.md` and the manual's version line, write `releases/vX.Y.Z.md`, then `git tag vX.Y.Z`.
+- To release: move `[Unreleased]` entries under a new version with the date, update `kit/nodfirst/VERSION`, `kit/nodfirst/CHANGES.md` (what a project must replace, profile changes, effect on work in progress), the version badge and status in `README.md`, the version in `INSTALL.md` (four places) and the manual's version line (`build_site.py` fails if one is missed), write `releases/vX.Y.Z.md`, then `git tag vX.Y.Z`. Push the tag together with `main`: `INSTALL.md` on `main` downloads that tag, so installing fails until it is online.
 - Next steps live in `ROADMAP.md`.
 
 ## Rules for editing the kit
+- `AGENTS.md`, the constitution and the playbooks together do not grow in words: what is added is paid for by a repetition removed (0.11.0: 19,354 words).
+- No language, framework or platform is assumed: rules use neutral words, and the agent looks up the project's own technology.
+- A playbook may send the agent to a second file for a rare case (`close.md`, `specify-modes.md`): no command of its own, listed in `PARTS` of `build_site.py`.
 - Keep playbooks short and one-line-prompt friendly: rules in the playbook, not in the prompt.
 - Keep the constitution free of stack or project-kind specifics; those belong in modules.
 - Anything that belongs to a user's project goes in `kit/project/` (skeletons only); anything in `kit/nodfirst/` must be replaceable as a whole on update.
@@ -20,7 +23,7 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - The manual (`kit/nodfirst/manual.md`) must stay readable by non-technical people: plain words, an example per concept.
 
 ## Releasing an update to users
-Tell users which files changed (the changelog lists them). They replace `nodfirst/` (and `AGENTS.md`, `CLAUDE.md` if listed), keep `project/`, `specs/` and `docs/`, and run `/nf-start update`.
+Tell users which files changed (the changelog lists them). They paste the installation sentence (`INSTALL.md`), or replace `nodfirst/` and the NodFirst block of `AGENTS.md` by hand, keep `project/`, `specs/` and `docs/`, and run `/nf-start update`.
 
 ## Files
 - `CONTEXT.md`: what NodFirst is, decisions taken with the author, how it was built, and a starting prompt for a new agent.

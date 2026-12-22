@@ -47,7 +47,7 @@ You are an inspector, not a builder. Follow `nodfirst/constitution.md`, especial
    - Table: requirement / criterion → status → code → test.
    - Findings: ID, severity, kind, where, what is wrong, **who could meet it in normal use and how likely** (one line, everyday words), the smallest fix and where it belongs (a new task, a spec change request, a plan revision).
    - **Needs a human:** checkbox lines the human can follow (what to do, where, what they should see, the criterion ID), in everyday words, in two lists.
-     **Try it yourself** (on the product as it is): every check that could not be done from here (step 2), then the product itself, from the critical flows and the criteria a person can see: at most 10 lines (small: 5; light fix: 1-3), the riskiest first. A product without screens: an example to run and its expected result, or `N/A – reason`.
+     **Try it yourself** (on the product as it is): every check that could not be done from here (step 2), then the product itself, from the critical flows and the criteria a person can see: at most 10 lines (small: 5; light fix: 1-3), the riskiest first. Without screens: an example to run and its expected result, or `N/A – reason`.
      **At release:** checks that need the published product, or a decision taken only at publishing, such as the owner's contact details.
    - On a re-run: the previous findings with their new state (step 7).
    - If `project/business.md` says the sign of success is still to decide, ask for it in the report (one question); the answer is recorded at closure.

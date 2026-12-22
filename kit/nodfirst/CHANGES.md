@@ -2,6 +2,15 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.11.0
+- **Replace:** `nodfirst/`, and in `AGENTS.md` the NodFirst part, which now stands between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->` (from now on only that block is replaced; everything outside it belongs to others). An `AGENTS.md` from before has no such lines: its NodFirst part goes from its title to the list "Where things live". `INSTALL.md` in the NodFirst repository does both steps.
+- **New project file `project/approvals.md`.** If it is missing, create it with a title, two lines saying that a document is approved only when it has a line here, that the agent adds lines only after the human's yes and never changes or removes them, and that approvals given before 0.11.0 stay in their documents; then the table `| Date | What | Decision | By | Note |`. **Do not copy old approvals into it and do not ask for them again.** Team: add `project/approvals.md merge=union` to `.gitattributes`.
+- **Claude Code:** merge the rules of `nodfirst/adapters/claude/settings.json` into `.claude/settings.json` (`adapters/README.md`).
+- **Work in progress:** documents already approved keep their header and stay approved; tasks already `[x]` are accepted. New tasks go through `[?]` (built, waiting for the human's yes). In a verification written before, the list "open now" is what is now called *Try it yourself*.
+- **Constitution:** C2 (the approvals record), C14 (the human tries the product), Section 4.
+- **`verify`:** *Try it yourself* replaces "open now"; answers update the verdict without a new run. **Closing** moved to `playbooks/close.md`, **`specify` Modes B, C and D** to `playbooks/specify-modes.md`; same rules, same commands. **`implement`** skips the modules' checklists, open decisions and sources.
+- **Templates:** no approval section at the end or in the header; `Status` stays.
+
 ## 0.10.3
 - **Replace:** `nodfirst/` and `AGENTS.md` (keep blocks other tools added). No change to the command files.
 - **`AGENTS.md`, "Reading and running":** a file over about 350 lines that the agent will not edit and the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks) is searched and read in parts (or read by the tool's helper agent, which returns `file:line` and a short note); no re-reading of unchanged files; tests, builds and installs run with quiet options (counts of passed, failed and skipped tests, failures, security warnings), the full output in a temporary file outside the project, deleted afterwards. `implement` (quality gates) and `adopt` (mapping the project) point to it.

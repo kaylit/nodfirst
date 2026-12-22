@@ -10,7 +10,7 @@
   You decide and approve; the agent writes, checks, reports and stops.</p>
 
   <p>
-    <img alt="Version 0.10.3" src="https://img.shields.io/badge/version-0.10.3-1B4A7A">
+    <img alt="Version 0.11.0" src="https://img.shields.io/badge/version-0.11.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="Install with one sentence" src="https://img.shields.io/badge/install-one%20sentence-0D2240">
   </p>
@@ -68,9 +68,10 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 
 ## What makes it different
 
-- **Approval gates are the method, not an option.** Every phase ends with the human's explicit approval, recorded in the file.
+- **You judge the product by using it.** At the end of a feature the agent goes through it with you, one step at a time ("add Anna twice: do you see a warning?"): yes, no, not now. A "no" becomes a problem to fix. No code to read.
+- **Independent verification.** Before that, `/nf-review` runs in a fresh chat (ideally another model), reads only the files and the code, and classifies every requirement as met, partial, missing, contradicting or untested — including anything nobody asked for.
+- **Approval gates are the method, not an option.** Every phase ends with your explicit approval, one line in `project/approvals.md`. In Claude Code the tool itself asks you to confirm that line; in the other tools it is a written rule.
 - **No silent decisions.** Every report lists the agent's *interpretations*: each place where your words could be read two ways and which reading it chose.
-- **Independent verification.** `/nf-review` runs in a fresh chat (ideally another model), reads only the files and the code, and classifies every requirement as met, partial, missing, contradicting or untested — including anything nobody asked for.
 - **It starts from your goal and your business.** Before any technology, the agent asks what problem you want to solve and researches the legal obligations and risks of your kind of business, on one page you can share.
 - **Current facts, never from memory.** Versions, laws, prices and the formats of other tools are looked up when they are used, with source and date.
 - **The right size for the job.** A small feature gets one short file; an idea to try gets a sketch that can later grow into a real feature.
@@ -89,7 +90,7 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 | Primary reader | someone who may not write code; profiles for solo developers and teams | developers |
 | Approval between phases | built into every playbook | available through workflows and extensions |
 | Tests | required in every task; written first for rules, calculations and fixes | generated when the spec or the user asks for them |
-| Check of the code against the spec | `/nf-review`, in a separate session | `converge` |
+| Check of the code against the spec | `/nf-review`, in a separate session, then you try the product step by step | `converge` |
 | Screens and design system | `/nf-screens`, `/nf-style` | through extensions |
 | Ecosystem | small and new | large: many agent integrations, extensions and presets |
 
@@ -97,7 +98,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.10.3**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.11.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less; 0.11.0 from a review of the whole kit and of similar tools, and its new parts are still to be used on a real project. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

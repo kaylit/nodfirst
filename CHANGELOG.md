@@ -7,6 +7,27 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.11.0] — unreleased — easier to install, harder to skip your yes
+
+**Updating from 0.10.3:** paste the installation sentence of the README (or replace `nodfirst/` and the NodFirst part of `AGENTS.md`), then `/nf-start update`. Earlier approvals and features in progress stay as they are.
+
+From a review of the whole kit, of similar tools (Spec Kit, OpenSpec, BMAD, Kiro) and of current practice with coding agents (December 2026): gates written only as text, approvals recorded by the same agent they are meant to stop, a copy by hand that could replace a project's own `AGENTS.md`, `[x]` set before the human's yes, and closing a feature reading every document to record one decision.
+
+### The kit (`kit/`)
+- **Added** `project/approvals.md`: one line for each approval or closing; a document without a line is not approved. Constitution (C2, Sections 2 and 4), `AGENTS.md`, `init`, `adopt`, `analyze`, `next`, `verify`; approval lines removed from all templates, `profile.md` and `business.md`.
+- **Added** `nodfirst/adapters/claude/settings.json`: Claude Code asks the human before `project/approvals.md` is edited and before `git push`; merged into the project's settings (`adapters/README.md`), never replacing them. Not yet tried in the tool.
+- **Added** the task state `[?]`, built and waiting for the human's yes (`implement`, `next`, `verify`, `tasks-template.md`); accepting and building the next task is one choice.
+- **Added** *Try it yourself* in `verify` (0.9): the checks a person does on the product, one at a time, yes, no or not now; replaces the list "open now"; the answers update the verdict without a new run. Constitution C14.
+- **Changed** `AGENTS.md`: its content stands between `<!-- BEGIN:nodfirst -->` and `<!-- END:nodfirst -->`; updates replace only that block (`init`).
+- **Changed** closing moved from `verify` to `playbooks/close.md`, which reads only what it records; `specify` Modes B, C and D moved to `playbooks/specify-modes.md`; `implement` skips the modules' checklists, open decisions and sources. Rules unchanged.
+- **Removed** repetitions, to pay for the additions: "Extra instructions" placeholders, three examples (`clarify`, `design`, `design-system`), prohibitions already stated in the constitution or in the same playbook. `AGENTS.md`, constitution and playbooks together: 19,354 words, as before.
+- **Fixed** the list of modules in the constitution and in the profile (three were missing), and who writes the result of a sketch (`sketch-template.md`).
+- **Changed** `nodfirst/manual.md` (0.11.0): installation, update, approvals, building, *Try it yourself*, look-up pages; corrected where it contradicted the kit (a new chat for every step, "three ways" that were four, the result of a sketch).
+
+### The repository
+- **Added** `INSTALL.md`: instructions the agent follows to install or update the kit without overwriting files.
+- **Changed** `README.md` (quick start, what makes it different), `maintainers/tools/build_adapters.py` (settings for Claude Code), `maintainers/tools/build_site.py` (pages for the new files, a check that every file names the same version), `maintainers/README.md`, `maintainers/CONTEXT.md`, `CONTRIBUTING.md`, `ROADMAP.md`, `examples/README.md`.
+
 ## [0.10.3] — 2026-12-08 — reading less
 
 **Updating from 0.10.2:** replace `nodfirst/` and `AGENTS.md` (keep blocks other tools added). Optionally add quiet options to the profile's quality command.
