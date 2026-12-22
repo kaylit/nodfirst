@@ -70,7 +70,7 @@ NodFirst works the other way round. The method is called **Spec-Driven Developme
 Nothing else to start. If the agent needs a program installed, it tells you which one, in plain words, and stops until you have done it.
 
 **Good habits from day one**
-- **A new chat for every step, and after about five tasks.** The agent does not remember earlier chats: it re-reads the files. That is intended, and the agent offers the new chat when it is time.
+- **A new chat when the agent offers it** (after about five tasks, or when the chat gets long), and always for `/nf-review`. The agent does not remember earlier chats: it re-reads the files, so nothing is lost.
 - **Keep saved copies.** With Git the agent saves a copy at each approval ([Keep saved copies with Git](#keep-saved-copies-with-git)). Without Git, copy the project folder before every step.
 - **Never paste passwords or keys into the chat.** The agent never needs to see them.
 
@@ -153,7 +153,7 @@ Two optional steps, for unclear ideas and for screens, are in [The cycle on one 
 
 ## Four rules worth remembering
 - **Nothing moves on without your yes.** If the agent goes ahead on its own, stop it.
-- **A new chat for every step** (and after about five tasks). The agent re-reads the files.
+- **A new chat when the agent offers it,** and always for `/nf-review`. The agent re-reads the files.
 - **Never paste passwords or keys** into the chat.
 - **When in doubt, ask:** "Explain this in everyday words and tell me what it means for me."
 
@@ -348,7 +348,7 @@ The current-behaviour spec is a map at a large scale; details are added where yo
 
 **When:** you want a new feature. A *feature* is one thing the product does: "sign in", "add an item to the list", "export a report". Command: [/nf-idea](#nf-idea).
 
-## Three ways to start
+## Four ways to start
 - **A short idea:** `/nf-idea Users can save a recipe and mark it as a favourite. Not included: sharing, comments.` The agent asks only questions that would change the spec, at most five, then writes it. If your idea only changes one thing the product already does, it tells you that [a small fix](#make-a-small-fix) is enough.
 - **Material you already have** (notes, a brief, screenshots, a design link): `/nf-idea Mode C. Material: brief.docx, notes.txt, screens/home.png`. The agent keeps your words, shows where each sentence went, describes each image back to you for confirmation, and tells you what it could not place. See [Give the agent your material](#give-the-agent-your-material).
 - **A change to an existing spec** (Mode B): `/nf-idea Mode B on 001: 1. The password must be at least 12 characters, not 8. 2. Remove the "remember me" option.` See [Change your mind](#change-your-mind).
@@ -389,7 +389,7 @@ The new feature becomes the **active feature**, so the next commands know which 
 A spec for a small library needed four rounds of corrections in a real run. That is normal: gaps are found by reading carefully.
 
 ## When the spec is unclear: clarify
-If the spec has open questions, you wrote it yourself, or you feel the agent guessed, type [/nf-clarify](#nf-clarify). The agent lists the doubts (vague words, contradictions, missing cases) by priority and asks **one question at a time**, with options and a recommendation. You get the same spec, updated, with three lists: *Changes*, *Interpretations*, *Still open*. When no sentence can be read two ways, tell the agent "the spec is clarified". *Clarified* is not *approved*: approve the spec as usual before the plan. If you wrote the spec in your own format, clarify first asks you to run `/nf-idea` in Mode C.
+If the spec has open questions, you wrote it yourself, or you feel the agent guessed, type [/nf-clarify](#nf-clarify). The agent lists the doubts (vague words, contradictions, missing cases) by priority and asks **one question at a time**, with options and a recommendation. You get the same spec, updated, with three lists: *Changes*, *Interpretations*, *Still open*. When no sentence can be read two ways, tell the agent "the spec is clarified". *Clarified* is not *approved*: approve the spec as usual before the plan. If you wrote the spec in your own format, `/nf-clarify` first asks you to run `/nf-idea` in Mode C.
 
 > **Not yet proven:** `/nf-clarify` and Mode C have not yet been used on a real project.
 
@@ -577,7 +577,7 @@ Browser tests run on one browser and one screen size at each task, and on all of
 
 **When:** all tasks are done. Command: [/nf-review](#nf-review), in a **new chat**, ideally with a different model or tool.
 
-**Why.** The agent that wrote the code should not be the only one to say it is right. Verify reads only the files and the code, runs the checks itself, and answers for each requirement: *met*, *partial*, *missing*, *contradicts* or *untested*. It also looks for things **nobody asked for**, reviews security and privacy, and lists the checks only a person can do (for example "open the app on your phone and try to sign in with a wrong password"). See [Independent verification](#independent-verification).
+**Why.** The agent that wrote the code should not be the only one to say it is right. `/nf-review` reads only the files and the code, runs the checks itself, and answers for each requirement: *met*, *partial*, *missing*, *contradicts* or *untested*. It also looks for things **nobody asked for**, reviews security and privacy, and lists the checks only a person can do (for example "open the app on your phone and try to sign in with a wrong password"). See [Independent verification](#independent-verification).
 
 **What you get:** `verification.md` with a verdict:
 - *not verified*: at least one serious problem (Critical or High: a security hole, lost data, missing behaviour, or people blocked, given a wrong result or misled about it);
@@ -587,7 +587,7 @@ Browser tests run on one browser and one screen size at each task, and on all of
 Each problem says in one line who could meet it in normal use and how likely, so you can judge it without reading code.
 
 **What you do.** You decide.
-- **Fix:** the problems become new tasks or spec changes, and verify runs again in a new chat.
+- **Fix:** the problems become new tasks or spec changes, and `/nf-review` runs again in a new chat.
 - **Close:** you close the feature knowingly, naming each problem you accept, why, and what will be done later: `/nf-review close accept F3: the time is shown in UTC, fix it in the next feature`. The agent writes your decision in the file, updates `project/behaviour.md` (what the product does today), puts each follow-up in the **Follow-ups** list of the roadmap, and never changes the verdict to fit your decision. The feature is finished when you close it, even when it is *verified*.
 
 **When to stop.** Each new run tends to find rarer cases. When only medium and minor problems are left, the agent says that closing with them accepted is a reasonable choice; you decide.
@@ -1171,7 +1171,7 @@ Keep this page at hand. Each row is one step: what to type, and what to check be
 | Close | `/nf-review close accept F3: <reason>` | `/nf-review` run in a new chat · verdict *verified*, or every problem left accepted by you with a reason and a follow-up · the "Needs a human" checks done by you, or accepted the same way |  |
 | Small fix | `/nf-fix <what is wrong>` | the short spec says what you want and names the test · then, the report: the test failed first and passes now |  |
 | Small feature | `/nf-idea`, then `/nf-plan`, `/nf-check`, `/nf-build`, `/nf-review` | the same checks, on the two parts of `feature.md` · the length is within the limit, or the box says why |  |
-| Sketch | `/nf-idea <idea to try>`, choose "sketch", then `/nf-build` | the idea to test and how you will know are clear · the shortcuts are listed · at the end, write the result | |
+| Sketch | `/nf-idea <idea to try>`, choose "sketch", then `/nf-build` | the idea to test and how you will know are clear · the shortcuts are listed · at the end, say how it went: the agent writes the result | |
 
 ---
 
@@ -1454,8 +1454,8 @@ No. Every document starts with **What you are approving**: five lines in your la
 ## Can I write in my own language?
 Yes. Talk to the agent in any language: everything it shows you is in your language. Specs and project documents are written in English unless you ask for another language; the agent shows you this choice at the start.
 
-## Why a new chat for every step?
-The agent re-reads the files instead of relying on a long chat, so nothing depends on what it happens to remember, and a short chat costs less. While building, several tasks can share a chat; after about five, the agent offers a new one. For `/nf-review` it matters even more: an agent that did not write the code checks it with fresh eyes.
+## Why start a new chat?
+The agent re-reads the files instead of relying on a long chat, so nothing depends on what it happens to remember, and a short chat costs less. You can start one after any approval; while building, the agent offers one after about five tasks. For `/nf-review` it is required: an agent that did not write the code checks it with fresh eyes.
 
 ## Can I stop and continue another day?
 Yes. Everything is in the files. When you come back, type `/nf`: it tells you where you are and what to type.

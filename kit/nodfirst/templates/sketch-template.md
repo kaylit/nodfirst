@@ -32,7 +32,7 @@ Remove all <!-- comments --> when done.
 - [ ] **S1** <Short imperative title> · Test: <only for logic on data, money or security; otherwise "none">
 
 ## Result
-<!-- Filled by the human at the end: confirmed | rejected | to revise, what was seen, name, date. -->
+<!-- Written by the agent from the human's words: confirmed | rejected | to revise, what was seen, name, date. -->
 
 ## Change log
 - 

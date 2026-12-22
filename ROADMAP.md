@@ -100,7 +100,7 @@ Validate before changing the medium and low items: the colleague's run (below) i
 - [ ] Enforcement hooks for coding tools (optional snippets that block edits before approval): write only after a real project shows a skipped gate.
 - [~] *Partly in "Size by proportion", item 7 (criteria and test IDs).* Optional document checker (stdlib-only script, or CI action): IDs, traceability, leftover `TBD` or `[NEEDS CLARIFICATION]` in approved files, statuses. Decided for 0.1: Markdown only; re-evaluate after real use.
 - [ ] Command files for more tools (Gemini CLI, Windsurf, others) once their formats are checked.
-- [ ] Module for features built on AI models (prompts, models, evaluation, safety). Write only after a real project needs it.
+- [~] Module for features built on AI models. *Written in 0.8.0 (`ai`); still to try on a real project.*
 - [~] Optional light mode of `init` for tiny projects (fewer questions). *See "Size by proportion".*
 - [ ] Open items from the origin web project: browser coverage in end-to-end tests (Firefox); database-backed tests need a proxy container with a pinned image tag.
 - [ ] Manual in other languages (decision so far: English only).

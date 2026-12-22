@@ -110,7 +110,7 @@ kit/              what you copy into your project
   project/        your project's profile and lessons (skeletons)
   specs/  docs/decisions/
 examples/         illustrative documents and how to review them
-media/            logo
+media/            logo, pictures and the demo video
 site/             configuration of the documentation site (pages are generated from the files above)
 maintainers/      notes and tools for whoever develops NodFirst
 ```

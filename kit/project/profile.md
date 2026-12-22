@@ -20,7 +20,7 @@ Rules for whoever fills this in:
 
 ## 1. Product summary
 <!-- 3-5 sentences: product, users, kind of project, language of user-facing text and documentation. -->
-- **Modules:** <web | library | backend | mobile | desktop | none> (`nodfirst/modules/`)
+- **Modules:** <none, or names from `nodfirst/modules/README.md`>
 - **Modules not fully proven, accepted by the human:** <none | module names, date of confirmation>
 
 ## 2. Way of working

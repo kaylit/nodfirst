@@ -13,7 +13,7 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - Keep playbooks short and one-line-prompt friendly: rules in the playbook, not in the prompt.
 - Keep the constitution free of stack or project-kind specifics; those belong in modules.
 - Anything that belongs to a user's project goes in `kit/project/` (skeletons only); anything in `kit/nodfirst/` must be replaceable as a whole on update.
-- When a playbook is added, renamed or its purpose changes: update `COMMANDS` in `tools/build_adapters.py` and run `python3 maintainers/tools/build_adapters.py`; update the manual (Appendix C), `next` if the phase order changed, and the README.
+- When a playbook is added, renamed or its purpose changes: update `COMMANDS` in `tools/build_adapters.py` and run `python3 maintainers/tools/build_adapters.py`; update the manual (the "Commands" pages), `next` if the phase order changed, and the README.
 - When the profile skeleton (`kit/project/profile.md`) changes, describe the change in the changelog so `init update` can propose it to existing projects; never rename or renumber existing sections without a MAJOR change.
 - A rule is added only with the defect that justified it (see `lessons-origin.md` for the format).
 - Mark anything never used on a real project as "not yet proven" (playbook version line, module `State` line and banner). The only overview table is the manual's "Status of the kit" page: README and `modules/README.md` point to it; do not copy it.

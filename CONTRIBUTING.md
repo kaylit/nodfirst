@@ -21,7 +21,7 @@ Thank you for helping. NodFirst improves mostly through **lessons from real use*
 - **Plain language in the manual.** It must stay readable by people who do not write code.
 - **Be honest about maturity.** Anything not used on a real project is marked "not yet proven".
 - **Never weaken an approval gate, a test rule or a security rule** in a playbook or a working profile.
-- If you add, rename or change the purpose of a playbook, update `COMMANDS` in `maintainers/tools/build_adapters.py`, run `python3 maintainers/tools/build_adapters.py`, and update the manual (Appendix C).
+- If you add, rename or change the purpose of a playbook, update `COMMANDS` in `maintainers/tools/build_adapters.py`, run `python3 maintainers/tools/build_adapters.py`, and update the manual (the "Commands" pages).
 - The documentation site is generated from the repository files: edit the manual, playbooks or examples, never the site pages. `python3 maintainers/tools/build_site.py` checks that every internal link still works.
 - Add a line under `[Unreleased]` in [`CHANGELOG.md`](CHANGELOG.md) naming the files you changed.
 
