@@ -1,5 +1,5 @@
 ---
-description: NodFirst – Break the approved plan into small, ordered, verifiable tasks.
+description: NodFirst – Break the approved plan into small, ordered, verifiable tasks (standard size).
 agent: agent
 ---
 

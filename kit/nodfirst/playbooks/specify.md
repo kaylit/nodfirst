@@ -1,12 +1,12 @@
 # Playbook: Specify
 
-**Version:** 0.8 (Modes A and B used; Modes C and D, the sizes and reading the code of an adopted product not yet proven)
+**Version:** 0.9 (Modes A and B used; Modes C and D and the sizes not yet proven)
 **Purpose:** turn a feature idea into a draft `spec.md`, or revise an existing spec.
 **Prompt:** `/nf-idea` (or mention `nodfirst/playbooks/specify.md`) and, below it, the idea (Mode A), the change requests (Mode B), the text and files you wrote or collected (Mode C), or "from sketch NNN" (Mode D), in any language.
-**Output:** `specs/NNN-feature-name/spec.md` (standard size), Part 1 of `feature.md` (small) or `sketch.md` (sketch), status `Draft`.
+**Output:** `specs/NNN-feature-name/spec.md` (standard size), `feature.md` (small, by `small.md`) or `sketch.md` (sketch), status `Draft`.
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), the template of the chosen size (`nodfirst/templates/spec-template.md`, `feature-template.md` or `sketch-template.md`), `project/business.md` if it exists; `project/behaviour.md` (what the product does today) and only the specs it names for the areas this idea touches; for an adopted product, also the code and tests of what the idea changes; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
+To choose the size: `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/behaviour.md` (what the product does today). **Small: then only what `nodfirst/playbooks/small.md` names.** Otherwise also the modules the profile lists (`nodfirst/modules/`), the template of the size (`nodfirst/templates/spec-template.md` or `sketch-template.md`), `project/business.md` if it exists, and, of the other specs, only those `project/behaviour.md` names for the areas this idea touches; for an adopted product, also the code and tests of what the idea changes; in Mode B also the active feature's spec, and plan and tasks if they exist (to report downstream impact).
 
 ## Instructions for the agent
 
@@ -14,21 +14,22 @@ You are writing a specification, not code. Follow `nodfirst/constitution.md`, es
 
 ### Mode A: new spec
 
-1. **Understand the idea.** Restate it in 2-3 sentences with your assumptions; no spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nf-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when none of its signals applies, standard otherwise, sketch when the human wants to try an idea before building it properly. The human chooses.
+1. **Understand the idea.** Restate it in 2-3 sentences with your assumptions; no spec yet. If the idea changes **one existing behaviour** and touches no data model, public contract, sign-in, permissions or personal data, say that `/nf-fix` is enough and stop, unless the human prefers the full track. Otherwise propose a **size** (constitution, Section 1) with a one-line reason: small when it fits, standard otherwise, sketch when the human wants to try an idea before building it properly. A sensitive area is not a reason for the standard size: name it, and say which checks it adds. The human chooses; to save a stop, the first questions may come in the same message.
+   **Small:** from here follow `nodfirst/playbooks/small.md` instead of what is below.
    **Existing behaviour** (adopted product): if the idea changes what the product already does, first read the code and tests of that area, in every repository it touches; describe today's behaviour with where you saw it and ask the human to confirm. If spec 000 does not describe it, propose adding it there (Mode B on 000) before going on. What the code does not make clear is an open question, never a guess.
 2. **Ask before writing.** Ask only questions that would change the spec materially, one at a time (Solo and Team profiles: up to three per message), with your proposed default. At most 5. Prefer: who the user is, what is in/out of scope, what happens on failure, what is critical. Do not ask about technology.
-3. **Create** the file of the chosen size in `specs/NNN-feature-name/` (next free three-digit number, short kebab-case name): `spec.md` (number everything: `US`, `R`, `AC`; keep the section numbers), Part 1 of `feature.md` (one series of IDs, `AC`; respect its word limit), or `sketch.md` (all of it, including the steps, each with its test or "none"). A section that does not apply keeps its heading and `N/A – reason` (C13). Set `Active feature` in `project/profile.md`, Section 0, to the new folder and say so in the report. For a sketch, go to step 7 (its two sketch checks), then step 8.
+3. **Create** the file of the chosen size in `specs/NNN-feature-name/` (next free three-digit number, short kebab-case name): `spec.md` (number everything: `US`, `R`, `AC`; keep the section numbers) or `sketch.md` (all of it, including the steps, each with its test or "none"). A section that does not apply keeps its heading and `N/A – reason` (C13). Set `Active feature` in `project/profile.md`, Section 0, to the new folder and say so in the report. For a sketch, go to step 7 (its two sketch checks), then step 8.
 4. **Mark unknowns** as `[NEEDS CLARIFICATION: question]` and an entry in "Open questions". Do not guess product behaviour (C3).
 5. **Look for what is missing.** Ask what a careful reviewer would find absent: failure cases, limits, lifetimes, who may do what, what happens offline, what is logged. Add each as a requirement, a decision in "Security and privacy", or an open question. Apply the "Specify" checklist of every active module.
    - **Boundary inputs.** For anything people type: empty, too long (and how length is counted), spaces at the ends, upper and lower case, accents; state what happens in each case. Deeper checklists are in the active modules.
    - **Business and risks.** List the items of `project/business.md` this feature touches and cover each with a requirement, a security point or an open question. If the feature raises a risk the file does not have, propose adding it (a change request to that file).
    - **Prerequisites.** Something no spec describes yet (for example signing in) is an assumption and an open question here, suggested for `project/roadmap.md`.
 6. **Keep it technology-free.** No frameworks, libraries, database, endpoints or code. Technology in the idea becomes a constraint under "Open questions" for the plan.
-7. **Check your work** before showing it (small feature: the checks on requirements apply to the criteria; skip stories and "every criterion cites a requirement"; sketch: only that every step touching logic on data, money or security has a test, and that no real personal data is used):
+7. **Check your work** before showing it (sketch: only that every step touching logic on data, money or security has a test, and that no real personal data is used):
    - Every requirement is testable and has an ID and a story.
    - **Every MUST requirement has at least one criterion that would fail if the requirement were removed.** Listing it in "Covers" is not proof.
    - Every criterion cites at least one requirement. Every edge case maps to a requirement or criterion.
-   - For an action that can be repeated quickly (double click, double submit, reload), the criterion says what happens **and which messages must not appear**.
+   - For an action that can be repeated quickly (double click, double submit, reload), the criterion says what happens **and which messages must not appear**. No criterion may force a control that does nothing when used.
    - A rule that counts, compares or requires text (length, empty, duplicate) says what counts as a character and what is ignored (spaces, accents, letter case, and invisible characters inside the text, not only alone).
    - **No two criteria contradict each other.** For every token that several criteria mention (a number, a form, singular/plural, a limit), read them side by side.
    - **Machine identifiers** (reason codes, enum values, field names) are in English; user-facing text follows the project language.

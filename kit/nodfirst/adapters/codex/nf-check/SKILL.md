@@ -1,6 +1,6 @@
 ---
 name: nf-check
-description: NodFirst – Read-only consistency check of spec, plan and tasks. Use only when the user explicitly invokes nf-check.
+description: NodFirst – Read-only consistency check of spec, plan and tasks (standard size). Use only when the user explicitly invokes nf-check.
 ---
 
 Follow `nodfirst/playbooks/analyze.md` exactly, from its "Context to read" to its "Stop".

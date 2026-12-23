@@ -1,6 +1,6 @@
 ---
 name: nf-plan
-description: NodFirst – Turn the approved spec into a technical plan, one decision at a time (small feature: plan and steps). Use only when the user explicitly invokes nf-plan.
+description: NodFirst – Turn the approved spec into a technical plan, one decision at a time (standard size). Use only when the user explicitly invokes nf-plan.
 ---
 
 Follow `nodfirst/playbooks/plan.md` exactly, from its "Context to read" to its "Stop".

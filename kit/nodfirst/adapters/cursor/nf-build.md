@@ -1,6 +1,6 @@
 # nf-build
 
-Carry out the next task (or a named one): tests first, then code.
+Carry out the next task (or a named one), or all the steps of a small feature: tests first, then code.
 
 Follow `nodfirst/playbooks/implement.md` exactly, from its "Context to read" to its "Stop".
 Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.

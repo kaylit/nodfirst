@@ -1,6 +1,6 @@
 # nf-check
 
-Read-only consistency check of spec, plan and tasks.
+Read-only consistency check of spec, plan and tasks (standard size).
 
 Follow `nodfirst/playbooks/analyze.md` exactly, from its "Context to read" to its "Stop".
 Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.

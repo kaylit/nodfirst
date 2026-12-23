@@ -1,6 +1,6 @@
 ---
 name: nf-check
-description: NodFirst – Read-only consistency check of spec, plan and tasks.
+description: NodFirst – Read-only consistency check of spec, plan and tasks (standard size).
 argument-hint: optional feature number
 disable-model-invocation: true
 ---

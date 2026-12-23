@@ -1,6 +1,6 @@
 # Playbook: Init (new project)
 
-**Version:** 0.9 (proven on two projects, used on three more; changes since 0.7 not yet proven)
+**Version:** 0.10 (proven on two projects, used on three more; changes since 0.7 not yet proven)
 **Purpose:** set up NodFirst in a project: write the project profile, choose how the human wants to work, install the commands for the human's coding tool, and create the supporting files. For a project that already has code, use `adopt` instead.
 **Prompt:** `/nf-start` (or mention `nodfirst/playbooks/init.md`) followed by a few lines about the project. After a kit update: `/nf-start update`.
 **Output:** `project/profile.md` filled in, `project/approvals.md`, `project/business.md`, `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, folders `specs/` and `docs/decisions/`, and the command files for the human's tool.
@@ -31,7 +31,8 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 4. **Git.** Check whether the folder is a git repository (run `git rev-parse --is-inside-work-tree`) and whether `git` is installed.
    - **Guided:** explain in two sentences: "Git keeps a saved copy of every approved step, so we can always go back. I would save one after each of your approvals and never send anything online unless you ask." Ask before running `git init`. If git is missing, give plain install steps, or continue without and recommend a backup copy of the folder before every phase.
    - **Solo:** ask whether checkpoint commits are wanted.
-   - **Team:** git is required; ask the branch naming and the review rule. Add `project/approvals.md merge=union` to `.gitattributes`, so approvals given on two branches merge.
+   - **Habits:** if there is a history, read how branches, commit messages, merges and version tags are named and propose to keep them; otherwise propose the defaults of the constitution, Section 4, and version tags only if the human wants them.
+   - **Team:** git is required; ask the review rule. Add `project/approvals.md merge=union` to `.gitattributes`, so approvals given on two branches merge.
    Record the answer in the profile, Sections 0 and 2.
 5. **Interview the human.** One question at a time (Solo and Team: up to three per message), each with your proposed default and a short reason. Skip what the description already answers. Cover these topics in order:
    1. Product and people: who uses it and who else it affects, v1 scope, out of scope, future plans.
@@ -51,7 +52,7 @@ Follow `nodfirst/constitution.md`, especially C2, C3 and C13. Until the working 
 7. **Draft `project/profile.md`** from its skeleton, keeping the section numbers: current state; product summary (modules, accepted unproven modules); way of working; v1 scope; technical profile (the chosen stack if any; "DECIDE" for undecided rows); commands (TBD until scaffolding); quality gates (numbered, checkable, from the modules' typical gates); design system rules (only with a UI); data, privacy and security; feedback loop (only if the human asks for one); exceptions; open decisions (each with *when*). Write the kit version from `nodfirst/VERSION` in the header. Cite rule IDs instead of repeating them; every "MUST" is checkable. If the human first wants to try an idea (a sketch), fill only Sections 0-4 and 6 (at most three gates); the others keep their heading and `N/A – completed if the sketch grows`.
 8. **Show a summary and stop for approval** (C2): first, in at most five lines, **what you may have taken for granted** (the business risks the human did not name); then working profile, Git, decisions, assumptions, open decisions, exceptions, machine check, residue decisions, and the **modules not yet proven** (Guided: the one plain line of step 5.2).
 9. **After approval, create the supporting files:**
-   - `project/roadmap.md`: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), prerequisites first, then the riskiest; **Follow-ups** (empty at first; one line each, `- <what> – from <source>`); **Open decisions** (ID and when, from the profile, Section 11). Under one page. When the whole first version fits one screen and a few rules, propose one feature; split only into parts a person could use on their own, and say that each feature is a full round of approvals.
+   - `project/roadmap.md`: a title; **Features** as a numbered list (`1. <name> – one line – depends on: <feature or none>`), prerequisites first, then the riskiest; **Follow-ups** (empty at first; one line each, `- <what> – from <source>`); **Open decisions** (ID and when, from the profile, Section 11). Under one page. When the whole first version fits one screen and a few rules, propose one feature; split only into parts a person could use on their own, and say that each feature has its own approvals.
    - `project/lessons.md`: keep the empty log unless the human chose to keep entries.
    - `project/behaviour.md`: keep the empty skeleton; it fills as features close.
    - `specs/` and `docs/decisions/` with `.gitkeep`.

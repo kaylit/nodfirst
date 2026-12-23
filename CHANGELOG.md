@@ -7,6 +7,23 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.12.0] — 2026-12-23 — small things, quickly
+
+**Updating from 0.11.2:** paste the installation sentence of the README, then `/nf-start update` (new command files, two lines of the profile). Features in progress continue as they began.
+
+From the first feature on an adopted live SaaS of three apps (0.11.0 and 0.11.1, Solo, Grok Build): one switch took 24 requirements, 24 criteria, 16 tasks, about 12,100 words of documents, 1 h 46 min from the approved spec to closing, and about 78 million tokens over the two days in the tool's dashboard, kit updates included. The owner found it slow, rigid and boring, and missed branches, readable commit messages and a version tag. What it did well: the independent check found that the default test command failed. **Not yet used on a real project.**
+
+- **Added** `nodfirst/playbooks/small.md` and **changed** `nodfirst/templates/feature-template.md` (0.2): a small feature on one page, one approval, every step in one run, in every profile. Constitution Section 1: size follows how much changes, sensitive areas decide the checks; standard always for payments, a new way to sign in, a new role, a migration that can lose data. `specify`, `specify-modes`, `plan`, `tasks`, `analyze`, `implement`, `verify`, `close`, `next`, `clarify`, `design`, `AGENTS.md`.
+- **Changed** C14: in a small feature `verify` covers its sensitive areas; with none, it runs only if the human asks. This is less checking than before, on purpose.
+- **Added** the project's Git habits (constitution Section 4, `init`, `adopt`, `profile.md`): one branch per feature, commit messages that say what changed with the last line `NodFirst: T6, feature 001`; `close` offers merge or pull request and the version tag.
+- **Added** *At release* in `close`: the checks for going online, gone through when it happens; `next` lists those still open and the open decisions whose moment has passed.
+- **Added** C5: tests that write refuse to start on a database or service that is not for tests; test-only code stays out of what is published; `verify` checks both. In that run the new tests wrote to whatever database the settings named.
+- **Added** gates that already failed before a feature ask for no new problem (`implement`, `verify`, `adopt`); gates are run exactly as the profile writes them.
+- **Changed** `AGENTS.md`: a new chat at the end of every phase and after about three tasks; `implement` offers, in Solo and Team, the rest of the phase in one run; no criterion may force a control that does nothing; a plain sketch of the screens in the plan when the design phase is skipped.
+- **Fixed** `verify` and `close`: the sign of success is the product's, not the feature's; a check report is committed with the next checkpoint; a feature missing from the roadmap is added at closing.
+- **Changed** `nodfirst/manual.md` (0.12.0), `README.md`, the command files, `maintainers/tools/`.
+- **Size of the rules.** `AGENTS.md`, constitution and playbooks: 20,791 words (19,354 before), mostly the new playbook. Kit files read for a small feature, with the base files once per chat and two chats: about 14,000 words, from about 17,900 (about 7,900 with no sensitive area). A standard feature reads about 6% more than before.
+
 ## [0.11.2] — 2026-12-23 — never approve what you cannot see
 
 **Updating from 0.11.1:** paste the installation sentence of the README, then `/nf-start update` (in Grok Build it replaces the command files).

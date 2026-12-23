@@ -1,5 +1,5 @@
 ---
-description: NodFirst – Read-only consistency check of spec, plan and tasks.
+description: NodFirst – Read-only consistency check of spec, plan and tasks (standard size).
 agent: agent
 ---
 

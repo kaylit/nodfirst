@@ -6,7 +6,7 @@
 **Output:** the spec updated in place (revision rules of `nodfirst/playbooks/specify-modes.md`, Mode B), with no open questions left. When the human says the spec is clarified, the agent records the status `Clarified` (C2).
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`, the active feature's `spec.md` (small: Part 1 of `feature.md`), the other specs (for terms and overlaps), and any reference material the human attached or listed in the spec (images, documents, links).
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/spec-template.md`, the active feature's `spec.md` (small: `feature.md`), the other specs (for terms and overlaps), and any reference material the human attached or listed in the spec (images, documents, links).
 
 ## Preconditions
 - The spec exists and has status `Draft`. If it is already `Approved`, stop and ask whether to reopen it.

@@ -10,7 +10,8 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - Next steps live in `ROADMAP.md`.
 
 ## Rules for editing the kit
-- `AGENTS.md`, the constitution and the playbooks together do not grow in words: what is added is paid for by a repetition removed (0.11.2: 19,354 words).
+- Keep what each step reads short: an addition is paid for by a repetition removed, or its reason is in the changelog. `AGENTS.md`, constitution and playbooks together: 20,791 words in 0.12.0 (19,354 before; most of the difference is `small`, read instead of `plan`, `tasks`, `analyze` and `implement`).
+- **Going back** to an earlier version for new installations: `git revert` the release commit and push `main`, so that `INSTALL.md`, `VERSION` and the manual agree again; tags are never moved or deleted. A project that already updated: replace `nodfirst/` and the NodFirst block of `AGENTS.md` with those of the earlier tag, and its command files.
 - No language, framework or platform is assumed: rules use neutral words, and the agent looks up the project's own technology.
 - A playbook may send the agent to a second file for a rare case (`close.md`, `specify-modes.md`): no command of its own, listed in `PARTS` of `build_site.py`.
 - Keep playbooks short and one-line-prompt friendly: rules in the playbook, not in the prompt.

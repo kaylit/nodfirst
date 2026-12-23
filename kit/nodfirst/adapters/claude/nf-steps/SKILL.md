@@ -1,6 +1,6 @@
 ---
 name: nf-steps
-description: NodFirst – Break the approved plan into small, ordered, verifiable tasks.
+description: NodFirst – Break the approved plan into small, ordered, verifiable tasks (standard size).
 argument-hint: optional feature number
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: nf-plan
-description: NodFirst – Turn the approved spec into a technical plan, one decision at a time (small feature: plan and steps).
+description: NodFirst – Turn the approved spec into a technical plan, one decision at a time (standard size).
 argument-hint: optional feature number
 disable-model-invocation: true
 ---

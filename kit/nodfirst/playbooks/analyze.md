@@ -1,15 +1,15 @@
 # Playbook: Analyze
 
-**Version:** 0.6 (used on thirteen runs; 0.5 and 0.6 changes not yet proven)
-**Purpose:** a read-only consistency check across constitution, spec, design (if any), plan and tasks, before implementation starts. It can be run again after any revision.
+**Version:** 0.7 (used on sixteen runs)
+**Purpose:** a read-only consistency check across constitution, spec, design (if any), plan and tasks, before implementation starts.
 **Prompt:** `/nf-check` (or mention `nodfirst/playbooks/analyze.md`) (add a feature number only if it is not the active one).
 **Output:** `specs/NNN-feature-name/analysis.md` (the only file you may create or overwrite). Nothing else changes.
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/approvals.md`, the modules it lists (`nodfirst/modules/`), and for the active feature: `spec.md`, `plan.md`, `tasks.md` and `design.md` if it exists (small: `feature.md`), and the previous `analysis.md` if it exists. A sketch has no analysis.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/approvals.md`, the modules it lists (`nodfirst/modules/`), and for the active feature: `spec.md`, `plan.md`, `tasks.md` and `design.md` if it exists, and the previous `analysis.md` if it exists. A small feature and a sketch have no analysis.
 
 ## Preconditions
-The spec, plan and tasks exist (small: both parts of `feature.md`).
+The spec, plan and tasks exist.
 **Independence:** if this chat wrote or changed them, say so in the header and offer, in one line, a new chat (open a new conversation and type `/nf-check`) or continuing with the limit recorded.
 
 ## Instructions for the agent
@@ -19,7 +19,7 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
 1. **Read** every file completely.
    **Re-check after fixes.** When the only changes since the last run are fixes the human accepted as that run proposed them, check just those changes and every sentence that quotes what they changed; add to the header `Re-check <date>: fixes applied <IDs>; new findings: <IDs or none>`, then give the verdict (step 7) and stop.
 2. **Report approval status separately, never as a finding:** for spec, plan and tasks give Status, who approved and when (`project/approvals.md`, or, before kit 0.11.0, the document's header; report `Approved` with neither), and whether the file was **modified after its approval** (compare content with the other files' change logs and dates), except changes recorded in a change log as a lighter case (constitution, Section 4). Open questions and open change requests go here too.
-3. **Build the traceability matrix** (small feature: no matrix; the findings say what is missing): each active requirement → the acceptance criteria that **prove** it → plan section and test level → tasks → the test the plan or task names, if any. Withdrawn items are listed apart. Add a second table: each criterion → task → test, with "does the test really verify it?".
+3. **Build the traceability matrix**: each active requirement → the acceptance criteria that **prove** it → plan section and test level → tasks → the test the plan or task names, if any. Withdrawn items are listed apart. Add a second table: each criterion → task → test, with "does the test really verify it?".
 4. **Run all these checks to the end,** even after a Critical, and record each problem as a finding: one run reports everything, of every severity.
    - **Proof:** every MUST requirement has at least one criterion that would **fail if the requirement were removed**. A criterion that lists the requirement in "Covers" but does not observe it is not proof.
    - **Contradictions:** for every token several criteria mention (a number, a form, singular/plural, a limit), read them side by side; do the same across spec, plan and tasks.
@@ -41,6 +41,5 @@ You are a reviewer, not an editor. Follow `nodfirst/constitution.md`.
 
 ## Do not
 - Edit any file other than `analysis.md`.
-- Count approval state as a finding of Critical or High.
 - Raise severity to force action. Severity follows what is specified and tested.
 - Soften findings. If something cannot be verified, say so.

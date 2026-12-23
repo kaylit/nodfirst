@@ -43,7 +43,7 @@ LABELS = {
 }
 
 # Playbook files without a command of their own -> the manual page that explains them.
-PARTS = {"close": "check-and-close-a-feature", "specify-modes": "say-what-you-want"}
+PARTS = {"close": "check-and-close-a-feature", "small": "say-what-you-want", "specify-modes": "say-what-you-want"}
 
 # Menu titles that would clash with other pages of the site.
 MANUAL_TITLES = {"Modules": "Modules explained"}

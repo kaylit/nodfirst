@@ -2,6 +2,17 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.12.0
+- **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files of every tool (their descriptions changed).
+- **Small size, rewritten** (`playbooks/small.md`, `templates/feature-template.md`): one page, one approval for what, how and steps, all steps built in one run in every profile. It may now touch a product in use, sign-in or personal data: such **sensitive areas** (constitution, Section 1) add automated tests and an independent `verify` limited to them. With none, `verify` runs only if the human asks (C14).
+- **Work in progress.** A standard feature goes on as it began: same files, same branch, no change of size. A small feature with a two-part `feature.md`: `small`, last section. Commits already named `T<n> done` stay as they are and are still recognised.
+- **Profile, Section 2.** Read how each repository names branches, commit messages, merges and version tags, and propose the line `Git habits`, in every profile; `Branches and review (Team)` becomes `Review (Team)` and keeps what it says about review.
+- **Profile, Section 5, Baseline.** Propose adding the count of any gate that fails today (run it only if the human agrees). From now on that gate asks for no new problem.
+- **Tests and data (C5).** If existing tests write to a database, say in one line whether they refuse to start on one that is not for tests, without reading secrets, and propose a follow-up if they do not.
+- **Commits** say what changed; the last line is `NodFirst: T6, feature 001`. One branch per feature, fix or sketch, from the next one on.
+- **Closing** offers merge and version tag, adds the feature to the roadmap if missing, and names the open decisions that are due; *At release* lines are gone through when the product goes online. Lines still open in features already closed: mention them once.
+- **Sign of success** in `project/business.md` is the product's. If a closed feature replaced it with its own, propose to correct it.
+
 ## 0.11.2
 - **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and **in Grok Build (formerly Cursor) the command files** in `.cursor/commands/`. The command files of the other tools did not change; nothing changes in `project/`.
 - **Grok Build:** ask every question as text with numbered options, this update included; never with `AskQuestion`, whose window can hide the text written before it.

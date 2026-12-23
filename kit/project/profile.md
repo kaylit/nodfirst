@@ -30,7 +30,8 @@ Rules for whoever fills this in:
 - **Git checkpoints:** <none | the agent commits after each approval | the human commits>
 - **Repositories:** <one | each app → its folder; the NodFirst repository: the root folder, or none (no checkpoints for NodFirst files)>
 - **Where commits go:** <one repository | code in the repository of the app a task changes; NodFirst files in the NodFirst repository>
-- **Branches and review (Team):** <branch per feature, pull request, required reviewers, CI>
+- **Git habits:** <branch names, commit message style, merge or pull request, version tags; read from the history, or the defaults of the constitution, Section 4>
+- **Review (Team):** <pull request, required reviewers, CI>
 
 ## 3. v1 scope
 **In scope**
@@ -53,7 +54,7 @@ Rules for whoever fills this in:
 <!-- Filled by the scaffolding task of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
 - **Set-up:** TBD
 - **Single quality command (runs every gate below; quiet options, so only the summary, failures and security warnings reach the chat):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
-- **Baseline:** <for each app: tests, failures, time, date | unknown (tests not run at adoption)>
+- **Baseline:** <for each app: tests, failures, time, date, and the count of any gate that already fails | unknown (tests not run at adoption)>
 - **Other:** TBD
 
 ## 6. Quality gates (a task is done only if all pass)

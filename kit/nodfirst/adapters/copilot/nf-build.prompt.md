@@ -1,5 +1,5 @@
 ---
-description: NodFirst – Carry out the next task (or a named one): tests first, then code.
+description: NodFirst – Carry out the next task (or a named one), or all the steps of a small feature: tests first, then code.
 agent: agent
 ---
 

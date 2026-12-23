@@ -10,7 +10,7 @@
 
 ## Preconditions
 - The spec is `Approved` (`Clarified` is not enough).
-- This phase is optional. Skip it when the screens are trivial and the spec already describes their states. A small feature has none: its screens are in Part 1 of `feature.md`.
+- This phase is optional. Skip it when the screens are trivial and the spec already describes their states. A small feature has none: its screens are sketched in `feature.md`.
 
 ## Reference material (how to treat what the human provides)
 

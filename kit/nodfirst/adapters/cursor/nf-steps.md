@@ -1,6 +1,6 @@
 # nf-steps
 
-Break the approved plan into small, ordered, verifiable tasks.
+Break the approved plan into small, ordered, verifiable tasks (standard size).
 
 Follow `nodfirst/playbooks/tasks.md` exactly, from its "Context to read" to its "Stop".
 Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.

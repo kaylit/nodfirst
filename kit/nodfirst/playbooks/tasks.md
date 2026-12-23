@@ -3,7 +3,7 @@
 **Version:** 0.6 (used on six projects; 0.6 changes not yet proven)
 **Purpose:** break an approved plan into small, ordered, verifiable tasks.
 **Prompt:** `/nf-steps` (or mention `nodfirst/playbooks/tasks.md`) (and a feature number only if it is not the active one).
-**Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`. A small feature has no `tasks.md`: its steps are in Part 2 of `feature.md`, written by `plan` with these rules.
+**Output:** `specs/NNN-feature-name/tasks.md`, status `Draft`. A small feature has none: its steps are in `feature.md`.
 
 ## Context to read
 `AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/tasks-template.md`, the active feature's `spec.md` and `plan.md` (and `design.md` if any).

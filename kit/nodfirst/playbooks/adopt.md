@@ -1,6 +1,6 @@
 # Playbook: Adopt (existing project)
 
-**Version:** 0.6 (used once, on a live product with three repositories; 0.5 and 0.6 changes not yet proven)
+**Version:** 0.7 (used once, on a live product with three repositories; changes since not yet proven)
 **Purpose:** bring NodFirst into a project that already has code: write the project profile from what exists, describe today's behaviour as a starting spec, and list the risks, so that new features follow the normal cycle.
 **Prompt:** `/nf-adopt` (or mention `nodfirst/playbooks/adopt.md`) and a few lines about the project and what you want to do next with it.
 **Output:** `project/profile.md`, `project/approvals.md`, `specs/000-current-behaviour/spec.md` (status `Draft`), `project/roadmap.md`, `project/lessons.md`, `project/behaviour.md`, command files for the human's tool. **No change to the existing code.**
@@ -12,11 +12,11 @@
 
 Follow `nodfirst/constitution.md`, especially C1, C2, C3 and C13. Until the working profile is chosen, speak as in the **Guided** profile.
 
-1. **Do steps 1 to 4 of `init`** (preconditions, goal and restatement, working profile, Git), with two differences: the existing code is expected, and the residue audit lists only leftovers of the kit or of another project, never the project's own files. **Several Git repositories** (for example one per app): list them, ask where code commits go (default: the repository of the app a task changes) and whether NodFirst's own files get a repository of their own; if the root folder is not one, offer `git init` there with the app folders in `.gitignore`, or no checkpoints for those files. Record it all in the profile, Section 2.
+1. **Do steps 1 to 4 of `init`** (preconditions, goal and restatement, working profile, Git), with two differences: the existing code is expected, and the residue audit lists only leftovers of the kit or of another project, never the project's own files. **Several Git repositories** (for example one per app): list them, ask where code commits go (default: the repository of the app a task changes) and whether NodFirst's own files get a repository of their own; if the root folder is not one, offer `git init` there with the app folders in `.gitignore`, or no checkpoints for those files. Read the Git habits of each repository. Record it all in the profile, Section 2.
 2. **Map the existing project** (read as AGENTS.md says; run nothing that changes state; before reading data files, exports or test fixtures, say once that real personal data found there is handled as C6 says):
    - kind of project and matching modules (with the proven-state warning of `init`, step 5.2);
    - languages, frameworks and runtimes with their versions, from the project files;
-   - how to install, build, run and test it (from README, package files, scripts, CI); **run the test command once** if the human agrees, and record the result (number of tests, failures, time); record it, or `unknown (tests not run at adoption)`, as the Baseline of each app in the profile, Section 5;
+   - how to install, build, run and test it (from README, package files, scripts, CI); **run the test command once** if the human agrees, and record the result (number of tests, failures, time); record it, or `unknown (tests not run at adoption)`, as the Baseline of each app in the profile, Section 5, with the count of any gate that fails today (for example 199 lint errors): from then on that gate asks for no new problem;
    - main areas of the code and what each does, in plain words;
    - where data is stored, which external services are called, how users sign in (if they do), where secrets come from (names only, never values).
 3. **Interview the human** only for what the code cannot tell you (topics of `init`, step 5): who uses it, what must not break, what is planned next, quality expectations, legal regimes; then the business research of `init` step 5, which drafts `project/business.md`. For a product already used by people, with payments or personal data, the default is to do it now; if the human postpones it, name in one line what stays unchecked (for example privacy notice, newsletter consent, cookies) and add it to the follow-ups, right after a missing test runner or quality command. Ask only what the code cannot tell you and has no safe default; one at a time in the Guided profile.

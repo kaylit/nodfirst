@@ -1,6 +1,6 @@
 ---
 name: nf-steps
-description: NodFirst – Break the approved plan into small, ordered, verifiable tasks. Use only when the user explicitly invokes nf-steps.
+description: NodFirst – Break the approved plan into small, ordered, verifiable tasks (standard size). Use only when the user explicitly invokes nf-steps.
 ---
 
 Follow `nodfirst/playbooks/tasks.md` exactly, from its "Context to read" to its "Stop".

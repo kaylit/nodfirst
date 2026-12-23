@@ -1,6 +1,6 @@
 # Playbook: Fix (light track)
 
-**Version:** 0.7 (used once, on a security-relevant fix; several repositories and reading the code first not yet proven)
+**Version:** 0.8 (used once, on a security-relevant fix; changes since not yet proven)
 **Purpose:** a bug fix, or a small change to one behaviour, without the full cycle (constitution, Section 1, light track).
 **Prompt:** `/nf-fix` (or mention `nodfirst/playbooks/fix.md`) and, below it, what is wrong or what should change, in your own words.
 **Output:** `specs/NNN-short-name/spec.md` with `Track: Light`, a test, the change, and the records updated.
@@ -27,7 +27,7 @@ Follow `nodfirst/constitution.md`, especially C1, C2, C5 and C11.
    - Report in at most five lines (what works now, gates with the number of tests, what the human must do, deviations and interpretations); Before, tests added and files in the commit message.
 6. **Short verification:** re-read the criteria of the light spec against the code and the test, and list any other behaviour the change could affect, with the tests that cover it. Say whether the fix is **security-relevant** (it touches input validation, access checks, secrets, request metadata, logging of personal data, or an accepted security finding).
 7. **Stop.** When the human accepts the report:
-   - **Not security-relevant:** the fix is finished. For a change (not a bug), update its lines in `project/behaviour.md`. Set `Active feature: none` (profile, Section 0) and, with git checkpoints, commit (`fix NNN done`; several repositories: as `implement` says).
+   - **Not security-relevant:** the fix is finished. For a change (not a bug), update its lines in `project/behaviour.md`. Set `Active feature: none` (profile, Section 0) and, with git checkpoints, commit (constitution, Section 4), then offer to bring it together (`close`, step 5).
    - **Security-relevant:** commit as above, keep the fix as the active feature, and recommend `/nf-review` in a new chat. The fix is finished when the human closes it (`/nf-review close`).
    Light fixes have no line in `project/roadmap.md`; do not add one.
 

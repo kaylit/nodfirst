@@ -1,16 +1,16 @@
 # Playbook: Plan
 
-**Version:** 0.7 (used on six projects; 0.7 changes not yet proven)
+**Version:** 0.8 (used on seven projects; 0.8 changes not yet proven)
 **Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
 **Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one).
-**Output:** `specs/NNN-feature-name/plan.md`, status `Draft`; for a small feature, Part 2 of `feature.md` (plan and steps together, one approval).
+**Output:** `specs/NNN-feature-name/plan.md`, status `Draft`. A small feature has no plan of its own: follow `nodfirst/playbooks/small.md`.
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md` (small: `nodfirst/templates/feature-template.md` and `nodfirst/playbooks/tasks.md`), the active feature's `spec.md` or Part 1 of `feature.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
+`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md`, the active feature's `spec.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
 
 ## Preconditions
-- The spec (small: Part 1) is `Approved` and its "Open questions" are empty. `Clarified` is not enough: the human must approve the spec. If not, stop and say so (C2).
-- If the feature has a UI and the human wants a design phase, `design.md` should exist first; otherwise ask whether to skip it (small: no design phase).
+- The spec is `Approved` and its "Open questions" are empty. `Clarified` is not enough. If not, stop and say so (C2).
+- If the feature has a UI and the human wants a design phase, `design.md` should exist first; otherwise ask whether to skip it. Skipped: the plan shows a plain-text sketch of each new screen, approved with it.
 
 ## Instructions for the agent
 
@@ -34,12 +34,12 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - Record each decision as context, options, decision, consequences (C10) **when it had real alternatives, a cost, an account or a lasting effect**; any other choice takes one line (choice and reason). Give an example of use from the caller's side when the decision shapes a public interface.
    - Pin container image tags and tool versions; never `latest`. State the **version rule** for development tools (for example: patch and minor updates allowed to fix a known vulnerability); it decides the lighter case of constitution Section 4.
    **Security checks for every mechanism:** apply the active modules' checklists (for web: client-controlled values, who can read and write each client-side mechanism, cookie lifetime and attributes, keyed hashes for low-entropy identifiers, library defaults, counters and windows).
-   - Check **every** constitution rule; the plan lists only the rules with an exception or a feature-specific note, and closes with the template's line for the others. Never write the approval status of the plan.
+   - Check **every** constitution rule; the plan lists only the rules with an exception or a feature-specific note, and closes with the template's line for the others.
 3. **Write `plan.md`** from the template:
    - Map every handoff item to a mechanism or an open question.
    - Security and privacy: for each point of the spec, cited by ID, the mechanism and how it is tested, one line each; then threats from the module checklists that the spec does not name.
    - **Test strategy:** every criterion gets a level, grouped by level and cited by ID; the criterion's example is the test input (C13, say each thing once). List a criterion on its own only when its test needs more than its example: an input that a weaker implementation would pass, a prepared state, a manual check. Name the test infrastructure (runner, fixtures, services) and where it comes from, and the check that tests carry criterion IDs (C4).
-   - **Checks by size.** Browser or device tests: one configuration at each task, every configuration the profile names at the end of each phase and of the feature. Small feature: accessibility by the automated check plus a keyboard pass by the human; checks that need the published product (live headers, speed on the real network) at publishing, not before. Logic tests are never reduced.
+   - **Checks by size.** Browser or device tests: one configuration at each task, every configuration the profile names at the end of each phase and of the feature. Checks that need the published product (live headers, speed on the real network) come at publishing, not before. Logic tests are never reduced.
    - Interfaces: only those other code or other people call, citing requirement IDs; N/A when there are none. Dependencies are justified (C8).
    - User-facing texts the plan fixes (messages, labels) are proposed in a table and approved before the plan is approved.
    - **Technical context lists the tools and runtimes** needed on the machine, each with its verification command.
@@ -52,11 +52,7 @@ You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1,
    - Every deferral is resolved or an open question; **no open question remains in a plan proposed for approval.**
    - No decision without the human's confirmation; no unverified fact stated as certain.
    - Machine identifiers are English; user-facing text follows the project language.
-   - Nothing adds behaviour the spec does not describe (C1).
 6. **Stop.** Show "What you are approving" first; then decisions taken, decisions pending, assumptions, spec change requests, open questions and **interpretations**. Do not create tasks or code (C2).
-
-## Small feature
-Write Part 2 of `feature.md` instead of `plan.md` and `tasks.md`: the choices, data, tests and steps, following this playbook and `tasks` in short form, within the template's word limit. Same preconditions, decisions and stop; one approval. Part 1 is not changed: a gap in it is a change request.
 
 ## Checklist for every project (core)
 State where state lives; how failures surface to callers; what is logged; what the tests run against; tools and versions.
