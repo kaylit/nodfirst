@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.13.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.14.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -34,7 +34,7 @@ It works in four moves:
 1. **You say what you want.** The agent looks at the code and at what could go wrong.
 2. **It says what will change, and you say yes.** A few lines in the chat for something simple; one page for a feature; a spec and a plan only for the few things that really need them.
 3. **It builds it in one go,** with tests. If you keep saved copies with Git, a small program looks at each one: passwords left inside, tests that fail, work you have not approved.
-4. **You try it.** If it touches something delicate, another agent, in a fresh chat, first tries to get in where it should not.
+4. **You try it.** If it touches something delicate, another agent, in a fresh chat, first tests on a copy whether someone could see or do what they should not.
 
 **Nothing is built until you say yes.** That is the heart of the method, and the reason for the name.
 
@@ -133,7 +133,7 @@ For an **empty** folder: on the NodFirst page on GitHub, click the green **Code*
 # Your first ten minutes
 
 ## 1. Write your first message
-When the kit is in your folder, the agent offers to start: choose it, and say your idea in a few words. In a new chat, or if you copied the kit by hand, type this, with your own idea after it:
+When the kit is in your folder, the agent offers to start: choose it, and say your idea in a few words. If it is only a trial, add "it is a prototype, with invented data, only on my computer": the set-up is much shorter. In a new chat, or if you copied the kit by hand, type this, with your own idea after it:
 
 ```
 follow nodfirst/playbooks/init.md
@@ -142,13 +142,15 @@ A personal habit diary: I tick off a few habits each day and see how many days i
 
 For a project that **already has code**, write `follow nodfirst/playbooks/adopt.md` instead ([Adopt a project that already has code](#adopt-a-project-that-already-has-code)).
 
-The short commands do not exist yet, which is why this message names the file. At the end, the agent installs them for your tool, and from then on you type `/nf-idea` instead of the file name. (In Codex, commands start with `$`.)
+The short commands do not exist yet, which is why this message names the file. The agent installs them only after you approve the summary (step 3); from then on, in a new chat, you type `/nf-idea` instead of the file name. (In Codex, commands start with `$`.)
 
 ## 2. Answer the questions
 The first question is the most important: **what problem do you want to solve, and for whom?** Then: **in a month, what would tell you it was worth it?**, with a few examples to pick from, or "not sure yet". Then the agent asks how you want to work, looks up what your kind of business must or should do, and proposes choices you accept or correct. You can always answer "your suggestion" or "I don't know". The details are in [Start a new project](#start-a-new-project).
 
 ## 3. Approve the summary
-The agent shows a summary, starting with what you may have taken for granted, and waits. The project files are already there as drafts, for you to read; when you approve, they become valid and the agent installs the commands.
+The agent shows a summary, starting with what you may have taken for granted, and waits. The project files are already there as drafts, for you to read; when you approve, they become valid and the agent installs the commands. Your tool may ask your permission to write in hidden folders such as `.agents` or `.git`: that is where the commands and the saved copies go, and it is normal.
+
+**Then open a new chat.** The agent gives you the words to paste. The set-up fills a chat, and everything in it would be processed again at every step of the building.
 
 ## 4. Then, for each thing you want to build
 Say it, in your own words: `/nf-idea` and your idea, or `/nf-fix` and what is wrong. The agent chooses the lane and tells you why.
@@ -159,7 +161,7 @@ Say it, in your own words: `/nf-idea` and your idea, or `/nf-fix` and what is wr
 | **One page** | most features | answer a few questions, approve one page, try the result |
 | **Full** | taking payments, a new way to sign in, a new role, moving stored data; or something too big for a page | approve a spec, then a plan; have it reviewed in a new chat; try the result |
 
-If a page touches something delicate, such as sign-in or people's data, the agent asks for one more thing before you close it: `/nf-safe` in a new chat, where it tries to get through.
+If a page touches something delicate, such as sign-in or people's data, the agent asks for one more thing before you close it: `/nf-safe` in a new chat, which tests that part on a copy, then closes the page with you.
 
 To try an idea first, ask for a sketch ([Say what you want](#say-what-you-want)). Before your product goes online, run `/nf-safe` on all of it ([Check if your app is safe](#check-if-your-app-is-safe)).
 
@@ -280,7 +282,7 @@ Help for one task at a time. Each guide says when you need it, what the agent do
 
 **When:** your project folder holds only the kit, and you want to set NodFirst up. Command: [/nf-start](#nf-start).
 
-It takes two rounds of questions and one approval.
+It takes two rounds of questions and one approval. For a prototype it is shorter: see [A prototype](#a-prototype).
 
 | The agent | You |
 |---|---|
@@ -301,21 +303,27 @@ You may answer "I don't know" or "ok" to everything: the agent then takes its ow
 ## Which kind of project?
 NodFirst has **modules**: extra rules for each kind of project (websites, phone apps, AI features, automations…). The agent proposes the ones that fit, and you confirm. Most products need two. If a module has not been fully proven on real projects, the agent says so once. See [Modules](#modules).
 
+## A prototype
+Say that it is a prototype, with invented data, only on your computer. The agent then asks only what is missing, writes a short profile, and shows one summary: what comes first, the technology it proposes and what that means for you, what is postponed. It does not look into laws and risks, and says so.
+
+Before real people's data, money or going online, type `/nf-start complete`: the agent asks the rest and does the research. It reminds you when that moment comes.
+
 ## Postponing the business research
-For a quick prototype, or a project whose business you know well, you can postpone the research. Your business page then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the product goes online.
+For a project whose business you know well, you can postpone the research. Your business page then keeps only your goal, and the agent reminds you before the first feature with personal data or payments, and before the product goes online.
 
 ## Before you approve
 - Can you read the summary and recognise your project?
 - Does the business page name the risks of your business, including those you had not thought of?
 - Is the way of working right for you?
 - Is there **one single check** (one command) that will test everything? It may still say "TBD" until the project is built; that is normal.
+- If the agent proposed a technology, does the summary name it, and say what it means for you?
 - Are the exceptions to the standard rules written, with a reason? (for example "this library has no screens, so accessibility does not apply")
 - Do the open decisions say *when* they will be decided?
 
 ## What you get
 The project profile (`project/profile.md`), the record of your approvals (`project/approvals.md`), your business page (`project/business.md`), the roadmap (`project/roadmap.md`: the features in order; if your first version fits one screen, expect **one** feature), the behaviour page (`project/behaviour.md`: what your product does, empty for now), and the short commands for your tool.
 
-> **Stop the agent if:** it chooses a technology, a paid service or an account for you without asking, or starts building the product before you approved the summary. (Writing the project files as drafts is normal.)
+> **Stop the agent if:** it chooses a paid service or an account for you without asking, picks a technology without naming it in the summary, or starts building the product before you approved the summary. (Writing the project files as drafts is normal.)
 
 **Next:** [Say what you want](#say-what-you-want)
 
@@ -374,18 +382,19 @@ The agent reads the code, chooses the lane and tells you why in one line. You ca
 | **Full** | taking payments, a new way to sign in, a new role, moving stored data in a way that could lose it; or too big for a page | a spec, then a plan with its steps, an approval for each, an independent review |
 | **Sketch** | only if you ask: you want to try an idea first | one short file and a prototype labelled "not verified": not to be put online, nor used with real people's data |
 
-**Large and delicate are two different things.** How much there is to do decides the lane; how *delicate* it is decides the checks. Delicate means: sign-in, accounts and permissions; personal data; money; deleting data; secrets; anything open to anyone; a format others rely on. A page that touches one of these says so, those parts always have automatic tests that try to get through, and `/nf-safe` tries again in a new chat. On security, people's data, costs and what cannot be undone, the agent always asks you.
+**Large and delicate are two different things.** How much there is to do decides the lane; how *delicate* it is decides the checks. Delicate means: sign-in, accounts and permissions; personal data; money; deleting data; secrets; anything open to anyone; changing a format others rely on. A page that touches one of these says so, those parts always have automatic tests that try to get through, and `/nf-safe` makes its own attempts in a new chat. On security, people's data, costs and what cannot be undone, the agent always asks you.
 
 ## How one page goes
 1. `/nf-idea` and your idea. If something is unclear, the agent asks everything in one message, each question with its suggestion: "ok" is a complete answer.
 2. You read the page: what changes, a sketch of the screen, the choices, the steps. You say yes once.
 3. The agent builds everything. It stops only if a check stays red, the page turns out wrong, or it needs you. Want to look at every step? Say "stop after every step".
-4. It gives you a few lines to try, all together. If something delicate is involved, it asks you to run `/nf-safe` in a new chat first.
-5. You answer in your own words. What is wrong is fixed at once; when all is well, the feature is closed.
+4. It gives you a few lines to try, all together. Trying is yours: a minute with the real thing.
+5. You answer in your own words. What is wrong is fixed at once. If something delicate is involved, you do this in a new chat, starting with `/nf-safe`.
+6. One question closes everything: the page, a lesson if there is one, and with Git bringing the work into the main line. One yes, or strike out what you do not want.
 
 If the work turns out larger or more delicate than expected, the agent stops and says so; what is built stays.
 
-> **Not yet proven:** the lanes were redrawn in 0.13.0. One page was tried by the maintainer's agent on a small practice app; no lane has been used on a real project yet.
+> **Not yet proven:** the lanes were redrawn in 0.13.0. The author used Quick and One page once each, on a small prototype; the Full lane has not been used yet. The shorter set-up and closing of 0.14.0 have not been used.
 
 ## Before you say yes to a page
 - Is it what you want? Is there anything you did **not** ask for?
@@ -572,7 +581,7 @@ The agent takes the steps in order: tests, code, checks, a saved copy, then the 
 |---|---|---|
 | **Quick** | its tests, and your look at the result | nothing to close |
 | **One page,** nothing delicate | its tests, and your trial | your answers close it |
-| **One page,** something delicate | also `/nf-safe` in a new chat: it tries to get through that part | then your answers close it |
+| **One page,** something delicate | also `/nf-safe` in a new chat: it tests that part with attempts of its own | in that same chat, with your answers |
 | **Full** | `/nf-review` in a new chat | `/nf-review close` |
 
 **Why a new chat.** The agent that wrote the code should not be the only one to say it is right. In a new chat, ideally with a different model, it reads only the files. See [Independent verification](#independent-verification).
@@ -587,6 +596,8 @@ The agent opens the product, or tells you how, and gives you a few lines: what t
 
 A "no" is fixed and tried again. A "not now" stays open: you can answer later, or accept it when you close.
 
+**These lines are yours.** The agent has already run its tests: what it cannot know is whether the result is what you meant. If you ask it to try them for you, it can, but the page will say so.
+
 ## The review of a large feature
 `/nf-review` runs the checks itself, says for each requirement whether it is *met*, looks for things **nobody asked for**, tries to get through, and writes `verification.md` with a verdict:
 - *not verified*: at least one serious problem (a security hole, lost data, missing behaviour, or people blocked or misled);
@@ -600,7 +611,7 @@ Then you decide:
 When only small problems are left, the agent says that closing is reasonable: each new run tends to find rarer cases.
 
 ## After closing: online
-With Git, the agent offers to bring the work into the main line (or to open a review request) and to add a version number, the way your project does it. It does only what you choose.
+With Git, bringing the work into the main line (or opening a review request) is part of the question that closes a page; after a large feature the agent offers it separately. A version number comes only if your project uses them. Nothing is sent online unless you ask.
 
 Some things can be checked only when the product goes online: a script to run first, a setting, a look at the real site. Tell the agent "I am putting it online": it goes through them with you, in the right order. If you have never run `/nf-safe` on the whole product, do it before.
 
@@ -625,13 +636,17 @@ Check if my app is safe: read https://raw.githubusercontent.com/kaylit/nodfirst/
 
 > **Example:** *Serious. Anyone signed in can read every customer's orders by changing the number at the end of the address. Tried: user A opened an order of user B. Fix: the server must check whose order it is.*
 
+**It must try, not only read.** Some tools refuse to make these attempts, or cannot start the copy. Then the first line of the report says "Read only", and the check stays open: try with another tool, or accept it knowingly.
+
+**For one page,** the answer is short, in the chat, with one line written on the page; no separate report.
+
 **Then you choose:** fix the serious ones, everything, some, or nothing. For each fix the agent first writes the attempt as a test, then closes the door, then tries again. If a key was exposed, removing it is not enough: you must change it where it was issued, and the agent tells you how.
 
 > **Your part:** the check needs settings for a test copy. Never let it use the real database, and never run it against a site that is not yours.
 
 **What it cannot do.** It never says "your app is safe": it says what it tried. It does not look at your hosting or at the accounts of the services you use. With payments, health data or many users, have a professional look too, before going online.
 
-> **Not yet proven:** tried on a public practice app made with faults on purpose, where it found all nine that its authors list, and six more. Not yet used on a real product.
+> **Partly proven:** on a public practice app made with faults on purpose it found all nine that its authors list, and six more. On the author's first small prototype it found a real error (a page that said "reserved" when nothing was), but the agent only read the code and ran the existing tests. Version 0.14.0 asks for real attempts, and to say so when there were none; that has not been used yet.
 
 **Next:** [Change your mind](#change-your-mind)
 
@@ -935,7 +950,7 @@ Every command, in plain words. After `/nf-start` or `/nf-adopt` your tool knows 
 | [`/nf`](#nf) | Where are we, and what now? |
 | [`/nf-idea`](#nf-idea) | Say what you want: the agent chooses the lane |
 | [`/nf-fix`](#nf-fix) | A bug, or one clear change |
-| [`/nf-safe`](#nf-safe) | Tries to get into your product, on a copy, and tells you what it found |
+| [`/nf-safe`](#nf-safe) | Tests, on a copy of your product, who can see or do what they should not |
 | [`/nf-build`](#nf-build) | Builds, or goes on from where it stopped |
 | | **Only for large or special work** |
 | [`/nf-plan`](#nf-plan) | How a large feature will be built, with its steps |
@@ -961,8 +976,9 @@ Each command follows its instruction file in `nodfirst/playbooks/`: that file is
 ```
 /nf-start A personal habit diary on my phone, no account.
 /nf-start update
+/nf-start complete
 ```
-The second form is for after a new version of NodFirst ([Update NodFirst](#update-nodfirst)).
+The second form is for after a new version of NodFirst ([Update NodFirst](#update-nodfirst)); the third finishes the short set-up of [a prototype](#a-prototype), before it becomes a real product.
 
 **What you get.** `project/profile.md`, `project/approvals.md`, `project/business.md`, `project/roadmap.md`, `project/behaviour.md`, `project/lessons.md`, the folders `specs/` and `docs/decisions/`, and the commands for your tool.
 
@@ -1155,7 +1171,7 @@ The second form is for after a new version of NodFirst ([Update NodFirst](#updat
 
 # /nf-safe
 
-**What it does.** Tries to get into your product as an outsider, or a curious user, would: on a copy, with invented people. Then it tells you in everyday words what someone could do.
+**What it does.** Tests your own product, on a copy with invented people: can an outsider, or a curious user, see or do what they should not? Then it tells you in everyday words what someone could do. For a page just built, it also closes it with you.
 
 **When.** Before going online; on a product already online that nobody has checked; after a page that touches something delicate. **In a new chat.**
 
@@ -1199,7 +1215,7 @@ Keep this page at hand. Lost? Type `/nf`.
 
 | You want… | You type | Before you say yes | New chat? |
 |---|---|---|---|
-| to set up (once) | `/nf-start <a few lines>`, or `/nf-adopt` if the code exists | you recognise your project · the risks of your business are named · what the agent decided by itself is fine |  |
+| to set up (once) | `/nf-start <a few lines>` (say if it is a prototype), or `/nf-adopt` if the code exists | you recognise your project · the risks of your business are named · what the agent decided by itself, technology included, is fine | then a new one |
 | a bug fixed, one clear change | `/nf-fix <what is wrong>` | the few lines say what you mean · then look at the result |  |
 | something new | `/nf-idea <idea>` | the page says what you want, and what was decided for you · the delicate parts are named · costs, accounts and data are clear · nothing you did not ask for · then try it | for each new idea |
 | to know if it is safe | `/nf-safe` | nothing to approve: read what someone could do, then choose what to fix | yes |
@@ -1307,9 +1323,11 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 
 | Part | State |
 |---|---|
-| The three lanes, the shorter rules, the steps inside the plan, building in runs, the living behaviour page, the shorter set-up | **new in 0.13.** One page was tried by the maintainer's agent on a small practice app (one feature, eight tests); Quick and Full not yet used; nothing yet on a real project |
-| The automatic checks | new in 0.13; tried only with their own tests, on Linux; not yet used on a Mac or on Windows |
-| `/nf-safe` | new in 0.13; tried by the maintainer's agent on a public practice app: all nine listed faults found, and six more; not yet used on a real product |
+| The short set-up of a prototype, one question to close a page, `/nf-safe` that closes the page | **new in 0.14, not yet used** |
+| The Quick and One page lanes, the shorter rules, the living behaviour page | used once each by the author, on a small prototype in Codex (0.13); not yet on a product in use |
+| The Full lane with the steps inside the plan, building in runs | new in 0.13, not yet used |
+| The automatic checks | used on one small prototype, on a Mac (0.13); their own tests pass on Linux; not yet used on Windows |
+| `/nf-safe` | tried by the maintainer's agent on a public practice app: all nine listed faults found, and six more; used once on a small prototype: one real error found, but no attempts of its own made (answered in 0.14, not yet proven) |
 | The earlier, longer forms of `/nf-start`, `/nf-idea`, `/nf-plan` and `/nf-build` | proven on two projects before the first release, used on three more after it |
 | Working profile Solo, Git checkpoints, command files for Grok Build (formerly Cursor) | used on two real projects |
 | `/nf-screens`, `/nf-review` (with its re-run rule), closing a feature after `/nf-review` | used on two real projects and two trial runs (closing six times, once after a partial verification) |
@@ -1367,6 +1385,19 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.14.0 — shorter chats, one question to close
+From the first measured use of 0.13, on a small prototype. The cost came mostly from one long chat, where each step carried everything said before.
+- **A new chat after the set-up.** The agent stops there and gives you the words to paste.
+- **A short set-up for prototypes.** Say it is a prototype with invented data: fewer questions, a shorter profile. `/nf-start complete` does the rest before it becomes a real product.
+- **One question closes a page:** the page, a lesson, bringing the work into the main line.
+- **`/nf-safe` for one page is shorter, and closes it** in the same chat. It must make attempts of its own; if it only read the code, it says so in the first line and the check stays open.
+- **Trying the result is yours.** The agent no longer offers to do it in your place.
+- **The technology is named** in the summary you approve, and the agent says when the commands will arrive.
+- **Adding an optional detail** to a file or a format, without breaking what exists, can be a quick change.
+- **A real browser once,** for anything with a screen: in that run it found a form that did not work although every test passed.
+- **What is less than before:** a prototype starts without the research on laws and risks; a page's safety check leaves one line, not a report.
+- **To update:** paste the installation sentence ([Update NodFirst](#update-nodfirst)), then accept `/nf-start update`.
 
 ## 0.13.0 — light by default, strict where it matters
 The method cost too much for what most work needs. This version changes what NodFirst is: no longer a series of documents, but a safety net.
@@ -1545,13 +1576,15 @@ NodFirst is free and open source (MIT licence). Your AI tool may need a plan: Cl
 
 ## How do I spend fewer tokens?
 Tokens are what your AI plan counts. What costs is not the length of the documents but the length of the chat: everything in it is processed again at every answer.
-- **A new chat for each new piece of work.** In a real run, a one-word answer late in a long chat used about 450,000 tokens.
+- **A new chat for each new piece of work,** and always after the set-up. In a real run, a one-word answer late in a long chat used about 450,000 tokens; in another, building in the same chat as the set-up made every step carry about 50,000 tokens it did not need.
+- **A prototype? Say so.** The set-up is much shorter.
+- **Try the result yourself.** Asking the agent to do your part cost, in one run, 600,000 tokens.
 - **Answer everything in one message.** "ok to all, but the second one is no" saves a round.
 - **Say clearly what you want.** An exact request goes through the Quick lane without a question.
 - **Do not ask for the Full lane** when one page is enough.
 - **Use a standard-speed setting:** in some tools the fast one costs more.
 
-NodFirst still uses more than asking the agent directly: it writes the page, the tests, and does the safety check. For someone who can judge the code alone, a clear and harmless change may not need it.
+NodFirst still uses more than asking the agent directly: it writes the page, the tests, and does the safety check. **Measured once,** on 24 December 2026, with the same small prototype in Codex: 21% of a five-hour allowance with NodFirst 0.13.0, set-up and safety check included; 5% with the tool's plan mode and a plain request to check its safety. Both versions had the same error, a confirmation shown when nothing had been saved: only NodFirst's check found it. Version 0.14.0 removes the waste that this run showed; how much it saves is still to be measured. For someone who can judge the code alone, a clear and harmless change may not need it.
 
 ## Can I add a tool that saves tokens?
 Yes. Tools that shorten command output or the agent's replies work alongside NodFirst, which already keeps reports short and reads only what the work needs. NodFirst does not make the agent write telegraphically: what you approve must stay clear. If you add such a tool, compare what your AI tool reports for the same kind of work with and without it.
@@ -1615,6 +1648,8 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | Nothing moves for many minutes | a test run waiting, often for a test server left running | "Are you stuck? Stop the servers you started and run the tests once." |
 | A saved copy is refused: "NodFirst: nothing was saved" | the automatic checks found something | let the agent fix the cause. If a harmless line looks like a secret, the message says how to mark it. Never accept "I will skip the check" |
 | "NodFirst checks not found" when saving | the `nodfirst` folder was moved or renamed | "Turn the automatic checks on again" |
+| The report of `/nf-safe` says "Read only" | the copy could not start, or the tool refused to make attempts | allow it to start the copy, or try with another tool; accept it only if you know what you leave open |
+| The agent answers your *Try it yourself* lines | those are yours | "Leave them open: I will try them" |
 | `/nf-safe` wants to use your real database or your live site | not allowed | "Stop. Only on a copy with invented data." |
 | The agent asks you to type a command | the next step should be a choice | "Offer it as a choice and start it when I choose" |
 | The agent uses technical words | the plain-language rule is not followed | "Explain this in everyday words and say what it changes for users." If it keeps happening, check that the profile says Guided |
@@ -1628,7 +1663,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | The agent says "tests pass" but shows nothing | an unverified claim | "Show the command and its result" |
 | A version, price, law, limit or security choice has no source | it may come from memory, and be out of date | "Search for it now and tell me the source and the date" |
 | The file for n8n, Make or another tool does not import | it does not match the version you use | tell the agent your tool's version (in the tool's settings or help page) and ask it to check that version's documentation and write the file again |
-| The `/nf…` commands do not appear | the command files are not installed for your tool | "Install the NodFirst commands for <your tool>" (the agent follows `nodfirst/adapters/README.md`), or write "follow `nodfirst/playbooks/<name>.md`" |
+| The `/nf…` commands do not appear | you have not approved the set-up yet (they arrive after your yes, in a new chat), or they are not installed for your tool | after the yes: "Install the NodFirst commands for <your tool>" (the agent follows `nodfirst/adapters/README.md`), or write "follow `nodfirst/playbooks/<name>.md`" |
 | The agent ignores a file | it did not read it | name the file in your message, or "Read the Context to read list of the playbook" |
 | The agent reads or prints a password | not allowed | stop, change that password, tell the agent never to read secrets |
 

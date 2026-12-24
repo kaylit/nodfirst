@@ -12,7 +12,7 @@ For any request that changes the product, with or without a command: read `proje
 | **One page** | everything else that fits one page and six steps, sensitive areas included | `nodfirst/playbooks/small.md` |
 | **Full** | taking payments, a new way to sign in, a new role, a migration that can lose data; or too big for a page | `nodfirst/playbooks/specify.md` |
 
-**Sensitive areas:** sign-in, accounts and permissions; personal data; money; deleting or overwriting data; secrets; anything open to people who are not signed in that writes or reveals data; a format or interface others rely on. In doubt it is sensitive, and never Quick. If the work turns out bigger or more delicate than its lane, stop, say so and move up.
+**Sensitive areas:** sign-in, accounts and permissions; personal data; money; deleting or overwriting data; secrets; anything open to people who are not signed in that writes or reveals data; changing a format or interface others rely on (not an optional addition that nothing existing notices). In doubt it is sensitive, and never Quick. If the work turns out bigger or more delicate than its lane, stop, say so and move up.
 
 Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; trying an idea → a sketch, `specify.md`; set-up → `init.md` or, with existing code, `adopt.md` (all in `nodfirst/playbooks/`). Read only the files a playbook names. `nodfirst/constitution.md` is for the Full lane, set-up and reviews; a rule cited as "C5" is there.
 
@@ -20,7 +20,7 @@ Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; 
 - **A yes before building.** Only the human approves, never silence. Quick: the yes in the chat is enough. One page and Full: add one line to `project/approvals.md`, then set `Status` in the document. No line, not approved; if the human refuses that line, not approved.
 - **Do not invent.** No feature, dependency, licence or setting nobody asked for. Choices with a safe default: take it and list it. Words that can be read in two ways: say which reading you chose. Security, personal data, costs and what cannot be undone: ask.
 - **Search the web, do not remember.** Before proposing a technical choice, a delicate mechanism or a fact that changes (versions, prices, laws, limits, formats), look up what is recommended **today**: official documentation, standards and security guidance first; give source and date. The kit's own lists are a starting point: look for anything newer. If you cannot search, say so and mark it "not checked"; never write that a search was done if it was not. A change that needs none of this (a text, a colour, an obvious bug) needs no search.
-- **Never claim a check that did not run.** Say what you could not try.
+- **Never claim a check that did not run.** Say what you could not try. The *Try it yourself* lines are the human's: do not offer to do them, never mark them for them.
 - **Secrets and people's data:** never read, print or commit secrets; no real personal data in tests, examples or logs; if the human's material holds some, say so once and write invented data instead. Tests write only to a local or test database.
 - **Tests** for logic on data, money or security, seen failing first; for a bug, a test that reproduces it. Never weaken a test to pass.
 - **Automatic checks:** if the profile says they are on, every commit runs them. Never skip them (`--no-verify`) or edit them: fix the cause or tell the human.
@@ -36,7 +36,7 @@ Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; 
 - **Show what you ask about:** the exact text in the chat, or a link to the file (`[specs/001-name/feature.md](specs/001-name/feature.md)`), before the question.
 
 ## Spending little
-Everything in the chat is processed again at every reply. Search before opening long files; read only the part you need, once. Group independent readings, edits and commands. Run tests, builds and installs so that only counts, failures and security warnings reach the chat. When a piece of work is closed, say in one line that the next one is better in a new chat: all that matters is in the files.
+Everything in the chat is processed again at every reply. Search before opening long files; read only the part you need, once. Group independent readings, edits and commands. Run tests, builds and installs so that only counts, failures and security warnings reach the chat. **One piece of work, one chat:** when the set-up, a page or a check is finished, do not start the next here: give the words to paste in a new chat (all that matters is in the files). If the human prefers to stay, go on.
 
 `nodfirst/` is the kit, replaced on update: never edit it. `project/` and `specs/` belong to the project.
 <!-- END:nodfirst -->

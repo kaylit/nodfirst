@@ -10,7 +10,7 @@
   Nothing gets built until you say yes.</p>
 
   <p>
-    <img alt="Version 0.13.0" src="https://img.shields.io/badge/version-0.13.0-1B4A7A">
+    <img alt="Version 0.14.0" src="https://img.shields.io/badge/version-0.14.0-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="Install with one sentence" src="https://img.shields.io/badge/install-one%20sentence-0D2240">
   </p>
@@ -34,7 +34,7 @@ NodFirst is light on ordinary work and strict on the delicate parts:
 - a bug or a clear change: **a few lines, your yes, done**;
 - a feature: **one page to approve**, built in one go, then you try it;
 - payments, sign-in, roles, stored data at risk: a spec, a plan and an independent review;
-- at any time: **`/nf-safe`**, which tries to get into your app, on a copy, and tells you in everyday words what someone could do.
+- at any time: **`/nf-safe`**, which tests, on a copy of your app, whether someone could see or do what they should not, and tells you in everyday words.
 
 It is plain Markdown and one small shell script: no program to install, no account, works with Claude Code, Grok Build (formerly Cursor), GitHub Copilot, OpenAI Codex and any agent that can read and edit files. The kit is written in English; you can talk to the agent in any language. Specs are written in English unless you ask for another language, and the short summary you approve is always in yours.
 
@@ -54,7 +54,7 @@ It is plain Markdown and one small shell script: no program to install, no accou
    ```
    The agent says what it will add, waits for your yes, and keeps the files you already have. You install no program.
 2. Choose the next step it offers, and say what you want to build in a few words: "A web app where a small gym books classes. Italian and English."
-3. Answer the questions (or say "your suggestion"). At the end the agent adds the commands for your tool, and from then on:
+3. Answer the questions (or say "your suggestion"; a prototype with invented data has a shorter set-up: say so). After your yes the agent adds the commands for your tool; from then on, in a new chat:
    ```
    /nf-idea    something new              /nf-safe    can someone get in?
    /nf-fix     a bug or a clear change    /nf         where am I, what next?
@@ -79,7 +79,7 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 
 ## What makes it different
 
-- **It tries to get in.** `/nf-safe` lists every way into the product, starts a copy with invented users, and attempts what should not be possible: another person's data, the administrator's functions, a changed price, keys left in the files. It says what it tried, what it only read and what it did not look at, and never "your app is safe".
+- **It tests the doors.** `/nf-safe` lists every way into the product, starts a copy with invented users, and attempts what should not be possible: another person's data, the administrator's functions, a changed price, keys left in the files. It says what it tried, what it only read (some tools refuse to make such attempts: then the check stays open) and what it did not look at, and never "your app is safe".
 - **Checks that run, not only rules that are read.** At every commit a small script refuses secrets, code for a page nobody approved, and failing tests, with any AI tool.
 - **A yes before building.** No code before your explicit approval; for a page, a spec or a plan it is recorded in one line, and in Claude Code the tool itself asks you to confirm it.
 - **Few stops.** All the questions in one message, each with a suggested answer; one approval; one run; one list of things to try.
@@ -105,7 +105,7 @@ To see what the documents look like, open [`examples/`](examples/): a real deplo
 | Documents | none, one page, or spec and plan, by size | spec, plan and tasks |
 | Approval before building | built into every playbook, checked at every commit | available through workflows and extensions |
 | Tests | required; written first for rules, calculations and fixes | generated when the spec or the user asks for them |
-| Check of the result | `/nf-safe` tries to get through the delicate parts; `/nf-review` for large features, in a separate session; then you try the product | `converge` |
+| Check of the result | `/nf-safe` tests the delicate parts on a copy; `/nf-review` for large features, in a separate session; then you try the product | `converge` |
 | Screens and design system | `/nf-screens`, `/nf-style` | through extensions |
 | Ecosystem | small and new | large: many agent integrations, extensions and presets |
 
@@ -113,7 +113,7 @@ If you are a developer who wants the widest integration and a large community, S
 
 ## Status
 
-Version **0.13.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less; 0.11.0 from a review of the whole kit and of similar tools, and its new parts were first used there on one feature; 0.11.1 and 0.11.2 from a use in Grok Build, where the file to approve, then a change to accept, were not shown; 0.12.0 from the first feature on that live product, where one switch took far too long; 0.13.0 from what it cost, and from what others measured in 2026: the lanes and `/nf-safe` were tried on small practice apps by the maintainer's agent, not yet on a real project. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
+Version **0.14.0**, an early release. Its core was run on two projects before release (a web project and a sandbox library), and on a first real project after it, built and deployed from `/nf-start` to `/nf-review` ([Shortz](examples/shortz/)). Versions 0.4.0 and 0.5.0 come from two runs of the Guided profile, 0.6.0 from a test of shorter documents on the second run, and 0.7.0 from a trial by a second person, with the maintainer playing a non-technical person; the second built a whole small product from `/nf-start` to closing ([BuddySplit](examples/buddysplit/)); 0.9.0 comes from a third Guided run, the habit diary of the manual's tutorial; 0.9.1 and 0.9.2 from adopting a live product of three apps; 0.10.2 from a first automation, an n8n workflow built as a sketch and imported into the owner's n8n; 0.10.3 from a review of token-saving tools, so the agent reads less; 0.11.0 from a review of the whole kit and of similar tools, and its new parts were first used there on one feature; 0.11.1 and 0.11.2 from a use in Grok Build, where the file to approve, then a change to accept, were not shown; 0.12.0 from the first feature on that live product, where one switch took far too long; 0.13.0 from what it cost, and from what others measured in 2026: 0.14.0 from its first measured use, a small prototype built twice in Codex: 21% of a five-hour allowance with NodFirst 0.13.0 and 5% with plan mode, both with the same error, found only by NodFirst's check. 0.14.0 removes the waste that run showed; it has not been used yet. A run by a real non-technical person is still to come. Every part says honestly whether it has been used for real: the overview is in the manual, [Status of the kit](https://kaylit.github.io/nodfirst/manual/status-of-the-kit/).
 
 Next steps are in [`ROADMAP.md`](ROADMAP.md); changes in [`CHANGELOG.md`](CHANGELOG.md).
 

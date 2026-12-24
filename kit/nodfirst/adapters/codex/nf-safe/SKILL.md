@@ -1,6 +1,6 @@
 ---
 name: nf-safe
-description: "NodFirst – Try to get into the product as an outsider would, on a copy, and say what was found in everyday words. Use only when the user explicitly invokes nf-safe."
+description: "NodFirst – Security test of your own product, on a local copy with invented data: who can see or do what they should not, in everyday words. Use only when the user explicitly invokes nf-safe."
 ---
 
 Follow `nodfirst/playbooks/safe.md` exactly, from its "Context to read" to its "Stop".

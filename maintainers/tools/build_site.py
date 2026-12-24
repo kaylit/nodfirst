@@ -37,7 +37,7 @@ LABELS = {
     "analyze": "Analyze: a second reading",
     "implement": "Implement: build the steps",
     "verify": "Verify: independent check",
-    "safe": "Safe: try to get in",
+    "safe": "Safe: who can do what they should not",
     "fix": "Fix: quick changes",
     "next": "Next: where are we?",
 }
@@ -48,7 +48,7 @@ PARTS = {"close": "check-and-close-a-feature", "small": "say-what-you-want", "sp
 # Menu titles that would clash with other pages of the site.
 MANUAL_TITLES = {"Modules": "Modules explained"}
 # Labelled blockquotes in the manual become coloured callouts (site/_config.yml).
-CALLOUTS = {"Note": "note", "Your part": "you", "Example": "example", "Stop the agent if": "stop", "Not yet proven": "warning"}
+CALLOUTS = {"Note": "note", "Your part": "you", "Example": "example", "Stop the agent if": "stop", "Not yet proven": "warning", "Partly proven": "warning"}
 
 PAGES = {}      # site url -> True (for link checking)
 SOURCE_TO_URL = {}  # repository path -> site url

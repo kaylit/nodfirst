@@ -2,6 +2,14 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.14.0
+- **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files `nf-safe` and `nf-start` of every tool (their text changed).
+- **Profile, Section 0:** propose the line `Set-up done: full` (`short (prototype)` if the product has only invented data, runs only on the human's computer, and its research is postponed).
+- **One piece of work, one chat** (`AGENTS.md`): after the set-up, a page or a check, give the words for a new chat instead of starting the next piece.
+- **Closing a page** takes one question (`small.md`, section 3). With a sensitive area, the chat of `/nf-safe` closes it.
+- **`/nf-safe`:** the agent makes its own attempts on a running copy; if it only read the code, it says so and the check stays open. For one page there is no `project/safety.md`; one already written stays. If an earlier report shows that nothing was tried, say it once and offer to run the check again.
+- **Work in progress:** a page goes on as it is; its closing follows the new section 3.
+
 ## 0.13.0
 - **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files of every tool. **Remove** the command `nf-steps`; `nf-safe` is new.
 - **Three lanes** (`AGENTS.md`): Quick, one page, Full. The agent chooses, says why in one line and goes on. Quick changes have no document and no approval line.

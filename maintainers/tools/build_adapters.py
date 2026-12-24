@@ -7,7 +7,7 @@ Standard library only. Re-run after adding, renaming or describing a playbook.
 import json, pathlib, shutil
 
 COMMANDS = {
-    "init":          ("Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands.", "a few lines about the project, or 'update'"),
+    "init":          ("Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands.", "a few lines about the project, 'update' or 'complete'"),
     "adopt":         ("Set up NodFirst in a project that already has code.", "a few lines about the project"),
     "specify":       ("Say what you want: the agent chooses the lane (quick, one page or full) and writes what you approve.", "the idea, the change requests, your material, or 'from sketch NNN'"),
     "clarify":       ("Remove doubts from the active page or spec.", "optional feature number"),
@@ -17,7 +17,7 @@ COMMANDS = {
     "analyze":       ("Full lane, optional: a second reading of spec and plan before building (new chat).", "optional feature number"),
     "implement":     ("Build the approved steps in one run, tests included.", "optional step, e.g. T5"),
     "verify":        ("Full lane: independent check of the finished code against the spec (new chat); or close the feature.", "optional feature number, or 'close' and the findings you accept"),
-    "safe":          ("Try to get into the product as an outsider would, on a copy, and say what was found in everyday words.", "nothing for the whole product, or a feature number"),
+    "safe":          ("Security test of your own product, on a local copy with invented data: who can see or do what they should not, in everyday words.", "nothing for the whole product, or a feature number"),
     "fix":           ("Quick change: a bug or one clear change, with one yes and no document.", "what is wrong or what should change"),
     "next":          ("Where are we and what is the next step? Offers it as a choice; changes nothing until you choose.", ""),
 }

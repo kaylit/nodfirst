@@ -1,14 +1,24 @@
 # Playbook: Set-up (new project)
 
-**Version:** 0.11 (0.10 used on five projects; shortened in 0.13.0, not yet proven)
+**Version:** 0.12 (0.11 used once; the short set-up, new in 0.14.0, not yet proven)
 **Purpose:** understand the goal, find what the human takes for granted, choose how to work, write the project files. With existing code use `adopt`.
-**Prompt:** `/nf-start` and a few lines about the project. After a kit update: `/nf-start update`.
+**Prompt:** `/nf-start` and a few lines about the project. After a kit update: `/nf-start update`. To finish a short set-up: `/nf-start complete`.
 **Output:** `project/profile.md`, `business.md`, `roadmap.md`, `approvals.md`, `behaviour.md`, `lessons.md`; `specs/`, `docs/decisions/`; the commands of the human's tool.
 
 ## Context to read
-`nodfirst/constitution.md`, `nodfirst/VERSION`, `project/profile.md`, `nodfirst/modules/README.md`, later the modules that apply and `nodfirst/adapters/README.md`; the list of files in the folder. For an update, the last section and `nodfirst/CHANGES.md`.
+**A prototype** with invented data, only on the human's computer: go to "Short set-up" and read only what it names. **Otherwise:** `nodfirst/constitution.md`, `nodfirst/VERSION`, `project/profile.md`, `nodfirst/modules/README.md`, later the modules that apply and `nodfirst/adapters/README.md`; the list of files in the folder. For an update, the last section and `nodfirst/CHANGES.md`.
 
-## Instructions for the agent
+## Short set-up (a prototype)
+**When:** the human says it is a prototype or a trial, with invented data, only on their computer. Say in one line that you take it. A real product, or a doubt: the full set-up, below. Application code already in the folder: `/nf-adopt`.
+**Read only** this section, `project/profile.md`, `project/business.md` and the file names in `nodfirst/modules/`. Not the constitution, the modules, or other playbooks. No web search: the first page does it for what it uses.
+1. **One message:** what you understood in two sentences; then only what is missing among: the goal, whether they write code (no: Guided; yes, alone: Solo), what stays out, the technology if they want one. Each with your proposal. Everything already said: ask nothing.
+2. **Write the files in one command:** `profile.md` with Sections 0 (`Set-up done: short (prototype)`), 1, 2, 4 and 5 filled in one line per item; under every other heading `N/A – prototype`; nothing left between `<` and `>`; Git and automatic checks proposed as on; module names taken from the file names. `business.md`: the goal, and `Research postponed by <name> on <date>`. `roadmap.md`: one or two features, one line each.
+3. **Stop for one yes,** in at most eight lines: what will be built first; **the technology, by name and by what it means for them** (chosen by them, or your proposal: the simplest that runs on this machine); what is postponed; that the rules for this kind of project are not fully proven (all modules but `library`); that the commands arrive after the yes.
+4. Then steps 8, 9 and 10 below.
+
+**`/nf-start complete`:** steps 3 to 7 below for what was left out, then `Set-up done: full`.
+
+## Full set-up: instructions for the agent
 Speak in everyday words until the working profile is chosen. No specs, code or scaffolding here, and no choice of technology in the human's place.
 
 1. **Look first.** Application code present: recommend `/nf-adopt`. A profile already filled in: ask whether to continue or amend. Files left from another project: ask once whether to keep or remove them. Otherwise say nothing about it.
@@ -24,14 +34,14 @@ Speak in everyday words until the working profile is chosen. No specs, code or s
    - `business.md`: at most one page, each risk with its consequence in everyday words, source and date; or the postponement line.
    - `roadmap.md`, a file of its own with three parts: **Features** (`1. <name> – one line – depends on: …`; a first version that fits one screen is one feature), **Follow-ups**, **Open decisions**.
    - `approvals.md`, `behaviour.md` and `lessons.md` stay as they are.
-7. **Show a summary and stop for approval** (C2), at most ten lines: first what the human may have taken for granted; then what will be built first, how you will work, what is still open.
-8. **After the yes:** the line in `approvals.md` (`set-up (profile, business page)`) and each `Status`; the commands of the human's tool (`nodfirst/adapters/README.md`; ask which tool only if you cannot tell). With Git: `git init` if needed; the automatic checks, `sh nodfirst/tools/check.sh install <repository> "<test command>"` for each repository (the test command later, when it exists: the set-up step of the first feature adds it with the same command). In Team, `project/approvals.md merge=union` in `.gitattributes`.
+7. **Show a summary and stop for approval** (C2), at most ten lines: first what the human may have taken for granted; then what will be built first, any technology you proposed (by name and by what it means for them), how you will work, what is still open; last, that the short commands arrive after the yes.
+8. **After the yes,** in as few commands as you can: the line in `approvals.md` (`set-up (profile, business page)`) and each `Status`; the commands of the human's tool (`nodfirst/adapters/README.md`; ask which tool only if you cannot tell; some tools ask the human's permission to write in hidden folders such as `.agents` or `.git`: say first that it is normal and why). With Git: `git init` if needed; the automatic checks, `sh nodfirst/tools/check.sh install <repository> "<test command>"` for each repository (the test command later, when it exists: the set-up step of the first feature adds it with the same command). In Team, `project/approvals.md merge=union` in `.gitattributes`.
 9. **Prove it:** run `sh nodfirst/tools/check.sh setup` and fix what it finds (no `sh` on the machine: check by hand that every file named above is there and filled in). Then one commit with the kit, the commands and `project/`: `nodfirst: project set up`.
-10. **Stop.** Offer the first feature of the roadmap.
+10. **Stop: the set-up ends here.** Say that the project is ready, and give the words to paste **in a new chat** for the first feature (`/nf-idea <its line in the roadmap>`; in Codex `$nf-idea`): this chat is long, and would be processed again at every step of the building.
 
 ## After a kit update (`/nf-start update`)
 `nodfirst/` and the NodFirst block of `AGENTS.md` have already been replaced (`INSTALL.md`, or by hand).
 1. Read `nodfirst/CHANGES.md` from the version in the profile header to the new one. In at most eight lines: what changes for the human, what it asks to add to the project's files, what happens to work in progress.
-2. If `business.md` is missing, postponed or older than 12 months: offer to refresh it.
+2. If `business.md` is missing, postponed or older than 12 months: offer to refresh it (not for a prototype still on a short set-up).
 3. **Stop for one yes.** Then: add to the profile what `CHANGES.md` names, never removing or rewriting the human's content; copy the commands again, only files named `nf` or `nf-*`, and remove those the new kit no longer has, and old `nodfirst-*` ones; do the moves it describes; write the new version in the profile header; run `sh nodfirst/tools/check.sh setup`; commit.
 Existing specs, plans and code do not change.

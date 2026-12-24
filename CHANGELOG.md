@@ -7,6 +7,24 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.14.0] — 2026-12-24 — shorter chats, one question to close
+
+**Updating from 0.13.0:** paste the installation sentence of the README, then `/nf-start update` (two command files, one line of the profile). Work in progress continues.
+
+From the first measured use of 0.13.0: the author built the same small prototype twice in Codex (GPT-6.2 Sol, medium), once with NodFirst and once with plan mode, and the token counts were read from the tool's session records. NodFirst: 7.8 million tokens of input in 141 model calls, 21% of the five-hour allowance, from the installation to the closed page. Plan mode and a plain safety request: 1.2 million, 31 calls, 5%. Planning and building alone took 29 calls against 25: the difference was the chat, which already held 66,000 tokens of set-up when the feature began, and the steps around the building. Both versions had the same error (a confirmation shown when nothing was saved); only NodFirst's check found it. One run, one product: an indication.
+
+- **Changed** `AGENTS.md`, `init.md`: one piece of work, one chat. The set-up ends with the words to paste in a new one (it carried about 50,000 tokens through 33 calls: 1.6 million).
+- **Added** `init.md`, "Short set-up" for a prototype, and `/nf-start complete`; `profile.md`, line `Set-up done`; `next.md` reminds (set-up: 24 calls, 1.3 million tokens).
+- **Changed** `small.md`, section 3: one question closes the page, the lesson and the branch; with a sensitive area the chat of `/nf-safe` closes it (status, closing, lesson, merge, branch and tag had taken 29 calls, 1.4 million tokens, and seven messages of the human).
+- **Changed** the *Try it yourself* lines are the human's: the agent neither offers to do them nor marks them (it had offered, and wrote a browser script: 19 calls, 0.6 million tokens). `AGENTS.md`, constitution C14, `small.md`, `next.md`.
+- **Changed** `safe.md` (0.2), its command and C14: the agent had read the code and run the project's own tests, without attempts of its own. It now sends its own requests to the running copy, or says "Read only" in the first line and leaves the check open. Described as what it is, a security test of one's own product on a local copy: in the plan-mode project the same tool had answered that it would not attempt intrusions. For one page: no separate report, one round of search. New attempt: an address that says "done" when nothing was done.
+- **Changed** `init.md`: the summary names the technology proposed and says that the commands arrive after the yes; `init.md` and `adapters/README.md`: some tools ask permission to write in hidden folders.
+- **Changed** sensitive areas: an optional addition to a format, which nothing existing notices, is not one (a price label on a list had been sent to a page). `AGENTS.md`, constitution, `fix.md`.
+- **Added** `small.md`, section 2: the main path once in a real browser or device, for a page with a screen (in this run it found a form that Chrome refused while every test passed).
+- **Changed** `manual.md`, `README.md`.
+- **What is less than before:** a prototype starts without the research on laws and risks; the safety check of one page leaves a line, not a report.
+- **Not used yet.** Expected for the same prototype: about 3.3 million tokens. A calculation on the records of that run, to be measured.
+
 ## [0.13.0] — 2026-12-24 — light by default, strict where it matters
 
 **Updating from 0.12.0:** paste the installation sentence of the README, then `/nf-start update` (new command files, one line of the profile, the automatic checks). Work in progress continues as it began.

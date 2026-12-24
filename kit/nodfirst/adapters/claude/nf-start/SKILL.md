@@ -1,7 +1,7 @@
 ---
 name: nf-start
 description: "NodFirst – Set up NodFirst in a new project: goal, business risks, profile, way of working, Git, commands."
-argument-hint: "a few lines about the project, or 'update'"
+argument-hint: "a few lines about the project, 'update' or 'complete'"
 disable-model-invocation: true
 ---
 

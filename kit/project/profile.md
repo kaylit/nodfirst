@@ -16,6 +16,7 @@ Rules for whoever fills this in:
 ## 0. Current state
 - **Active feature:** none yet <!-- `specs/NNN-name/` when a feature starts; playbooks use it when the human names no feature -->
 - **Working profile:** Guided | Solo | Team <!-- constitution, Section 2 -->
+- **Set-up done:** full | short (prototype) <!-- short: `init`, "Short set-up"; completed before real people's data, money or going online -->
 - **Git:** not used | used <!-- `used`: the agent follows Section 2 of this file for commits -->
 
 ## 1. Product summary

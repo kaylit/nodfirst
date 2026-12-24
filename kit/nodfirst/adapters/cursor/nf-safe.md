@@ -1,6 +1,6 @@
 # nf-safe
 
-Try to get into the product as an outsider would, on a copy, and say what was found in everyday words.
+Security test of your own product, on a local copy with invented data: who can see or do what they should not, in everyday words.
 
 Follow `nodfirst/playbooks/safe.md` exactly, from its "Context to read" to its "Stop".
 If the lane is another one (`AGENTS.md`), say so and follow its playbook. Nothing is built before the human's yes.
