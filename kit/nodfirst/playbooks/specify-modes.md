@@ -2,9 +2,11 @@
 
 Read with `nodfirst/playbooks/specify.md`, which holds the context, Mode A and the checks these modes refer to. Follow only the mode in use.
 
-## Mode B: revise an existing spec
+## Mode B: revise a spec not yet closed
 
-1. Read the spec (small: `feature.md`, whole) and the change requests. Edit only that file.
+A closed one is history: a change to it is a new Quick change, page or spec.
+
+1. Read the spec (or `feature.md`, whole) and the change requests. Edit only that file.
 2. **IDs are stable:** never renumber or reuse. A removed requirement stays in the table as `Withdrawn` with the reason and where it moved. New items get the next free ID.
 3. Resolved open questions: remove the marker, apply the decision, delete the entry from "Open questions".
 4. **Parts the change request does not mention stay identical** (no compaction of tables).
@@ -13,7 +15,7 @@ Read with `nodfirst/playbooks/specify.md`, which holds the context, Mode A and t
 7. **Stop.** Show three lists:
    - **Changes:** what changed, with IDs added, changed or withdrawn.
    - **Interpretations:** every ambiguity in the change request, the reading you chose and the alternative. Never resolve an ambiguity silently.
-   - **Downstream impact:** the other specs, plan sections and tasks that quote a changed ID. Do not edit them: the human decides whether to align them in the same round.
+   - **Downstream impact:** the plan sections and steps that quote a changed ID; propose to align them in the same round.
 
 ## Mode C: adopt material the human wrote or collected
 
@@ -29,4 +31,4 @@ For a spec, document, notes, brief, screenshots, mockups or links (for example F
 
 1. Read `sketch.md`, its result and the code it produced.
 2. The hypothesis and the result become the goal. **Each shortcut becomes a criterion**, or an out-of-scope item the human accepts; none is dropped silently. Behaviour the code has but the sketch never named is listed for the human to keep or drop.
-3. Propose a size (small or standard), then continue as in Mode A from step 3, or with `small.md`. The new spec cites the sketch; the sketch file stays as history.
+3. Choose the lane (one page or Full), then continue as in Mode A from step 3, or with `small.md`. The new spec cites the sketch; the sketch file stays as history.

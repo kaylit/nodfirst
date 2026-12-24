@@ -1,5 +1,5 @@
 <!--
-SPEC TEMPLATE v0.6 — copy to specs/NNN-feature-name/spec.md
+SPEC TEMPLATE v0.7 — copy to specs/NNN-feature-name/spec.md
 Rules for whoever fills this in (human or agent):
 - Describe WHAT users need and WHY. No technology, no code, no database or framework names.
 - Content may be written in the project language (profile). Keep headings and IDs as they are.
@@ -15,7 +15,6 @@ Rules for whoever fills this in (human or agent):
 # Spec NNN: <Feature name>
 
 - **Status:** Draft | Clarified | Approved
-- **Track:** Full | Light (constitution, Section 1; light track: `fix` playbook) · **Size:** Standard (small features use `feature-template.md`)
 - **Last updated:** YYYY-MM-DD
 
 ## What you are approving
@@ -36,7 +35,7 @@ Rules for whoever fills this in (human or agent):
 
 ## 4. Acceptance criteria
 <!-- Format: Given <context>, when <action>, then <observable result>.
-     "Test" column: the automated test that will verify it (or a named manual check and why). Fill during the Plan/Tasks phase. -->
+     "Test" column: the automated test that will verify it (or a named manual check and why). Fill during the plan. -->
 | ID | Criterion | Covers | Test |
 |----|-----------|--------|------|
 | AC1 | Given …, when …, then … | R1 | |
@@ -71,6 +70,6 @@ Rules for whoever fills this in (human or agent):
 <!-- Only if measurable and relevant: how will we know the feature works for users? Start from the goal in `project/business.md` when this feature serves it. -->
 - 
 
-## 12. Impact on existing specs (only if this spec extends or changes another)
-<!-- List every requirement, criterion, edge case or out-of-scope item of other specs that this spec contradicts or extends (001-R5, 001-AC16…), and the tests that will need updating. Do not edit the other spec here: it is revised separately (Mode B). Write "N/A" if the spec is self-contained. -->
+## 12. Today's behaviour that changes
+<!-- Each line of `project/behaviour.md` this feature changes or removes (001-R5…), and the tests that will need updating. N/A if none. -->
 - 

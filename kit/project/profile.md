@@ -7,7 +7,7 @@
 
 <!--
 Rules for whoever fills this in:
-- Do not repeat the constitution: cite rule IDs (C1…C14).
+- Do not repeat the constitution: cite rule IDs (C1…C15).
 - Every MUST is checkable. Undecided rows say DECIDE and appear in Section 11.
 - Keep the section numbers. A section that does not apply: "N/A – reason".
 - One or two lines per item; a module rule that applies as written is cited by ID, not copied (C13).
@@ -24,13 +24,14 @@ Rules for whoever fills this in:
 - **Modules not fully proven, accepted by the human:** <none | module names, date of confirmation>
 
 ## 2. Way of working
-- **Who approves:** <name, or for Team: role → name for spec, design, plan, tasks, code>
+- **Who approves:** <name, or for Team: role → name for spec, design, plan, page, code>
 - **Language of conversation:** <the language the human uses with the agent>
 - **Language of specs and project documents:** <default: English; another language only if the human asks>
 - **Git checkpoints:** <none | the agent commits after each approval | the human commits>
 - **Repositories:** <one | each app → its folder; the NodFirst repository: the root folder, or none (no checkpoints for NodFirst files)>
 - **Where commits go:** <one repository | code in the repository of the app a task changes; NodFirst files in the NodFirst repository>
 - **Git habits:** <branch names, commit message style, merge or pull request, version tags; read from the history, or the defaults of the constitution, Section 4>
+- **Automatic checks:** <on in: each repository, with its test command | off, and why>
 - **Review (Team):** <pull request, required reviewers, CI>
 
 ## 3. v1 scope
@@ -51,13 +52,13 @@ Rules for whoever fills this in:
 | Language of messages and documentation vs identifiers | |
 
 ## 5. Commands
-<!-- Filled by the scaffolding task of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
+<!-- Filled by the first step of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
 - **Set-up:** TBD
 - **Single quality command (runs every gate below; quiet options, so only the summary, failures and security warnings reach the chat):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
 - **Baseline:** <for each app: tests, failures, time, date, and the count of any gate that already fails | unknown (tests not run at adoption)>
 - **Other:** TBD
 
-## 6. Quality gates (a task is done only if all pass)
+## 6. Quality gates (a step is done only if all pass)
 <!-- Numbered, checkable. Start from the active modules' typical gates. Without CI, ONE local command runs them all (Section 5). -->
 1. 
 

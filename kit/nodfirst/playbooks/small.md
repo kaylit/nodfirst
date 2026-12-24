@@ -1,36 +1,39 @@
-# Playbook: Small feature
+# Playbook: One page
 
-**Version:** 0.1 (not yet proven)
-**Purpose:** take a small feature (constitution, Section 1) from idea to closing with one page, one approval and one run.
-**Prompt:** none of its own: `/nf-idea` starts it once the human has chosen the small size, `/nf-build` builds or resumes it, `/nf-review` checks its sensitive areas.
-**Output:** `specs/NNN-feature-name/feature.md`, the code and its tests.
+**Version:** 0.2 (rewritten in 0.13.0, not yet proven)
+**Purpose:** take a feature from idea to closing with one page, one approval, one run and one trial.
+**Prompt:** `/nf-idea` and the idea; `/nf-build` resumes the building.
+**Output:** `specs/NNN-feature-name/feature.md`, the code, its tests, and the lines of `project/behaviour.md` it changes.
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `nodfirst/templates/feature-template.md`, `project/behaviour.md` and the specs it names for the area, the points of `project/business.md` it touches, the code and tests of the area. Of the active modules, the rules, and only the checklist points on its sensitive areas or new screens. Not the other playbooks.
+`project/profile.md`, `nodfirst/templates/feature-template.md`, `project/behaviour.md` (the area; all of it if short), and the code and tests of the area. **Only if it applies:** the items of `project/business.md` the idea touches; for a new screen or a sensitive area, the "Rules" of the module that covers it (`nodfirst/modules/`). Not the constitution, not other playbooks, not closed specs.
 
 ## 1. Write the page
-1. **Sensitive areas.** Go through the list in the constitution, Section 1, and name on the page those the feature touches, with the reason, or "none". In doubt, it is sensitive.
-2. **Ask** only what changes the result and has no safe default, at most five questions, as the profile groups them. **Always ask, never decide alone,** about security, personal data, costs and what cannot be undone, including what happens when something fails (a state that cannot be read, a save that does not work). Everything else is a default with its reason, on the page.
-3. **Look up** (C3) the sensitive areas, any new dependency or outside service, and prices, limits or formats that may have changed. Do not research again a stack already chosen.
-4. **Write** `feature.md` from the template, within its word limit, and set `Active feature` in the profile, Section 0.
-   - Criteria say what a person can notice, failures included. A guarantee nobody sees (the same request sent twice) goes in "How", with its test. No control on the screen may do nothing when used.
-   - Anything people type has its empty, too long and repeated cases. A sensitive area says who may do it, how often, what an answer or a message reveals, what is never logged, and how long data is kept.
-   - Each criterion is proven by an automated test or by a *Try it yourself* line. Logic on data, money or security, and every sensitive area, always has an automated test, with an input meant to get through it. Use the test tools the project has: a missing one is a follow-up, unless a sensitive area needs it.
-   - At most six steps, each leaving the project working. If existing tests cover what changes, the first step updates them.
-5. **Check it yourself:** every criterion has its proof and its step; no two contradict each other; no step adds anything the criteria or "How" do not name; existing behaviour that changes is listed by ID, or described as the code shows it today when no spec has it; no question is open.
-6. **Stop.** Show the box and ask for approval ("Approve and build"). One yes covers what, how and steps, and starts the building (Team: the yes of every role that approves spec and plan). Record it (C2: `NNN feature page`).
+1. **Read the code first,** then decide. Name the sensitive areas it touches (`AGENTS.md`), or "none". A case for the Full lane: say so and go on with `specify.md`. If `project/business.md` says the research was postponed and the page touches personal data or money, offer it first (`init.md`, step 3).
+   **A new project has nothing to build on yet:** if the technology is not chosen, propose the simplest that fits, searched today, with what it costs and ties you to, among the questions; the first step then sets up the tools, one quality command that runs the tests, Section 5 of the profile and, with Git, the test command of the automatic checks (`sh nodfirst/tools/check.sh install <repository> "<command>"`).
+2. **Questions:** only what changes the result and has no safe default, all in one message, each with your recommendation (at most five; Guided three). None: go straight to the page. Always ask, never decide alone, about security, personal data, costs, what cannot be undone, and what happens when something fails there.
+3. **Search the web** (`AGENTS.md`) for: the practice recommended today for each sensitive area and each mechanism new to the project, for its technology and version; new dependencies or services (maintained? known faults?); prices, limits, laws and formats. What you find goes in "How", one line each with source and date. A technology the project already uses is not researched again.
+4. **Write `feature.md`** from the template, at most 500 words, 700 with a sensitive area, and set `Active feature` in the profile, Section 0.
+   - Criteria say what a person can notice, failures included, each with its proof: a test, or a line to try.
+   - Things people type: empty, too long, repeated.
+   - A sensitive area says who may do it, how often, what an answer reveals, what is never logged, how long data is kept. Its test includes an attempt to get through.
+   - At most six steps, each leaving the product working. If existing tests cover what changes, updating them comes first.
+   - Today's behaviour that changes: quote its line of `behaviour.md`, or what the code does.
+5. **Check it yourself:** every criterion has a proof and a step; none contradicts another; nothing is there that nobody asked for.
+6. **Stop.** Show the box, link the file, ask: "Build it?" One yes covers what, how and steps (Team: the yes of each role that approves).
 
-## 2. Build
-1. With Git, work on the feature's branch (constitution, Section 4). Build the steps in order, as `Test first` says (C5); after each, run the quality commands exactly as the profile writes them, mark it `[?]` and commit. Never weaken or skip a test.
-2. **Go on without asking. Stop only** when a test or a gate stays red after two attempts; when the page is wrong or silent on something that matters (change request); for a decision on security, personal data, costs or what cannot be undone; for something only the human can do. If the human wants a stop after every step, do that.
-3. **It was not small:** more than six steps, or a case for the standard size. Stop, say so, and offer to split it or to move to the standard size; what is built stays.
-4. At the end read the whole difference once: remove what nobody asked for, and check it against the list of sensitive areas. One the page does not name is noted in its change log, said plainly, and checked like the others.
+## 2. Build, in one run
+1. Record the approval (one line in `project/approvals.md`: `NNN page`; then `Status`). It goes in the first commit, not in one of its own; if NodFirst's files have a repository apart from the code, commit them there twice only, now and at closing.
+2. With Git, a branch in each repository touched. Build the steps in order. After each: its tests, the mark `[x]`, one commit. The whole quality command once, at the end (the automatic checks run the tests at every commit, out of the chat).
+3. **Do not stop between steps.** Stop only when: a check stays red after two attempts; the page is wrong or silent on something that matters; a decision on security, personal data, costs or what cannot be undone appears; only the human can do it; it needs more than six steps.
+4. **Look back once** at the whole difference: remove what nobody asked for; compare it with the sensitive areas. One the page does not name: say so, and treat it as named.
 
-## 3. Check, try, close
-1. **Report** in at most five lines, with the tests run and what only the human can see.
-2. **With a sensitive area:** offer `/nf-review` in a new chat; it checks those areas, then goes on with step 3. **Without:** go on here; the human may still ask for `/nf-review`.
-3. Offer *Try it yourself*, as `verify` step 9 does. A "no" that the page already covers is fixed at once and tried again (in a review chat it becomes a step to build elsewhere); anything else is a change request.
-4. When every line has an answer, ask once whether to close: the yes accepts the steps (`[x]`) and closes the feature (`nodfirst/playbooks/close.md`).
+## 3. Try and close, in one message
+1. **Report** in at most five lines, then the *Try it yourself* lines, all together (Guided: at most three). Say how to open the product, or open it.
+2. **With a sensitive area,** say that one check remains before closing: in a new chat, `/nf-safe` (it reads this page and tries to get through that area only). **Without,** none.
+3. The human answers in their own words. A "no" is fixed at once and tried again; a wish that the page does not hold is a new change.
+4. When all is answered (and `/nf-safe` has left nothing serious, or the human accepts it by name), **close**, in one go: record the answers on the page; update `project/behaviour.md`; the feature's line in `project/roadmap.md`, with what was put off under Follow-ups; `Active feature: none`; one line in `project/approvals.md` (`NNN page`, `closed`, findings accepted). If the number of tests in the profile's Baseline changed, update it. If the sign of success in `project/business.md` is still to decide, ask for it. One commit, last line `NodFirst: closing, feature NNN`.
+5. Offer, once: merge or pull request, and the next version tag, as the project does. If that puts the product online, first go through *At release*. The push stays theirs unless they ask.
 
-## A page begun before kit 0.12.0
-It has two parts. An approved part stays approved. Name its sensitive areas first. If Part 2 is missing, write the template's sections from "How" to "At release" and have them approved; if only "Try it yourself" and "At release" are missing, add them and say so. Then sections 2 and 3 apply, with no `analysis.md`.
+## Pages begun before kit 0.13.0
+A page approved with 0.12.0 goes on from section 2 as it is; `[?]` counts as `[x]`. A page in two parts (before 0.12.0): the approved part stays approved; add the missing sections and have them approved.

@@ -1,8 +1,8 @@
 # nf-check
 
-Read-only consistency check of spec, plan and tasks (standard size).
+Full lane, optional: a second reading of spec and plan before building (new chat).
 
 Follow `nodfirst/playbooks/analyze.md` exactly, from its "Context to read" to its "Stop".
-Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.
+If the lane is another one (`AGENTS.md`), say so and follow its playbook. Nothing is built before the human's yes.
 Ask every question, approvals included, as text in the chat with numbered options, as AGENTS.md says. Do not use the AskQuestion tool: Grok Build can hide the text written before it, so the human would answer without seeing what they are asked about.
 The human's input is the rest of their message.

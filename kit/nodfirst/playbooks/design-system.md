@@ -25,7 +25,7 @@ Apply the same rules as the design playbook ("Reference material"): list each it
 Follow `nodfirst/constitution.md`, especially C3, C7, C8 and Section 7 of the profile.
 
 1. **Read** the context and show the inventory of material and your reading of it. Ask the human to confirm.
-2. **Interview the human**, one question at a time (Solo and Team: up to three per message), in plain words, each with a proposed default: tone and personality, density (compact or airy), colours or brand constraints, light and dark themes, typography, iconography, motion, supported platforms. Skip what the human already gave.
+2. **Interview the human**, at most three questions per message, in plain words, each with a proposed default: tone and personality, density (compact or airy), colours or brand constraints, light and dark themes, typography, iconography, motion, supported platforms. Skip what the human already gave.
 3. **Propose the foundations:**
    - Colour tokens with semantic names (background, surface, text, accent, danger, success, and so on), for each theme in use.
    - **Contrast:** compute the contrast ratio of every text and interactive pair with a script and show the numbers. Do not estimate. Every pair must meet WCAG 2.2 AA (C7). If a given colour fails, report it and propose an adjusted value as an alternative; never change a given colour silently.

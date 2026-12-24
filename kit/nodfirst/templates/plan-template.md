@@ -1,10 +1,11 @@
 <!--
-PLAN TEMPLATE v0.5 — copy to specs/NNN-feature-name/plan.md
+PLAN TEMPLATE v0.6 — copy to specs/NNN-feature-name/plan.md
 Rules:
 - The plan answers HOW. It may only start from a spec with status Approved.
 - Never contradict the spec. If the plan needs a different behavior, stop and change the spec first (C1).
 - A choice with real alternatives, a cost, an account or a lasting effect is a decision (C10): context, options, decision, consequences. Any other choice takes one line.
 - Say each thing once (C13): what the spec already states (criteria, examples, security points) is cited by ID, never restated.
+- At most 1,200 words when proposed, steps included.
 - Every new dependency needs a justification (C8).
 - Remove all <!-- comments -->. A section that does not apply keeps its heading and one line: `N/A – reason` (C13).
 -->
@@ -22,12 +23,12 @@ Rules:
 <!-- 3-5 sentences: the approach in plain words. -->
 
 ## 2. Constitution check
-<!-- Every rule C1-C14 was checked. List only the rules with an exception (and its justification) or a note specific to this feature; keep the closing line. Never write the approval status of the plan here: it goes stale. -->
+<!-- Every rule C1-C15 was checked. List only the rules with an exception (and its justification) or a note specific to this feature; keep the closing line. Never write the approval status of the plan here: it goes stale. -->
 | Rule | Exception or note |
 |------|-------------------|
 | | |
 
-All other rules (C1-C14): complied with, no exception.
+All other rules (C1-C15): complied with, no exception.
 
 ## 3. Technical context
 <!-- Only what is specific to this feature. Stack comes from the profile; do not repeat it. -->
@@ -92,3 +93,13 @@ All other rules (C1-C14): complied with, no exception.
 
 ## 13. Open questions
 - [ ] 
+
+## 14. Steps
+<!-- At most ten, in order. Each is a result that can be seen, tried or proven, not a file or a layer. `[ ]` to do, `[x]` built and tested, `[!]` blocked. Default: tests for its criteria pass and the quality command is green. "Stop here" where the human should look before going on. -->
+- [ ] **T1** <Imperative title> · R1, AC1 · Test first: yes | with the code
+- [ ] **T2** … · **Stop here:** <what to try>
+
+**Human action:** <what, before which step>
+
+## 15. Change log
+- 

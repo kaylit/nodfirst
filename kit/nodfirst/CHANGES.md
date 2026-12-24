@@ -2,6 +2,14 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.13.0
+- **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files of every tool. **Remove** the command `nf-steps`; `nf-safe` is new.
+- **Three lanes** (`AGENTS.md`): Quick, one page, Full. The agent chooses, says why in one line and goes on. Quick changes have no document and no approval line.
+- **Profile, Section 2:** propose the line `Automatic checks`, and offer to turn them on: `sh nodfirst/tools/check.sh install <repository> "<test command>"` in each repository that holds code or NodFirst files. The test command must be one that passes today. A repository with commit checks of its own (husky and others): they are not touched; show the human the line to add.
+- **`project/behaviour.md` is now the one document kept true.** Compare it once with the closed specs in force: where a line is too short to be read instead of its spec, propose a fuller one. Closed specs are no longer updated. Replace the note at the top of the file with the one of the new skeleton.
+- **Work in progress.** A page approved with 0.12.0 goes on as it is (`[?]` counts as `[x]`). A large feature with `tasks.md` keeps it: its steps are there; `analysis.md` is no longer needed. A light spec: `fix.md`, last lines.
+- **`/nf-safe`:** offer it once, for a product already in use, on a copy with invented data.
+
 ## 0.12.0
 - **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files of every tool (their descriptions changed).
 - **Small size, rewritten** (`playbooks/small.md`, `templates/feature-template.md`): one page, one approval for what, how and steps, all steps built in one run in every profile. It may now touch a product in use, sign-in or personal data: such **sensitive areas** (constitution, Section 1) add automated tests and an independent `verify` limited to them. With none, `verify` runs only if the human asks (C14).

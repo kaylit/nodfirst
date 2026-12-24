@@ -6,6 +6,27 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+
+## [0.13.0] — 2026-12-24 — light by default, strict where it matters
+
+**Updating from 0.12.0:** paste the installation sentence of the README, then `/nf-start update` (new command files, one line of the profile, the automatic checks). Work in progress continues as it began.
+
+Why. The switch built with 0.11 cost about 78 million tokens; the owner's judgement, after 0.12 too, was that the method is too long for what most work needs. Measurements by others point the same way: context files raise the cost by over 20% with no more tasks solved (arXiv 2602.11988); written specs help from three files up and add nothing on small tickets (Uvik benchmark, 50 Python tickets, one team); a rules file acts as advice, a gate decides (arXiv 2611.27112). And the people NodFirst is for do have the problem: 91% of 200 audited public apps had at least one vulnerability, mostly access control (arXiv 2606.23130). So: fewer documents and stops, and checks that run.
+
+- **Added** three lanes chosen by the agent: Quick (`fix.md`, rewritten: no document, one yes in the chat), One page (`small.md`, rewritten), Full (`specify`, `plan`, `implement`, `verify`, `close`). `AGENTS.md` rewritten to hold what ordinary work needs; the constitution is read only for the Full lane, set-up and reviews (Sections 1 and 2, C1, C2, C4, C9, C11, C14 changed; C15 new).
+- **Added** `playbooks/safe.md` and `/nf-safe`: tries to get into the product, on a copy, with or without NodFirst in the project.
+- **Added** `tools/check.sh`: checks at every commit (secrets, approval, tests, sensitive files in a quick change) and of the set-up; plain `sh` and Git. Tests: `maintainers/tools/test_check.sh` (57, on Linux; also with the `awk` of macOS and with BusyBox).
+- **Changed** `project/behaviour.md` is the one document kept true; closed pages and specs are history.
+- **Changed** `plan.md`: the steps are its last section (`plan-template.md` 0.6), at most ten, with "Stop here" where the human should look; `implement.md`: runs of steps in every profile; `verify.md`, `next.md`, `init.md` shorter; questions grouped in one message (Guided: three).
+- **Changed** web search: the rule is now in `AGENTS.md`, read in every chat (it was in the constitution), and covers recommended practice and security guidance, not only versions and prices; `small`, `plan`, `fix` and `safe` say what to search; "not checked" when it cannot be done.
+- **Changed** `analyze.md` (`/nf-check`): optional, in a new chat, no file.
+- **Fixed before release, in a second review:** the first step of a new project on a page; the result of `/nf-safe` written on the page; approvals when NodFirst's files have their own repository; lessons, readings of ambiguous words and personal data in the human's material, back in `AGENTS.md`; the sign of success asked again at closing; in the checks, names such as `LoginForm.tsx`, line endings on Windows, a harmless `.env` file.
+- **Removed** `playbooks/tasks.md`, `templates/tasks-template.md` and `/nf-steps`; the required `analysis.md`; the light spec of `/nf-fix`.
+- **Changed** `/nf-idea` starts from the choice of the lane; descriptions of the command files are quoted (a colon is not allowed in plain YAML).
+- **Changed** `manual.md` reviewed as a whole (new pages on safety and automatic checks), its three pictures, `README.md`.
+- **Tried by the maintainer's agent, not on a real project.** `/nf-safe` on VAmPI, a public practice API with faults on purpose (its code holds comments that name some of them): the nine faults its authors list, and six more; after the fixes, the second run found a fault made by a fix. One page, on the same app, with the same switch as 0.11: a page of 417 words (12,100 then), two stops, eight tests; the checks refused the code before the approval, and with a failing test.
+- **Size.** `AGENTS.md`, constitution and playbooks: 15,950 words (20,791). Kit files read, modules apart: a quick change 1,328 words (4,572), a page with a sensitive area, two chats, 4,258 (12,611), the Full lane 10,478 (14,161). Tokens for that switch in the same product: about 14 million by a calculation that gives 63 for the 0.11 run, really 60-78; 22 for 0.12; 9 for plan mode. An estimate, to be measured.
+- **What is less than before:** a quick change leaves no document; nothing checks the documents before building unless asked; the lane relies on the agent's judgement.
 - **Fixed** `INSTALL.md`: the final check looks for every folder of the kit. A small local model (Qwen 3.5 9B in Cline) had installed `nodfirst/` and `AGENTS.md` but not `project/`, `specs/` or `docs/`. `nodfirst/manual.md`: how to check the installation yourself.
 
 ## [0.12.0] — 2026-12-23 — small things, quickly

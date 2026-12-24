@@ -10,7 +10,7 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - Next steps live in `ROADMAP.md`.
 
 ## Rules for editing the kit
-- Keep what each step reads short: an addition is paid for by a repetition removed, or its reason is in the changelog. `AGENTS.md`, constitution and playbooks together: 20,791 words in 0.12.0 (19,354 before; most of the difference is `small`, read instead of `plan`, `tasks`, `analyze` and `implement`).
+- Keep what each step reads short: an addition is paid for by a repetition removed, or its reason is in the changelog. `AGENTS.md`, constitution and playbooks together: 15,950 words in 0.13.0 (20,791 before). What matters most is what one lane reads: Quick 1,328, a page 2,132 plus 2,126 for its safety check, Full 10,478. `AGENTS.md` stays under 950: it is read in every chat. Words are the small part of the cost: count stops and steps first.
 - **Going back** to an earlier version for new installations: `git revert` the release commit and push `main`, so that `INSTALL.md`, `VERSION` and the manual agree again; tags are never moved or deleted. A project that already updated: replace `nodfirst/` and the NodFirst block of `AGENTS.md` with those of the earlier tag, and its command files.
 - No language, framework or platform is assumed: rules use neutral words, and the agent looks up the project's own technology.
 - A playbook may send the agent to a second file for a rare case (`close.md`, `specify-modes.md`): no command of its own, listed in `PARTS` of `build_site.py`.
@@ -30,6 +30,7 @@ Tell users which files changed (the changelog lists them). They paste the instal
 - `CONTEXT.md`: what NodFirst is, decisions taken with the author, how it was built, and a starting prompt for a new agent.
 - `lessons-origin.md`: lessons from the two proving projects that shaped the rules.
 - `tools/build_adapters.py`: regenerates `kit/nodfirst/adapters/` (standard library only).
+- `tools/test_check.sh`: tests of `kit/nodfirst/tools/check.sh`; run it after every change to that script (`sh maintainers/tools/test_check.sh`).
 - `tools/build_site.py`: generates the documentation site (`.site-build/`) from README, manual, kit, examples and project files; run by `.github/workflows/pages.yml` on every push to `main`. The site's configuration and colours are in `site/`. It fails if a page links to a site page that does not exist.
 - `releases/`: release notes, one file per version, to paste into the GitHub release.
 - `trials/`: notes of trial runs (a maintainer playing a user); confirmed items move to `lessons-origin.md`.

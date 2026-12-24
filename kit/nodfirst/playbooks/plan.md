@@ -1,61 +1,46 @@
 # Playbook: Plan
 
-**Version:** 0.8 (used on seven projects; 0.8 changes not yet proven)
-**Purpose:** turn an approved spec into `plan.md`: how the feature will be built, with every technical decision recorded.
-**Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`) (and a feature number only if it is not the active one).
-**Output:** `specs/NNN-feature-name/plan.md`, status `Draft`. A small feature has no plan of its own: follow `nodfirst/playbooks/small.md`.
+**Version:** 0.9 (0.8 used on seven projects; the steps inside the plan, new in 0.13.0, not yet proven)
+**Purpose:** Full lane: turn an approved spec into `plan.md`: how the feature will be built, the technical decisions, and the steps.
+**Prompt:** `/nf-plan` (or mention `nodfirst/playbooks/plan.md`).
+**Output:** `specs/NNN-feature-name/plan.md`, status `Draft`. A page has no plan of its own (`small.md`).
 
 ## Context to read
-`AGENTS.md`, `nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules it lists (`nodfirst/modules/`), `nodfirst/templates/plan-template.md`, the active feature's `spec.md` (and `design.md` if any), existing plans, `docs/decisions/`, and the code base if any.
+`nodfirst/constitution.md`, `project/profile.md`, `project/business.md` if it exists, the modules the profile lists (`nodfirst/modules/`: rules and the "Plan" and "Tasks" checklists), `nodfirst/templates/plan-template.md`, the active feature's `spec.md` (and `design.md` if any), the decisions in `docs/decisions/` it touches, and the code it changes.
 
 ## Preconditions
-- The spec is `Approved` and its "Open questions" are empty. `Clarified` is not enough. If not, stop and say so (C2).
-- If the feature has a UI and the human wants a design phase, `design.md` should exist first; otherwise ask whether to skip it. Skipped: the plan shows a plain-text sketch of each new screen, approved with it.
+- The spec is `Approved`, with no open question. If not, stop and say so (C2).
+- With screens and no `design.md`: the plan shows a plain-text sketch of each new screen, approved with it.
 
 ## Instructions for the agent
+You are designing, not coding. Do not run commands that change anything.
 
-You are designing, not coding. Follow `nodfirst/constitution.md`, especially C1, C2, C3, C4, C6, C8, C10.
+1. **List what must be decided** (for yourself): what the spec leaves to the plan; for every requirement, the mechanism that satisfies it; the open decisions of the profile this feature needs; where state can live in the hosting environment; how each mechanism is tested with the same component as in production. An inconsistency in the spec is a change request, not a plan decision.
+2. **Decide.** A stack the profile names is decided. For the rest:
+   - **Search the web now,** official sources, standards and OWASP first: the approach the framework or platform recommends today, security guidance for each delicate mechanism, versions, maintenance, limits and prices; and whatever is newer than the modules' lists. Write source and "verified on <date>". A version published in the last 7 days: prefer the one before.
+   - A solved problem gets a well-known, maintained solution (C8). The simplest option that meets the spec comes first; a pattern or an extra tool needs a requirement behind it.
+   - **Ask in one message** only the choices with a real alternative and a cost, an account, a lasting effect or something users will see: 2-3 options, your recommendation, what each means for the product. Everything else: decide, one line with the reason. In Guided, technical choices are said by their effect.
+   - Record as a decision (context, options, decision, consequences) only what was asked or is hard to change later (C10).
+   - **Security, for every mechanism:** the checklists of the active modules.
+   - State the version rule for development tools (for example: patch and minor updates allowed to fix a known vulnerability).
+3. **Write `plan.md`** from the template, **at most 1,200 words**; going over needs a reason in the box. Cite the spec by ID, never restate it.
+   - Tests: each criterion has a level; say more only when its test needs more than the criterion's own example.
+   - Browser or device tests: one configuration at each step, all of them at the end. Logic tests are never reduced.
+4. **Write the steps** (template, last section), at most ten:
+   - **Each step is a result:** something that can be seen, tried or proven on its own, not a file or a layer. Join pieces that make sense only together; split only results that can fail separately.
+   - Order: what later steps need first (set-up in one step, with the single quality command, a first test that runs, and Section 5 of the profile); then the smallest slice that proves the design; delicate logic before screens; if existing tests cover what changes, updating them comes first.
+   - Each cites the criteria it covers. "Test first" for logic on data, money or security.
+   - **Stop here** marks the few steps after which the human should look before the work goes on: usually the first one that can be tried and the one on the most delicate point. The others run on.
+   - **Human action** (accounts, consoles, secrets) is a line of its own before the step that needs it.
+5. **Check it as a stranger would,** and fix what you find before showing it:
+   - every active requirement and criterion → a mechanism → a step → a test that would fail without it;
+   - no contradiction between spec and plan, or between two criteria that mention the same number, limit or word;
+   - every security point of the spec has a mechanism and a test that tries to get through;
+   - each step uses only what earlier ones built; nothing is there without a source in the spec;
+   - C1-C15: only exceptions are written.
+   What you cannot settle is a question or a change request, never a guess.
+6. **Stop.** Show the box, the questions if any, the change requests, and ask for approval; one yes covers plan and steps. Offer `/nf-check` in a new chat before building when the feature takes money or moves stored data: a second reading by someone who did not write it. Then the next step is `/nf-build`.
 
-1. **Build the handoff list.** Before designing anything, show the human three groups:
-   - **A. Explicit deferrals:** everything the spec defers to the plan (search for "in the plan" and its equivalent in the spec's language, and read Security and privacy).
-   - **B. Implied mechanisms:** go through every requirement and criterion and ask "which mechanism satisfies this, and is it already fixed by the spec or the constitution?". Use the "Plan" checklist of every active module and the question "where can state live in the hosting environment?". Include scaffolding, tools and runtimes the feature needs on the machine, and how each mechanism is tested **locally and in CI with the same component as in production** (a database, a driver or a service that differs between test and production is a decision to take, not a detail).
-   - **C. Profile and constitution:** the open decisions of the profile (Section 11) this feature needs, and the constraints of the profile and the constitution, listed explicitly.
-   Spec inconsistencies are **spec change requests**, not plan decisions. Ask the human to confirm or correct the list.
-2. **Resolve technical decisions one at a time.** For each undecided choice:
-   - **Chosen stack.** If the profile names one, it is decided: do not offer alternatives to it. Raise a question only where it conflicts with a requirement, `project/business.md` or a quality gate; if a much lighter way exists, say so once, by its effect, and the human decides.
-   - Research current information (versions, maintenance, limits, pricing). Never rely on memory; cite sources and write "verified on <date>". Standard-library facts you rely on are verified too (for example a constant or a limit).
-   - **Established solutions** (C8). For a problem others have solved, propose a well-known, maintained solution and say in one line what it guarantees; a pattern needs a requirement behind it, and the lightest option still comes first. Look up only what can change: the approach the framework or platform recommends today, the library's current version and maintenance, security guidance, standards. Official documentation, standards and OWASP first.
-   - **Release age:** a version published in the last 7 days: read its release notes and record what you found; prefer the previous stable release unless the new one is needed.
-   - Present 2-3 options with pros and cons against the criteria in the profile's open decisions (Section 11), and your recommendation. For foundational decisions check each option against the requirement IDs it touches; a requirement an option cannot satisfy is a **spec change request**.
-   - **Criteria** when nothing is chosen: the profile's open decisions, who will maintain the product, running cost and hosting, maturity and maintenance, and how hard it is to change later (`project/business.md`, "Leaving").
-   - **Lightest first** (when no stack is chosen). The first option is the simplest that meets the spec and the quality gates (for a small static page: plain HTML, CSS and a script, or one build tool); a framework or extra tool needs a reason tied to a requirement.
-   - **Guided profile:** group the choices the human cannot judge (language version, framework, test tools) into one proposal, one line of reason each; ask separately only for choices with a cost, an account, or an effect users will see.
-   - Order decisions by dependency and wait for the human's decision (C3).
-   - Record each decision as context, options, decision, consequences (C10) **when it had real alternatives, a cost, an account or a lasting effect**; any other choice takes one line (choice and reason). Give an example of use from the caller's side when the decision shapes a public interface.
-   - Pin container image tags and tool versions; never `latest`. State the **version rule** for development tools (for example: patch and minor updates allowed to fix a known vulnerability); it decides the lighter case of constitution Section 4.
-   **Security checks for every mechanism:** apply the active modules' checklists (for web: client-controlled values, who can read and write each client-side mechanism, cookie lifetime and attributes, keyed hashes for low-entropy identifiers, library defaults, counters and windows).
-   - Check **every** constitution rule; the plan lists only the rules with an exception or a feature-specific note, and closes with the template's line for the others.
-3. **Write `plan.md`** from the template:
-   - Map every handoff item to a mechanism or an open question.
-   - Security and privacy: for each point of the spec, cited by ID, the mechanism and how it is tested, one line each; then threats from the module checklists that the spec does not name.
-   - **Test strategy:** every criterion gets a level, grouped by level and cited by ID; the criterion's example is the test input (C13, say each thing once). List a criterion on its own only when its test needs more than its example: an input that a weaker implementation would pass, a prepared state, a manual check. Name the test infrastructure (runner, fixtures, services) and where it comes from, and the check that tests carry criterion IDs (C4).
-   - **Checks by size.** Browser or device tests: one configuration at each task, every configuration the profile names at the end of each phase and of the feature. Checks that need the published product (live headers, speed on the real network) come at publishing, not before. Logic tests are never reduced.
-   - Interfaces: only those other code or other people call, citing requirement IDs; N/A when there are none. Dependencies are justified (C8).
-   - User-facing texts the plan fixes (messages, labels) are proposed in a table and approved before the plan is approved.
-   - **Technical context lists the tools and runtimes** needed on the machine, each with its verification command.
-   - Include scaffolding as a described step. Do not run commands or create code.
-   - **Order the steps so each leaves the quality gate green.** When the feature changes behaviour that existing tests cover, the step that updates those tests comes first and stays green before and after the change. The "planned steps" section is indicative: the tasks may split it.
-   - **Impact on other specs and plans:** if the spec lists impact on existing specs, state which tests change and add a note "no change to plan NNN" or the change request needed.
-4. **Do not change the spec.** Gaps, contradictions or untestable items become a **spec change request** (what, why, suggested wording).
-5. **Check your work:**
-   - Every R and AC appears in interfaces, security or test strategy.
-   - Every deferral is resolved or an open question; **no open question remains in a plan proposed for approval.**
-   - No decision without the human's confirmation; no unverified fact stated as certain.
-   - Machine identifiers are English; user-facing text follows the project language.
-6. **Stop.** Show "What you are approving" first; then decisions taken, decisions pending, assumptions, spec change requests, open questions and **interpretations**. Do not create tasks or code (C2).
-
-## Checklist for every project (core)
-State where state lives; how failures surface to callers; what is logged; what the tests run against; tools and versions.
-
-## Revising an existing plan
-Edit in place, keep a change log at the end, re-run the checks of step 5, and show two lists (changes and interpretations). **Parts the change request does not mention stay identical** (no "..." in tables); compare with the previous version before showing it. **When the spec changed, update every plan sentence that quotes a changed requirement or criterion** (test strategy, security table, interfaces) in the same round, or list it as an open change request.
+## Revising a plan
+Edit in place; what the change does not mention stays identical; update every sentence and step that quotes what changed; show the changes and your readings; add a line to the change log.
+**A feature begun before kit 0.13.0** with a separate `tasks.md`: keep it, it holds the steps; revise it there.

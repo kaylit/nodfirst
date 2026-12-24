@@ -34,11 +34,11 @@ LABELS = {
     "design-system": "Design system: look and feel",
     "design": "Design: screens of a feature",
     "plan": "Plan: how it will be built",
-    "tasks": "Tasks: small steps",
-    "analyze": "Analyze: check the documents",
-    "implement": "Implement: build one task",
+    "analyze": "Analyze: a second reading",
+    "implement": "Implement: build the steps",
     "verify": "Verify: independent check",
-    "fix": "Fix: small changes",
+    "safe": "Safe: try to get in",
+    "fix": "Fix: quick changes",
     "next": "Next: where are we?",
 }
 

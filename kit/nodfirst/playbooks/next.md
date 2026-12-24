@@ -1,44 +1,18 @@
 # Playbook: Next (where are we, what now?)
 
-**Version:** 0.9 (drift warning used twice; changes since 0.6 not yet proven)
-**Purpose:** read the project files and tell the human, in a few lines, where the project stands and what to do next. Safe to run at any time.
-**Prompt:** `/nf` (or mention `nodfirst/playbooks/next.md`), or simply ask "where are we?".
-**Output:** a short answer in the chat. **No file changes.**
+**Version:** 0.10 (rewritten in 0.13.0, not yet proven)
+**Purpose:** say in a few lines where the project stands and what comes next. Safe at any time: it changes nothing.
+**Prompt:** `/nf`, or simply "where are we?". Words after `/nf` that ask for a change: choose the lane (`AGENTS.md`) and go on there.
 
 ## Context to read
-`AGENTS.md`, `project/profile.md`, `project/approvals.md`, the header of `project/business.md` and `project/roadmap.md` if they exist, and for every folder in `specs/`: the header (status, approval) of `spec.md`, `feature.md`, `sketch.md`, `design.md`, `plan.md`, `tasks.md`, `analysis.md`, `verification.md`, and the task checkboxes. With Git: the branch in use, and the commit list since the last closed feature, finished fix or `nodfirst: project adopted` commit; with several repositories, the commits of each since that commit's date.
+`project/profile.md` (Sections 0, 2, 5 and 11), `project/approvals.md`, `project/roadmap.md` if it exists, the first lines of `project/business.md`; of the active feature only: status lines, steps and lines to try. With Git: the branch in use and the commits since the last closed feature (each repository). Not the whole `specs/` folder.
 
 ## Instructions for the agent
-
-Follow the working profile's language (constitution, Section 2). Read only: change, start and approve nothing.
-
-1. **Set-up.** If `project/profile.md` is still the empty skeleton: the next step is `/nf-start` (new project) or `/nf-adopt` (existing code); say which one fits. If it is filled in but not `Approved`: the human reviews and approves the profile. In both cases, answer (step 5) and stop.
-2. **Find the active feature** (profile, Section 0). If none is set, list the features in `specs/` with their state, and the first idea in `project/roadmap.md`.
-3. **Work out the state of the active feature** from the files, in this order, and stop at the first gap:
-   - **light track** (`Track: Light` in the spec): spec `Draft` → review and approval; approved but not implemented → `/nf-fix` in a new chat to implement it; implemented but the report not yet accepted → the human reviews it; accepted and security-relevant, no verification → `/nf-review` in a new chat; verification without **Closure** → the human closes it (`/nf-review close`); otherwise → finished. Skip the rest of this list.
-   - **sketch** (`sketch.md`): `Draft` → review and approval; a step `[?]` → the human accepts it; steps not all `[x]` → `implement`; a step `[!]` or no "Result" → ask how the trial went and record it (`implement`); result recorded → finished as a prototype: suggest growing it (`specify`, Mode D) or the next roadmap item. Skip the rest of this list.
-   - **small** (`feature.md`): `Draft` → review and approval; steps not all built → `/nf-build` (it goes on from the first open one; name a step `[!]` with its blocker); all built, a sensitive area and no `verification.md` → `/nf-review` in a new chat; findings Critical or High → fix or accept them; *Try it yourself* lines open → answer them; no **Closure** → the human closes it. Two parts (before kit 0.12.0): `small`, last section. Skip the rest of this list.
-   - no active feature and Follow-ups marked `(first)` in the roadmap → suggest those before the Features list;
-   - no spec → `specify`;
-   - spec `Draft` with open questions → answer them or `clarify`;
-   - spec `Draft` or `Clarified` without open questions → the human reviews and approves the spec;
-   - spec approved, feature with screens, and no `project/design-system.md` → `design-system` first (optional, recommended once per project);
-   - spec approved, feature with screens, no design and the human has not skipped it → `design` (optional);
-   - no plan → `plan`; plan `Draft` → review and approval;
-   - no tasks → `tasks`; tasks `Draft` → review and approval;
-   - no analysis, or an analysis older than the latest change to spec, plan or tasks (apart from changes it re-checked and tool versions recorded as constitution Section 4 allows) → `analyze`;
-   - analysis with Critical or High findings not accepted → fix them (`specify` Mode B, `plan` or `tasks` revision), then `analyze` again;
-   - a task `[?]` → the human accepts it or says what to change;
-   - tasks not all `[x]` → `implement` (name the next task, and any task marked `[!]` with its blocker or "Requires human action");
-   - all tasks done, no verification → `verify` in a new chat;
-   - verification with Critical or High findings and no **Closure** section → the human decides: fix them (`tasks` revision; then `verify` again in a new chat) or close the feature accepting them (`/nf-review close` with the findings accepted and their reasons);
-   - verification with no Critical or High finding and no **Closure** section → the human answers the open *Try it yourself* lines (offer to go through them), then closes the feature (`/nf-review close`);
-   - **Closure** recorded → the feature is finished: suggest the next roadmap item, and mention the follow-ups of accepted findings.
-4. **Look for warnings:** `project/business.md` research postponed, when the product is already in use, the next feature handles personal data or payments, or the next roadmap item puts the product online (suggest `/nf-start update` to do it); research verified more than 12 months ago (suggest `/nf-start update`, which refreshes it); a document whose `Status` is `Approved` with no line in `project/approvals.md` and no approval in its own header (ask the human whether they approved it); a file changed after its approval (changes to Section 0 of the profile and lighter cases recorded in a change log do not count); a task in progress `[~]` with no report; a change request that nobody has answered; a "Requires human action" item ahead; Commands still TBD after the scaffolding task; `Baseline: unknown` before the first task that touches tested code (suggest running the tests once); *At release* lines still open in closed features (`close`, "At release"); open decisions of the profile whose moment has passed; the active feature has a branch and another is in use; **drift:** commits since the last closed feature or fix that change code or tests and carry no `NodFirst:` line (before kit 0.12.0: `T<n> done`, `S<n> done`, `fix NNN done`), merges apart: list them and suggest `/nf-fix` to record each change, or a spec update.
-5. **Answer** in at most ten lines:
-   - **Where we are:** one sentence.
-   - **What is waiting for you** (decisions, approvals, actions outside the computer), if anything.
-   - **Next step:** offered as a choice ("Shall I start the plan?"), with the command for reference and whether a new chat is better.
-   - **Warnings**, if any.
-
-6. **Stop.**
+1. **Set-up.** Profile still the empty skeleton → `/nf-start`, or `/nf-adopt` with existing code. Filled in but not approved → the human approves it. Then answer and stop.
+2. **Active feature:** the first line that is true gives the next step.
+   - Page (`feature.md`): `Draft` → the human approves it; steps open → `/nf-build` (name a step `[!]` with what blocks it); a sensitive area with no `Safety check` line → `/nf-safe` in a new chat; lines to try open → try them; otherwise → close it.
+   - Full: spec with open questions → answer them; spec `Draft` → approve it; no plan → `/nf-plan` (with screens, `/nf-screens` first if the human wants); plan `Draft` → approve it; steps open → `/nf-build`; no `verification.md` → `/nf-review` in a new chat; serious findings → fix or accept them; lines to try open → try them; no **Closure** → `/nf-review close`. (A feature begun before kit 0.13.0 has its steps in `tasks.md`; an `analysis.md` is no longer needed.)
+   - Sketch: `Draft` → approve it; steps open → `/nf-build`; no "Result" → ask how it went; result recorded → grow it (`/nf-idea`) or leave it.
+   - None: follow-ups marked `(first)`, then the first open feature of the roadmap.
+3. **Warnings,** only those that apply: `/nf-safe` never run, and the product is in use or about to go online; business research postponed or older than 12 months with personal data or payments (`/nf-start update`); a document `Approved` with no line in `project/approvals.md`; automatic checks off although Git is used, or on in the profile but not on this computer (a new copy of the project does not bring them: no `commit-msg` hook that names `check.sh`; `sh nodfirst/tools/check.sh install <repository>` turns them on); commands still TBD, or Baseline unknown, before touching tested code; a decision whose moment has come; the sign of success still to decide after a feature is closed; *At release* lines still open; the branch in use is not the active feature's; commits that change code without a `NodFirst:` line (merges apart): if they changed what the product does, offer to update `project/behaviour.md`.
+4. **Answer** in at most eight lines: where we are; what waits for the human; the next step as a choice, with whether a new chat is better; warnings. Then stop.

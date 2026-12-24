@@ -2,7 +2,7 @@
 
 A module adds rules, checklists and typical quality gates for one **kind of project**, on top of the constitution. A module never weakens a core rule. `init` (or `adopt`) asks which modules apply and records them in `project/profile.md`, Section 1.
 
-Playbooks read the active modules listed in the profile (`Context to read`) and apply their checklists in `specify`, `plan` and `tasks`.
+Playbooks read the active modules listed in the profile (`Context to read`) and apply their checklists in `specify` and `plan` (the "Tasks" checklist is for the steps of the plan; one page uses only the rules that touch it).
 
 | Module | File |
 |---|---|

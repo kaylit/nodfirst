@@ -1,9 +1,9 @@
 ---
-description: NodFirst – Carry out the next task (or a named one), or all the steps of a small feature: tests first, then code.
+description: "NodFirst – Build the approved steps in one run, tests included."
 agent: agent
 ---
 
 Follow `nodfirst/playbooks/implement.md` exactly, from its "Context to read" to its "Stop".
-Do not start any other phase unless the human chooses it: NodFirst waits for the human's approval after every phase.
+If the lane is another one (`AGENTS.md`), say so and follow its playbook. Nothing is built before the human's yes.
 Ask every question with options, approvals included, with the askQuestions tool when it is available; otherwise as AGENTS.md says.
 The human's input is the rest of their message.

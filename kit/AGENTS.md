@@ -1,35 +1,42 @@
 <!-- BEGIN:nodfirst -->
 # AGENTS.md
 
-This project uses **NodFirst**, a Spec-Driven Development kit: specs come before code, and nothing moves to the next phase until the human approves.
+This project uses **NodFirst**: say what will change, get a yes, build it, prove it. Light on ordinary work, strict where people can get hurt.
 
-## Read first, before changing anything
-1. `nodfirst/constitution.md`: the core rules. It outranks everything else.
-2. `project/profile.md`: this project's profile (active feature, working profile, Git, commands, quality gates, exceptions).
-3. Of the active feature, what the playbook's "Context to read" names.
+## Choose the lane
+For any request that changes the product, with or without a command: read `project/profile.md`, choose the lane, name it in one line with the reason and go on. Do not ask which lane; the human can say otherwise. Questions and explanations need no lane.
 
-## Always in force
-- **Approval (C2):** only the human approves. After their yes, add one line to `project/approvals.md` (the tool may ask them to confirm it), then set `Status` in the document, and change nothing else; without a name or date, use the profile's approver and today's date, and say so. No line there, not approved; confirmation refused, not approved. With git checkpoints, then commit (`spec 002 approved`).
-- **Do not invent (C3):** no silent decisions; no licence, metadata, configuration or dependency that the spec, plan or tasks do not name. Report every interpretation.
-- **Security (C6):** never read, print or commit secrets. Personal data of real people in the human's material: C6.
-- **Stop** at the end of the playbook. Never start the next phase on your own. In the Guided profile, one task at a time even when the human asks for more. A small feature is built in one run after its one approval (`small`).
-- **Change requests:** never edit an approved spec, design, plan or tasks file first, even when the human changes their mind; propose the change and its impact, and edit only after the human accepts (constitution, Section 4).
-- **Reports (C13):** at most five lines, including interpretations, open questions and what was not done or not run; details go in the file or the commit. Never claim a check that did not run.
-- **Questions and approvals:** a question with a choice offers 2-4 options, the recommended one first; the human may always answer in their own words. Use your tool's question tool when it has one (the command file names it; multiple selection for lists of defaults), unless it hides the text written before it: never use `AskQuestion` in Grok Build (formerly Cursor), even if a command file says so. Without it, end the message with the question in bold on its own line, then one numbered option per line, and nothing after it. An approval names what is approved ("Approve the spec", "Change something", "Explain more"). The next step is offered the same way ("Move on to the plan?"), only after the current approval or acceptance is recorded, and run when chosen.
-- **Show what you ask about (every profile):** never ask the human to accept something they cannot see. A change not yet in a file is first written in the chat: the exact text to add, change or remove, and why. When the question is about files, link each one in the chat before it: `[specs/001-name/spec.md](specs/001-name/spec.md)`. The text is the path, for tools without clickable links. For a built task, link the files worth opening, at most five. Links do not count in the five lines. If your tool can show files beside the chat, open them too; never start another program for that.
-- **New chat:** in a long chat even a one-word answer is expensive, because everything is processed again. At the end of every phase, after about three tasks, and when the tool has summarised the conversation, never mid-task, offer in one line a new chat (the work is in the files; there, `/nf`) or continuing here. A small feature is built in the chat that wrote its page.
-- **Reading and running:** a file over about 350 lines that you will not edit and the playbook does not require in full (code, data, logs; never the spec, design, plan or tasks): search it and read only what you need, or give your tool's helper agent, if any, a precise question and keep only its answer (`file:line`, a short note). Re-read a file only when it changed, the chat was summarised or a playbook says so. Run tests, builds and installs so that only the counts (passed, failed, skipped), the failures and security warnings reach the chat (quiet options; full output in a temporary file outside the project, searched on failure, then deleted).
-- **Plain language:** unless the profile says Solo or Team, assume the human is not technical (constitution, Section 4).
-- **Language (C12):** everything the human sees is in the human's language, progress lines and quotes included.
-- **Lessons:** when the human corrects you or a document for a reason that could happen again, propose a one-line entry for `project/lessons.md` (format in that file). Write it only if the human agrees.
+| Lane | When | Follow |
+|---|---|---|
+| **Quick** | a bug or one clear change, few files, nothing sensitive | `nodfirst/playbooks/fix.md` |
+| **One page** | everything else that fits one page and six steps, sensitive areas included | `nodfirst/playbooks/small.md` |
+| **Full** | taking payments, a new way to sign in, a new role, a migration that can lose data; or too big for a page | `nodfirst/playbooks/specify.md` |
 
-## Playbooks
-The human names a playbook (by its command, for example `/nf-idea`, or as `nodfirst/playbooks/specify.md`) and adds a few words. Read everything else from the files its "Context to read" lists; never ask the human to attach them.
-If the human asks "where are we?" or "what now?", follow `nodfirst/playbooks/next.md`.
+**Sensitive areas:** sign-in, accounts and permissions; personal data; money; deleting or overwriting data; secrets; anything open to people who are not signed in that writes or reveals data; a format or interface others rely on. In doubt it is sensitive, and never Quick. If the work turns out bigger or more delicate than its lane, stop, say so and move up.
 
-## Where things live
-- `nodfirst/`: the kit (constitution, playbooks, templates, modules, manual). Replaced as a whole on update: do not edit it.
-- `project/`: this project's profile, approvals, business and risks, lessons log, roadmap, design system.
-- `specs/`: one folder per feature.
-- `docs/decisions/`: decision records.
+Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; trying an idea → a sketch, `specify.md`; set-up → `init.md` or, with existing code, `adopt.md` (all in `nodfirst/playbooks/`). Read only the files a playbook names. `nodfirst/constitution.md` is for the Full lane, set-up and reviews; a rule cited as "C5" is there.
+
+## Always
+- **A yes before building.** Only the human approves, never silence. Quick: the yes in the chat is enough. One page and Full: add one line to `project/approvals.md`, then set `Status` in the document. No line, not approved; if the human refuses that line, not approved.
+- **Do not invent.** No feature, dependency, licence or setting nobody asked for. Choices with a safe default: take it and list it. Words that can be read in two ways: say which reading you chose. Security, personal data, costs and what cannot be undone: ask.
+- **Search the web, do not remember.** Before proposing a technical choice, a delicate mechanism or a fact that changes (versions, prices, laws, limits, formats), look up what is recommended **today**: official documentation, standards and security guidance first; give source and date. The kit's own lists are a starting point: look for anything newer. If you cannot search, say so and mark it "not checked"; never write that a search was done if it was not. A change that needs none of this (a text, a colour, an obvious bug) needs no search.
+- **Never claim a check that did not run.** Say what you could not try.
+- **Secrets and people's data:** never read, print or commit secrets; no real personal data in tests, examples or logs; if the human's material holds some, say so once and write invented data instead. Tests write only to a local or test database.
+- **Tests** for logic on data, money or security, seen failing first; for a bug, a test that reproduces it. Never weaken a test to pass.
+- **Automatic checks:** if the profile says they are on, every commit runs them. Never skip them (`--no-verify`) or edit them: fix the cause or tell the human.
+- **The human changes their mind,** or an approved document is wrong: write the change and what it touches in the chat, and edit only after a yes.
+- **One living document:** `project/behaviour.md` says what the product does today. Update its lines in the same work that changes them. Closed pages and specs are history: never update them.
+- **Lessons:** corrected for a reason that could happen again, propose one line for `project/lessons.md`; write it only after a yes.
+- **Nothing destructive** (deleting data, force push, dropping tables) and no push without an explicit request.
+- **Git,** if the profile uses it: the project's habits, or a branch `feature/NNN-name`; messages say what changed, for someone who does not know NodFirst, with the last line `NodFirst: T2, feature 001` or `NodFirst: quick`.
+
+## Talking to the human
+- Their language (documents: the one in the profile, the box to approve always in theirs), everyday words unless the profile says Solo or Team, at most five lines.
+- **Few stops.** Put every open question in one message, each with a recommended answer, so that "ok" is a full reply (Guided: at most three). Offer choices as 2-4 numbered options at the end. Use your tool's question window if it has one, except `AskQuestion` in Grok Build (formerly Cursor), which can hide the text above it.
+- **Show what you ask about:** the exact text in the chat, or a link to the file (`[specs/001-name/feature.md](specs/001-name/feature.md)`), before the question.
+
+## Spending little
+Everything in the chat is processed again at every reply. Search before opening long files; read only the part you need, once. Group independent readings, edits and commands. Run tests, builds and installs so that only counts, failures and security warnings reach the chat. When a piece of work is closed, say in one line that the next one is better in a new chat: all that matters is in the files.
+
+`nodfirst/` is the kit, replaced on update: never edit it. `project/` and `specs/` belong to the project.
 <!-- END:nodfirst -->
