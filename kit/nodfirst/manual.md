@@ -120,6 +120,8 @@ What it adds:
 - `project/` belongs to your project: its profile, your approvals, its business page, lessons, roadmap. Updates never change what is in it.
 - `specs/` will hold one folder per feature; `docs/decisions/` the records of technical decisions.
 
+**Check it yourself:** when the agent says it has finished, your folder holds `AGENTS.md`, `CLAUDE.md`, `nodfirst`, `project`, `specs` and `docs`. A small or local model may skip some and still say all is done. If one is missing, write: *Something is missing: do step 5 of INSTALL.md again.*
+
 The full map is in [Where everything is](#where-everything-is).
 
 ## By hand, if you prefer

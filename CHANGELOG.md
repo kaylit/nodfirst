@@ -6,6 +6,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+- **Fixed** `INSTALL.md`: the final check looks for every folder of the kit. A small local model (Qwen 3.5 9B in Cline) had installed `nodfirst/` and `AGENTS.md` but not `project/`, `specs/` or `docs/`. `nodfirst/manual.md`: how to check the installation yourself.
 
 ## [0.12.0] — 2026-12-23 — small things, quickly
 
