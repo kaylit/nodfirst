@@ -2,6 +2,12 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.14.1
+- **Replace:** `nodfirst/` and the NodFirst block of `AGENTS.md`. No change to the command files, to `project/` or to the profile.
+- **Short set-up:** it asks how the product will be used before deciding, and the summary says what it will not do. A project set up with 0.14.0: check once that what was settled about who sees what is what the human meant.
+- **Sketch:** only when asked for; it now ends with one question that closes it. A sketch already tried and left on its branch: offer to close it.
+- **`/nf-safe`:** using the product as intended no longer counts as an attempt.
+
 ## 0.14.0
 - **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files `nf-safe` and `nf-start` of every tool (their text changed).
 - **Profile, Section 0:** propose the line `Set-up done: full` (`short (prototype)` if the product has only invented data, runs only on the human's computer, and its research is postponed).

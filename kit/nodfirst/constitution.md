@@ -1,6 +1,6 @@
 # NodFirst constitution
 
-> Version: 0.14.0 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
+> Version: 0.14.1 · Part of the NodFirst kit (`nodfirst/`). Replaced as a whole when the kit is updated: never edit it in a project.
 > Language: framework files in English. Specs and project documents are in English unless the human asks for another language.
 
 The constitution holds the **core rules**: they are the same in every project and for every agent. `AGENTS.md` carries what ordinary work needs; this file is read for the Full lane, set-up and reviews, or to look up a rule cited by its number.

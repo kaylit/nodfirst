@@ -7,6 +7,20 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.14.1] — 2026-12-24 — ask how it will be used
+
+**Updating from 0.14.0:** paste the installation sentence of the README, then `/nf-start update`. No change to the command files or to `project/`.
+
+From the first use of 0.14.0, the same prototype in Codex with the same opening words as before. Input was 2.2 million tokens in 63 calls (0.13.0: 7.8 million, 141), 8% of the five-hour allowance. **These totals do not compare:** 0.14.0 built less, because it asked nothing and decided alone that there would be no names and that bookings would stay in one browser. 0.13.0 had asked, and built what the author meant. Set-up alone: 0.5 million against 1.5 million, part of it the question not asked. One run: an indication.
+
+- **Fixed** `init.md` (0.13), short set-up: asks who does what and what the others see; the summary says what the product will not do.
+- **Fixed** `AGENTS.md`, `specify.md`: the word "prototype", or "to try", no longer sends a feature to the sketch (the same request had gone to a page in one chat and to a sketch in the next).
+- **Fixed** `implement.md`, `next.md`: a sketch ends with one question that closes it (it had recorded the result and stopped, leaving its branch).
+- **Changed** `safe.md` (0.3): loading pages as intended is not an attempt (10 of 10 doors had only normal use; the report did say the check stayed open).
+- **Changed** `init.md`, `adapters/README.md`: in Codex the command runs when typed, even if no list appears.
+- **Changed** `sketch-template.md`, `manual.md`, `README.md`.
+- **Not used yet.**
+
 ## [0.14.0] — 2026-12-24 — shorter chats, one question to close
 
 **Updating from 0.13.0:** paste the installation sentence of the README, then `/nf-start update` (two command files, one line of the profile). Work in progress continues.

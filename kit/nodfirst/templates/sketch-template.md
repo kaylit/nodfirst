@@ -13,7 +13,7 @@ Remove all <!-- comments --> when done.
 - **Status:** Draft | Approved
 
 ## What you are approving
-<!-- At most five lines, in the language of the conversation: what will be tried, what is left out, what the human must do. The last of the five is the warning below: keep it, in the human's language. -->
+<!-- At most five lines, in the language of the conversation: what will be tried; what it will not do, as something the person can picture; what the human must do. The last of the five is the warning below: keep it, in the human's language. -->
 This is a prototype to try an idea: do not put it online, and do not enter real people's data.
 
 ## Hypothesis

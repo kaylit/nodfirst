@@ -1,6 +1,6 @@
 # Playbook: Safe (who can do what they should not)
 
-**Version:** 0.2 (0.1 found the nine listed faults of a public practice app, and six more; used once on a small prototype, where the agent read the code and ran the existing tests but made no attempts of its own: this version answers that, not yet proven)
+**Version:** 0.3 (0.1 found the nine listed faults of a public practice app, and six more; 0.2, used once on a small prototype, started the copy but mostly used it as intended: this version answers that, not yet proven)
 **Purpose:** test the access rules of the human's own product, on a local copy with invented data: can an outsider, or a curious user, see or do something they should not? It is the security test that every product needs before people use it; it touches nobody else's system.
 **Prompt:** `/nf-safe`, or, in any project, even without NodFirst: "Check if my app is safe: read <address of this file> and follow it."
 **Output:** a report in everyday words; no change to the product until the human says yes.
@@ -21,6 +21,8 @@ Search the code for **every** way in, and count them: addresses and API routes (
 **Then search the web** for what is known today about these parts: serious faults published for the frameworks, libraries and services in use, at their versions; the current security guidance of each one and the current OWASP lists; the mistakes most often found lately in products built this way. Add to the attempts below what they do not cover. If you cannot search, say so in the report: the attempts below are the least, and they age.
 
 ## 2. Test them
+**Using the product as intended is not an attempt.** Each point below that applies gets at least one hostile one: a request the screen would never send, a value changed where it is kept (the browser's storage too), another method or address, hostile text where the screen reads it from, the content of past commits searched for secrets. A point not attempted is named in the first line of the report ("Limits").
+
 Start the copy. Make two ordinary users, A and B, each with their own data, and an administrator if there is one. Write the attempts as one script or as tests, so that they can be run again with one command, in this order:
 1. **Not signed in:** call every door that should be closed. Also with a false, expired or altered pass.
 2. **A on B's things:** read, list, search, export, change and delete B's data by changing the identifier in the address, in the question and in the content.

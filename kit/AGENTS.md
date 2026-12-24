@@ -14,7 +14,7 @@ For any request that changes the product, with or without a command: read `proje
 
 **Sensitive areas:** sign-in, accounts and permissions; personal data; money; deleting or overwriting data; secrets; anything open to people who are not signed in that writes or reveals data; changing a format or interface others rely on (not an optional addition that nothing existing notices). In doubt it is sensitive, and never Quick. If the work turns out bigger or more delicate than its lane, stop, say so and move up.
 
-Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; trying an idea → a sketch, `specify.md`; set-up → `init.md` or, with existing code, `adopt.md` (all in `nodfirst/playbooks/`). Read only the files a playbook names. `nodfirst/constitution.md` is for the Full lane, set-up and reviews; a rule cited as "C5" is there.
+Other requests: "where are we?" → `next.md`; "is my app safe?" → `safe.md`; a throwaway experiment → a sketch, `specify.md`; set-up → `init.md` or, with existing code, `adopt.md` (all in `nodfirst/playbooks/`). Read only the files a playbook names. `nodfirst/constitution.md` is for the Full lane, set-up and reviews; a rule cited as "C5" is there.
 
 ## Always
 - **A yes before building.** Only the human approves, never silence. Quick: the yes in the chat is enough. One page and Full: add one line to `project/approvals.md`, then set `Status` in the document. No line, not approved; if the human refuses that line, not approved.

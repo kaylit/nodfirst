@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.14.0 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
+**Version:** 0.14.1 · NodFirst, a Spec-Driven Development kit · works with any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Where a technical word is unavoidable, it is explained the first time, and every word is in the [Glossary](#glossary).
 
@@ -304,7 +304,7 @@ You may answer "I don't know" or "ok" to everything: the agent then takes its ow
 NodFirst has **modules**: extra rules for each kind of project (websites, phone apps, AI features, automations…). The agent proposes the ones that fit, and you confirm. Most products need two. If a module has not been fully proven on real projects, the agent says so once. See [Modules](#modules).
 
 ## A prototype
-Say that it is a prototype, with invented data, only on your computer. The agent then asks only what is missing, writes a short profile, and shows one summary: what comes first, the technology it proposes and what that means for you, what is postponed. It does not look into laws and risks, and says so.
+Say that it is a prototype, with invented data, only on your computer. The agent then asks how it will be used (who does what, what the others see, whether it must be the same on their devices) and only what else is missing, writes a short profile, and shows one summary: what comes first, the technology it proposes and what that means for you, **what it will not do**, what is postponed. Read that line: a prototype that runs in one browser does not show a friend what you did in yours. It does not look into laws and risks, and says so.
 
 Before real people's data, money or going online, type `/nf-start complete`: the agent asks the rest and does the research. It reminds you when that moment comes.
 
@@ -380,7 +380,7 @@ The agent reads the code, chooses the lane and tells you why in one line. You ca
 | **Quick** | a bug or one clear change, a few files, nothing delicate | no document: a few lines, your yes, done ([Make a quick change](#make-a-quick-change)) |
 | **One page** | anything that fits one page and six steps, delicate parts included | one page, `feature.md`, one approval, built in one run |
 | **Full** | taking payments, a new way to sign in, a new role, moving stored data in a way that could lose it; or too big for a page | a spec, then a plan with its steps, an approval for each, an independent review |
-| **Sketch** | only if you ask: you want to try an idea first | one short file and a prototype labelled "not verified": not to be put online, nor used with real people's data |
+| **Sketch** | only if you ask for one: an experiment to throw away. Saying "prototype" is not asking for a sketch | one short file and a prototype labelled "not verified": not to be put online, nor used with real people's data |
 
 **Large and delicate are two different things.** How much there is to do decides the lane; how *delicate* it is decides the checks. Delicate means: sign-in, accounts and permissions; personal data; money; deleting data; secrets; anything open to anyone; changing a format others rely on. A page that touches one of these says so, those parts always have automatic tests that try to get through, and `/nf-safe` makes its own attempts in a new chat. On security, people's data, costs and what cannot be undone, the agent always asks you.
 
@@ -394,7 +394,7 @@ The agent reads the code, chooses the lane and tells you why in one line. You ca
 
 If the work turns out larger or more delicate than expected, the agent stops and says so; what is built stays.
 
-> **Not yet proven:** the lanes were redrawn in 0.13.0. The author used Quick and One page once each, on a small prototype; the Full lane has not been used yet. The shorter set-up and closing of 0.14.0 have not been used.
+> **Not yet proven:** the lanes were redrawn in 0.13.0. The author used Quick and One page once each, on a small prototype; the Full lane has not been used yet. The short set-up was used once, in 0.14.0; its questions and the closing of a sketch, changed in 0.14.1, have not been used.
 
 ## Before you say yes to a page
 - Is it what you want? Is there anything you did **not** ask for?
@@ -646,7 +646,7 @@ Check if my app is safe: read https://raw.githubusercontent.com/kaylit/nodfirst/
 
 **What it cannot do.** It never says "your app is safe": it says what it tried. It does not look at your hosting or at the accounts of the services you use. With payments, health data or many users, have a professional look too, before going online.
 
-> **Partly proven:** on a public practice app made with faults on purpose it found all nine that its authors list, and six more. On the author's first small prototype it found a real error (a page that said "reserved" when nothing was), but the agent only read the code and ran the existing tests. Version 0.14.0 asks for real attempts, and to say so when there were none; that has not been used yet.
+> **Partly proven:** on a public practice app made with faults on purpose it found all nine that its authors list, and six more. On the author's first small prototype it found a real error (a page that said "reserved" when nothing was), but the agent only read the code and ran the existing tests. With 0.14.0, on a second small prototype, it started the copy but mostly used it as intended, and said the check stayed open. Version 0.14.1 says that this does not count as an attempt; that has not been used yet.
 
 **Next:** [Change your mind](#change-your-mind)
 
@@ -755,7 +755,7 @@ Full:      idea → spec → yes → plan with steps → yes → built → revie
 | Review | `verification.md` | An independent check, in a new chat |
 | Close | your decision | Finished, with any problem left accepted knowingly |
 
-**A sketch** is a prototype to try an idea: one approval, no review, labelled "not verified" until it becomes a real feature.
+**A sketch** is a prototype to try an idea: one approval, no review, labelled "not verified" until it becomes a real feature. When you have said how it went, one question closes it.
 
 **One living document.** `project/behaviour.md` says what the product does today, and is updated together with the product. Pages and specs say what is about to change; once closed they are history, and nobody has to keep them up to date.
 
@@ -1323,11 +1323,12 @@ NodFirst says honestly what has been used for real. "Not yet used" does not mean
 
 | Part | State |
 |---|---|
-| The short set-up of a prototype, one question to close a page, `/nf-safe` that closes the page | **new in 0.14, not yet used** |
+| The short set-up of a prototype | used once (0.14.0): it asked nothing about use and built less than was meant; its question, new in 0.14.1, not yet used |
+| One question to close a page or a sketch, `/nf-safe` that closes the page | **new in 0.14, not yet used** |
 | The Quick and One page lanes, the shorter rules, the living behaviour page | used once each by the author, on a small prototype in Codex (0.13); not yet on a product in use |
 | The Full lane with the steps inside the plan, building in runs | new in 0.13, not yet used |
 | The automatic checks | used on one small prototype, on a Mac (0.13); their own tests pass on Linux; not yet used on Windows |
-| `/nf-safe` | tried by the maintainer's agent on a public practice app: all nine listed faults found, and six more; used once on a small prototype: one real error found, but no attempts of its own made (answered in 0.14, not yet proven) |
+| `/nf-safe` | tried by the maintainer's agent on a public practice app: all nine listed faults found, and six more; used once on a small prototype: one real error found, but no attempts of its own made; with 0.14.0, on another, mostly normal use and no hostile attempt (answered in 0.14.1, not yet proven) |
 | The earlier, longer forms of `/nf-start`, `/nf-idea`, `/nf-plan` and `/nf-build` | proven on two projects before the first release, used on three more after it |
 | Working profile Solo, Git checkpoints, command files for Grok Build (formerly Cursor) | used on two real projects |
 | `/nf-screens`, `/nf-review` (with its re-run rule), closing a feature after `/nf-review` | used on two real projects and two trial runs (closing six times, once after a partial verification) |
@@ -1385,6 +1386,13 @@ What the method prevented: a lookalike character accepted as a weekday; a plural
 # What's new
 
 What changed in each version, in plain words, and what to do to update. The technical list of every change is `CHANGELOG.md` in the NodFirst repository; what your project must do is also in `nodfirst/CHANGES.md`. How to update: [Update NodFirst](#update-nodfirst).
+
+## 0.14.1 — ask how it will be used
+From the first use of 0.14.0, on a small prototype.
+- **The short set-up asks how it will be used** (who does what, what the others see), and its summary says what the product will not do. Before, it decided alone and built something else.
+- **A sketch only if you ask for one,** and it ends with one question that closes it.
+- **`/nf-safe`:** loading pages the normal way is not an attempt.
+- **In Codex** you can type `$nf-idea` even if no list appears.
 
 ## 0.14.0 — shorter chats, one question to close
 From the first measured use of 0.13, on a small prototype. The cost came mostly from one long chat, where each step carried everything said before.
@@ -1584,7 +1592,7 @@ Tokens are what your AI plan counts. What costs is not the length of the documen
 - **Do not ask for the Full lane** when one page is enough.
 - **Use a standard-speed setting:** in some tools the fast one costs more.
 
-NodFirst still uses more than asking the agent directly: it writes the page, the tests, and does the safety check. **Measured once,** on 24 December 2026, with the same small prototype in Codex: 21% of a five-hour allowance with NodFirst 0.13.0, set-up and safety check included; 5% with the tool's plan mode and a plain request to check its safety. Both versions had the same error, a confirmation shown when nothing had been saved: only NodFirst's check found it. Version 0.14.0 removes the waste that this run showed; how much it saves is still to be measured. For someone who can judge the code alone, a clear and harmless change may not need it.
+NodFirst still uses more than asking the agent directly: it writes the page, the tests, and does the safety check. **Measured once,** on 24 December 2026, with the same small prototype in Codex: 21% of a five-hour allowance with NodFirst 0.13.0, set-up and safety check included; 5% with the tool's plan mode and a plain request to check its safety. Both versions had the same error, a confirmation shown when nothing had been saved: only NodFirst's check found it. Version 0.14.0 removed part of that waste. Its one run used 8% and 2.2 million tokens against 7.8 million, but it also built less than was asked, because it did not ask how the product would be used: that figure does not compare. Version 0.14.1 asks; how much it saves is still to be measured. For someone who can judge the code alone, a clear and harmless change may not need it.
 
 ## Can I add a tool that saves tokens?
 Yes. Tools that shorten command output or the agent's replies work alongside NodFirst, which already keeps reports short and reads only what the work needs. NodFirst does not make the agent write telegraphically: what you approve must stay clear. If you add such a tool, compare what your AI tool reports for the same kind of work with and without it.
@@ -1664,6 +1672,7 @@ No: it is an early release. Each part says honestly whether it has been used on 
 | A version, price, law, limit or security choice has no source | it may come from memory, and be out of date | "Search for it now and tell me the source and the date" |
 | The file for n8n, Make or another tool does not import | it does not match the version you use | tell the agent your tool's version (in the tool's settings or help page) and ask it to check that version's documentation and write the file again |
 | The `/nf…` commands do not appear | you have not approved the set-up yet (they arrive after your yes, in a new chat), or they are not installed for your tool | after the yes: "Install the NodFirst commands for <your tool>" (the agent follows `nodfirst/adapters/README.md`), or write "follow `nodfirst/playbooks/<name>.md`" |
+| In Codex, typing `$` shows no list of commands | the list is not shown, though the commands may be there | type the whole name, for example `$nf-safe`, in a new chat; if the agent does not follow it, say "follow `nodfirst/playbooks/safe.md`" |
 | The agent ignores a file | it did not read it | name the file in your message, or "Read the Context to read list of the playbook" |
 | The agent reads or prints a password | not allowed | stop, change that password, tell the agent never to read secrets |
 
