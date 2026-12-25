@@ -6,6 +6,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+- **Changed** `maintainers/CONTEXT.md`, written again for the current direction; **added** `AGENTS.md` and `CLAUDE.md` in the repository root, so that an agent opened here finds it. Nothing in the kit changes.
 
 ## [0.15.0] — 2026-12-25 — smaller, and only where it helps
 

@@ -1,58 +1,70 @@
 # Context for whoever maintains NodFirst (human or agent)
 
-Read this first, then `README.md` (this folder), `../ROADMAP.md` and `../CHANGELOG.md`.
-**Important:** `kit/AGENTS.md` is part of the **kit** (it is copied into user projects). It is not the instruction file for maintaining this repository. Maintenance rules are in `maintainers/`.
+**Start here.** Then `README.md` in this folder (how to change and release), `../ROADMAP.md` (what comes next), the top of `../CHANGELOG.md` (what changed last, and why). In a new chat, use the prompt at the end of this page.
 
-## What NodFirst is (since 0.15.0, 2026-12-25)
-A few rules, five playbooks, one shell script and three short project files, for any AI coding agent. The agent builds in its own way; NodFirst keeps the human's yes, tries the delicate parts (`safe.md`), and keeps the description of the product true (`behaviour.md`, `decisions.md`, checked at every commit). For people who do not write code first; usable by developers and teams. No dependency, no language assumed, facts searched on the web when they are used.
+**Careful:** `kit/AGENTS.md` is part of the product, copied into users' projects. It is not the instructions for this repository.
 
-**Decided with the author on 2026-12-25,** after measuring 0.13 and 0.14 against plan mode and reading the studies named in the changelog: stop leading the building; documentation stays, short and true; keep the questions, "what it will not do" and the lines to try, because they help people who do not write code; `/nf-safe` attempts become permanent tests. The author chose to publish before other agents had tried it. What would change the direction: `../ROADMAP.md`, "Next: the trials that decide".
+## Where we are (2026-12-25)
+- **0.15.0 is online:** commit `d3bcf22`, tag `v0.15.0`, site updated. It is a change of direction, not one more version: see below.
+- **Tried:** the birthday list from start to end, twice (`trials/gift-list-0.15-2026-12-25.md`). Four small corrections came after the second run and nobody has used them yet.
+- **Not tried:** the page for delicate work, a product in use, someone who does not write code, Windows, Codex with this version. The cost is not measured.
+- **Nothing is half done.** The next step is a trial, not a change.
 
-> **Everything below was written for earlier versions.** It explains where NodFirst comes from. Still valid: name, licence, language, layout (`kit/`, `nodfirst/`, `project/`), plain language, secrets, honesty about what is proven, easy installation. No longer: specs, plans, profiles by name, modules, constitution, approvals register, phases.
+## What it is
+The user's agent builds, in its own way. NodFirst adds what agents do not do by themselves: an agreement before (with what the app will *not* do), hostile attempts on the delicate parts, a description of the product that stays true, facts searched on the web when they are used. First for people who do not write code; usable by developers and teams.
 
-## Direction (decided with the author, 2026-12-02)
-**NodFirst is the method for people who cannot read the code but must be able to trust what the agent built.** The product is trust, not specs: documents are a means; what counts is the answer to three questions a non-technical person asks: *did it build what I wanted? does it work? what happens when it breaks?*
-- **Why this place:** among developer kits the field is taken (Spec Kit: ecosystem and integrations; OpenSpec: the light, tool-agnostic option; Kiro: the integrated IDE). Most people who build with AI agents are not developers, and they hit a wall on bugs, security and maintenance after the first 80%. Evidence so far (late 2026) does not show that spec documents alone reduce defects; executable checks, criteria that become tests, interviews before building and verification by a person do. NodFirst's own runs agree: independent `verify` found what green tests missed (Shortz, BuddySplit); volume of documents was the weak point.
-- **Second audience:** the freelancer or small agency building for a non-technical client: the approval box and the guided acceptance check become the contract with the client.
-- **Do not:** compete on integrations, extensions, a CLI or an IDE; add phases or documents (every change should reduce what the human reads); claim that specs reduce defects (claim verification).
-- **Main risk:** non-technical people may prefer integrated app builders that add approvals and version restore. Validate with real non-technical users before building the direction out.
-- Moves and order: `ROADMAP.md`, section "Direction".
+| Piece | Role |
+|---|---|
+| `kit/AGENTS.md` | the six rules every agent always reads (under 500 words) |
+| `kit/nodfirst/playbooks/` | `start`, `delicate`, `safe`, `document`, `status`: opened only when needed |
+| `kit/nodfirst/tools/check.sh` | what must happen every time: secrets, description, tests, at every commit |
+| `kit/project/` | empty forms: `profile`, `behaviour`, `decisions` |
+| `INSTALL.md` | what an agent follows to install or update; it downloads the tag it names |
 
-## Who it is for
-Three working profiles: **Guided** (people who do not write code), **Solo** (a developer alone), **Team** (several people with review). It must be replicable, clear and short: one-line prompts or commands, rules live in the playbooks ("Context to read"), examples help.
+## Why it became small
+On the same prototype 0.13 used about six times the tokens of plan mode without building better; 0.14 showed that a shorter road still depended on many rules being followed. Studies read that day agreed (links in the changelog). So: stop leading the work, keep what is missing elsewhere.
 
-## Decisions taken with the author (keep unless the author changes them)
-- **Name:** NodFirst ("nothing gets built until you say yes").
-- **Licence:** MIT, © Luca Lanzano'.
-- **Language:** framework files, manual, prompts and identifiers in **English only**. The author talks to agents in Italian; product specs may be in any language (C12).
-- **Markdown only:** no CLI, no script required in user projects. A tool's own settings file (for example `.claude/settings.json`) is allowed when it needs no program (0.11). A document checker may be evaluated after real use (ROADMAP backlog). Maintainer tools (`maintainers/tools/`) may use Python's standard library.
-- **Layout:** `kit/` is what users copy. Inside it, `nodfirst/` belongs to the kit (replaced on update), `project/`, `specs/`, `docs/` belong to the user's project. A kit update never needs the user to merge text by hand.
-- **Role of the human:** decide and approve. The agent never approves, never starts the next phase, never decides silently (C2, C3). Profiles change tone, length and batching, never the gates, the tests or the security rules.
-- **Plain language** by default (Guided); technical language only when the profile says Solo or Team.
-- **Git:** follows the project profile. Guided: checkpoint commits after approvals, with the human's agreement; never push unless asked.
-- **Independent verification (C14):** `verify` runs in a new session, ideally another model.
-- **Secrets:** never read, printed or committed.
-- **Versions:** NodFirst starts at 0.1.0 on 2026-11-26. `0.x` until the criteria in `ROADMAP.md` are met.
-- **Proven state is honest:** anything not used on a real project is marked "not yet proven" (playbook version line, module `State` line and banner; one overview table, the manual's "Status of the kit"), and `init` asks the human to confirm before using such a module.
-- **Light to approve (0.3):** every document proposed for approval opens with "What you are approving" (five lines, everyday words); the human may approve from it. Details stay below for whoever wants them.
-- **Guided means short and plain (0.4):** reports of five lines in every profile, the approval box only with what the human can judge, one task at a time even under pressure, change requests before any edit of an approved file; specs in English by default, the box in the human's language. From the BuddySplit trial (`trials/`).
-- **Size follows the product (0.4):** one feature when v1 fits one screen, the lightest stack first, grouped tasks with a size check.
-- **Approvals in one record (0.11):** `project/approvals.md`, one line each, so a tool can be told to ask the human before that single file changes. Honest limit: a script in the terminal can still write it.
-- **Easy to install (0.11):** one sentence, `INSTALL.md`, nothing of the user overwritten, no program.
-- **One page for today's behaviour (0.3):** `project/behaviour.md`, updated at every closing; no CLI, no delta files, no archive step (compared with OpenSpec and Spec Kit, November 2026).
-- **Context and tokens:** reduce only where it costs nothing in rigour (short task notes, no duplicated tables). `implement` reads only the parts a task cites (0.9); `analyze` and `verify` always read everything, because that is where defects are found.
-- **Sandbox first, then real use:** rules are added only with the defect that justified them (see `lessons-origin.md`).
+| Run (small birthday list) | Tokens, model calls | Notes |
+|---|---|---|
+| Plan mode, with a plain safety request (Codex, GPT-6.2 Sol, medium) | 1.2 million, 31 | missed a false "reserved" message |
+| 0.13.0, same tool and model | 7.8 million, 141 | `/nf-safe` found that message |
+| 0.14.0, same tool and model | 2.2 million, 63 | asked nothing, built less than was meant: not comparable |
+| 0.15.0, Claude Code, Sonnet 5.6, medium | not measured; at most 7 points of a five-hour allowance, another long chat included | asked, built what was meant, `/nf-safe` found three things |
 
-## How it was built
-Two proving grounds before the first release, run with an AI coding agent under the author's review:
-1. A web project (email and password accounts; spec, plan, tasks and first implementation tasks; paused after the third task). It produced the security and privacy rules, the handoff list in `plan`, the dependency and human-action rules in `tasks`, and the web module.
-2. A Python library parsing Italian deadline phrases (two features, 15 tasks, 160 tests, all gates green from a clean environment). It produced the boundary-input checklist, the revision mode and its three lists (Changes, Interpretations, Downstream impact), the severity rule of `analyze`, the final verification in `implement`, and the library module.
-After the release, a first real project (Shortz, a URL shortener; Solo profile, Cursor, modules `web` and `backend`) ran one feature from `init` to `verify` and deployment: see `examples/shortz/` and the Shortz entries in `lessons-origin.md`.
+## Decided with the author (keep unless he changes them)
+- **No dependencies,** no account, no program to install. Markdown and one POSIX shell script. Installing must stay possible for someone who does not write code: one sentence.
+- **Language and technology agnostic.** Facts, versions and security advice are searched on the web when used, never from memory.
+- **Documentation stays,** short and true: the app must be maintainable for years, by other people and other agents.
+- **The questions, "what it will not do" and the lines to try stay:** they are what helps people who do not write code.
+- **It must not cost people many tokens.** When it does, cut before adding.
+- **The kit, the manual and this repository are in English;** the agent talks to people in their language.
+- **Honest about what is proven,** in the README, the manual and the release notes. Never "safe", never "stable" before the trials say so.
+- **Existing projects are never broken:** an update deletes nothing in `project/` or `specs/`.
+- Name: NodFirst. Licence: MIT, © Luca Lanzano'. `0.x` until the criteria in the roadmap are met.
+- Published as a normal release, not a beta; if it goes badly, go back to the version before.
 
-Version 0.1.0 of NodFirst had added, before that real use: the kit/project separation, working profiles, Git checkpoints, command files, `adopt`, `next`, `verify`, `fix`, C13 and C14. These came from a comparison with GitHub Spec Kit (its `converge` command, brownfield guide, agent integrations, and the common criticism of verbose Markdown).
+## What we learned by getting it wrong
+- **0.14.0 went out untried** and had a fault that ten minutes would have shown. An agent that did not write the change tries it before every release.
+- **Ambiguous words become behaviour.** "To try" sent a feature to another path; "end the message with" made a line appear in the chat. Read every sentence as someone who takes it literally.
+- **What matters must reach the human in the chat.** A choice written only in a file is a choice nobody approved.
+- **Using the app is not testing it:** the attempts must be named, and hostile.
+- **Rules are followed most of the time, scripts every time.** If it must never be missed, it goes in `check.sh`.
+- **The chat costs more than the documents:** every call processes all of it again.
 
-## Known open items
-See `../ROADMAP.md`; what has been used for real is in the manual, "Status of the kit".
+## The next trials
+Order, and what each decides: `../ROADMAP.md`. How to run them:
+1. **Birthday list in Codex.** New empty folder, same model as above. The short request: *"A list of presents for my birthday: friends open the page and reserve a present. It is a prototype with invented data, it runs only on my computer. I do not write code."* The full one, used with plan mode: *"A list of presents for my birthday. A friend, without signing up, opens the page, writes an invented name and reserves a free present. The others see that it is taken, not by whom. I add the presents, without access from the site. It is a prototype with invented data, it runs only on my computer. I do not write code."* To compare the cost, use the **full** one on both sides, then a safety check on both. Target: at most 2.4 million tokens.
+2. **A delicate change on a real app.** Two copies of the same commit; one request, same model; one with plan mode and *"check the safety of this change by trying to get in, on a copy"*, one with NodFirst (`delicate.md`, then `/nf-safe NNN`). Count tokens, faults found, faults missed (someone reads both results), existing things broken.
+3. **A later change,** in a new chat, on that app: once with `project/`, once without. Does the description help?
+4. **Someone who does not write code,** alone. Watch, do not help; write down where they stop.
 
-## Starting prompt for a new agent
-> Read `maintainers/CONTEXT.md`, `maintainers/README.md`, `ROADMAP.md` and `CHANGELOG.md`. I want to work on NodFirst: <what you want>. Follow the rules for editing the kit. Show me what you intend to change before editing, and add a line under `[Unreleased]` in the changelog for every change.
+**Counting tokens in Codex** (with the author's permission, only the chats of that folder): `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`; the first line gives the folder (`cwd`), the last `token_count` the total of the chat; add the chats up, leave out those of the model `codex-auto-review`. Percentages of an allowance include every other chat on the same account.
+
+## Working with the author
+He writes in Italian: answer in Italian, in everyday words, short, without inventing or simplifying. He wants an honest opinion, also when it is not the pleasant one, and a recommendation rather than a list. He pushes and publishes himself: prepare the commit and the tag, give him the commands, then check online. Correct a version by amending only while it is not online; after that, a new version.
+
+## Older history
+Until 0.14 NodFirst was a Spec-Driven Development kit with phases, lanes, modules and approvals: [this page as it was](https://github.com/kaylit/nodfirst/blob/v0.14.1/maintainers/CONTEXT.md), `lessons-origin.md`, `trials/`, `../examples/`.
+
+## Prompt for a new chat
+> Read `maintainers/CONTEXT.md`, `maintainers/README.md`, `ROADMAP.md` and the first two versions in `CHANGELOG.md`; then tell me in a few lines where NodFirst is and what you suggest. Change nothing before my yes. Talk to me in Italian, in simple words.
