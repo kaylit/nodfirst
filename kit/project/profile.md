@@ -1,83 +1,24 @@
 # Project profile
 
-> Owned by this project. Written by `init` (new project) or `adopt` (existing code). Kit updates never replace this file.
-> Section 0 is updated by the playbooks as work moves on; changing it does not undo the approval of the profile.
-> Status: Draft | Approved (who and when: `project/approvals.md`)
-> Written with NodFirst kit version: <!-- copied from nodfirst/VERSION by init or adopt -->
+> Owned by this project: a kit update never replaces it. Read before every change, so keep it on one page: what the code does not say.
 
-<!--
-Rules for whoever fills this in:
-- Do not repeat the constitution: cite rule IDs (C1…C15).
-- Every MUST is checkable. Undecided rows say DECIDE and appear in Section 11.
-- Keep the section numbers. A section that does not apply: "N/A – reason".
-- One or two lines per item; a module rule that applies as written is cited by ID, not copied (C13).
--->
+- **Product:** <what it is, for whom, the problem it solves>
+- **Who does what:** <each kind of person: what they do, what the others see of it>
+- **It will not:** <what people may expect and it does not do, for now>
+- **Used by real people:** <no, a prototype with invented data on this computer | yes: whose data, any money, where it is online>
+- **The human writes code:** <no | yes | a team: who agrees to what>
+- **Languages:** <with the human | in the product | in these documents>
+- **Technology:** <what is used; the reason goes in decisions.md>
+- **Start it:** <command, or: not built yet>
+- **Check it:** <the one command that runs the tests, or: not built yet>
+- **Git:** <not used | used: repositories, and the habits for branches, messages, merges, versions>
+- **Checks at every commit:** <on in each repository, with its test command | off, and why>
 
-## 0. Current state
-- **Active feature:** none yet <!-- `specs/NNN-name/` when a feature starts; playbooks use it when the human names no feature -->
-- **Working profile:** Guided | Solo | Team <!-- constitution, Section 2 -->
-- **Set-up done:** full | short (prototype) <!-- short: `init`, "Short set-up"; completed before real people's data, money or going online -->
-- **Git:** not used | used <!-- `used`: the agent follows Section 2 of this file for commits -->
-
-## 1. Product summary
-<!-- 3-5 sentences: product, users, kind of project, language of user-facing text and documentation. -->
-- **Modules:** <none, or names from `nodfirst/modules/README.md`>
-- **Modules not fully proven, accepted by the human:** <none | module names, date of confirmation>
-
-## 2. Way of working
-- **Who approves:** <name, or for Team: role → name for spec, design, plan, page, code>
-- **Language of conversation:** <the language the human uses with the agent>
-- **Language of specs and project documents:** <default: English; another language only if the human asks>
-- **Git checkpoints:** <none | the agent commits after each approval | the human commits>
-- **Repositories:** <one | each app → its folder; the NodFirst repository: the root folder, or none (no checkpoints for NodFirst files)>
-- **Where commits go:** <one repository | code in the repository of the app a task changes; NodFirst files in the NodFirst repository>
-- **Git habits:** <branch names, commit message style, merge or pull request, version tags; read from the history, or the defaults of the constitution, Section 4>
-- **Automatic checks:** <on in: each repository, with its test command | off, and why>
-- **Review (Team):** <pull request, required reviewers, CI>
-
-## 3. v1 scope
-**In scope**
-- 
-
-**Out of scope for v1**
-- 
-
-## 4. Technical profile
-| Area | Decision |
-|---|---|
-| Chosen stack (optional) | <language, framework or hosting the human wants, or a house stack; empty: the plan researches the options> |
-| Language / runtime (with minimum version) | |
-| Framework / main libraries | |
-| Data storage | |
-| Hosting / distribution | |
-| Language of messages and documentation vs identifiers | |
-
-## 5. Commands
-<!-- Filled by the first step of the first feature (or by `adopt`). Until then: TBD. Agents read the project files; they never guess commands. -->
-- **Set-up:** TBD
-- **Single quality command (runs every gate below; quiet options, so only the summary, failures and security warnings reach the chat):** TBD <!-- several apps: one per app, and one in the root that runs them all, or a decision to make -->
-- **Baseline:** <for each app: tests, failures, time, date, and the count of any gate that already fails | unknown (tests not run at adoption)>
-- **Other:** TBD
-
-## 6. Quality gates (a step is done only if all pass)
-<!-- Numbered, checkable. Start from the active modules' typical gates. Without CI, ONE local command runs them all (Section 5). -->
+## Next
+<!-- What to build, first things first, one line each, precise enough to start from in a new chat. Done: remove the line (behaviour.md says it now). -->
 1. 
 
-## 7. Design system rules (only if there is a UI)
-<!-- Binding rules; tokens and components live in `project/design-system.md`. -->
-
-## 8. Data, privacy and security specifics
-<!-- Legal regimes, personal data, retention, ownership of data, project-specific threats. -->
-- 
-
-## 9. Feedback loop (only if the human asks for one)
-- Keep `project/lessons.md`: where an agent misunderstood, improvised or skipped a gate; which template section was missing or useless; which rule was vague. Review after each feature.
-
-## 10. Exceptions to the constitution
-<!-- Each exception: rule ID, reason, approved by, date. -->
-- None.
-
-## 11. Open decisions
-| # | Decision | When | Candidates / criteria |
-|---|---|---|---|
-| D1 | | | |
+## Before real people use it
+<!-- Legal duties and risks of this kind of product, one line each: what, what it means for you, source and date; "confirm with an expert" where a mistake costs money or rights. Or "Not researched yet: prototype". -->
+- [ ] Safety check of the whole product (`safe.md`)
+- [ ] Copies of the data are made, and one was restored to prove it

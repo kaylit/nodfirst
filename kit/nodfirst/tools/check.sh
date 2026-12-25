@@ -12,36 +12,33 @@ no() { printf 'NodFirst: %s\n' "$1" >&2; BAD=1; }
 
 setup() {
   cd "$ROOT" || exit 1
-  for f in AGENTS.md CLAUDE.md nodfirst/VERSION nodfirst/constitution.md nodfirst/playbooks/small.md \
-           nodfirst/templates/feature-template.md nodfirst/modules/README.md project/profile.md \
-           project/approvals.md project/behaviour.md project/business.md project/lessons.md; do
+  for f in AGENTS.md CLAUDE.md nodfirst/VERSION nodfirst/playbooks/start.md nodfirst/playbooks/delicate.md \
+           nodfirst/playbooks/safe.md nodfirst/playbooks/document.md nodfirst/playbooks/status.md \
+           project/profile.md project/behaviour.md project/decisions.md; do
     [ -s "$f" ] || no "missing or empty: $f"
   done
-  for d in specs docs/decisions; do [ -d "$d" ] || no "missing folder: $d"; done
   if [ -f AGENTS.md ]; then
     [ "$(grep -c 'BEGIN:nodfirst' AGENTS.md)" = 1 ] && [ "$(grep -c 'END:nodfirst' AGENTS.md)" = 1 ] ||
       no "AGENTS.md must hold exactly one NodFirst block"
   fi
-  # One file written over another.
-  for f in project/roadmap.md project/lessons.md project/business.md project/behaviour.md; do
-    [ -f "$f" ] && grep -q '^## 4\. Technical profile' "$f" && no "$f holds a copy of the profile"
-  done
-  # Approved, but not filled in.
-  if [ -f project/approvals.md ] && grep -Eiq '^\|[^|]*[0-9][^|]*\|[^|]*(set-up|setup|adoption|profil)' project/approvals.md; then
-    [ -f project/roadmap.md ] || no "approved set-up, but project/roadmap.md is missing"
-    sed 's/<!--.*-->//' project/profile.md 2>/dev/null | grep -Eq 'Guided \| Solo \| Team' &&
-      no "profile approved, but the working profile is not chosen (Section 0)"
-    n=$(sed 's/<!--.*-->//g' project/profile.md 2>/dev/null | grep -Ec '^- \*\*[^*]+\*\* <[^>]*>')
-    [ "$n" -gt 0 ] && no "profile approved, but $n lines still hold the template's text between < and >"
-    if grep -Eq 'Research verified on: *[0-9]' project/business.md 2>/dev/null &&
-       ! grep -Ev '^\| *Item *\|' project/business.md | grep -Eq '^\| *[^|* -][^|]*\| *[^| ][^|]*\|'; then
-      no "business.md says the research was done, but its table of risks is empty"
+  fresh=
+  if [ -f project/profile.md ]; then
+    if grep -Eq '^- \*\*Product:\*\* <|^- \*\*Working profile:\*\* Guided \| Solo \| Team' project/profile.md; then fresh=1
+    else
+      n=$(sed 's/<!--.*-->//g' project/profile.md | grep -Ec '^- \*\*[^*]+\*\* <[^>]*>')
+      [ "$n" -gt 0 ] && no "project/profile.md: $n lines still hold the template's text between < and >"
     fi
   fi
+  for f in project/behaviour.md project/decisions.md; do   # one file written over another
+    [ -f "$f" ] && grep -Eq '^- \*\*Product:\*\*|^## 4\. Technical profile' "$f" && no "$f holds a copy of the profile"
+  done
   if [ "$BAD" = 0 ]; then
     echo "NodFirst $(cat nodfirst/VERSION): every part is in place."
-    grep -Eiq '^\|[^|]*[0-9][^|]*\|[^|]*(set-up|setup|adoption|profil)' project/approvals.md ||
-      echo "The project is not set up yet: next step, /nf-start (or /nf-adopt with existing code)."
+    if [ -n "$fresh" ]; then echo "The project is not set up yet: next step, /nf-start."
+    elif git rev-parse --git-dir >/dev/null 2>&1; then
+      grep -Fqs "$KIT/tools/check.sh" "$(git rev-parse --git-path hooks)/commit-msg" ||
+        echo "The commit checks are off here. To turn them on: sh nodfirst/tools/check.sh install . \"<test command>\""
+    fi
   fi
   return "$BAD"
 }
@@ -54,24 +51,26 @@ install_hook() {
   hook=$(cd "$dir" && git rev-parse --git-path hooks)/commit-msg
   case $hook in /*) ;; *) hook=$dir/$hook ;; esac
   [ -n "$cmd" ] && (cd "$dir" && git config nodfirst.check "$cmd")
-  if [ -f "$hook" ] && grep -q 'tools/check.sh' "$hook"; then
-    echo "NodFirst: checks already on in $dir"; return 0
+  ours=$(grep -s '^# Added by NodFirst' "$hook")   # written by this script: write it again, the folder may have moved
+  if [ -z "$ours" ] && [ -f "$hook" ] && grep -Fq "$KIT/tools/check.sh" "$hook"; then
+    echo "NodFirst: checks already on in $dir, among its own"; return 0
   fi
-  if [ -f "$hook" ] || [ -n "$custom" ]; then
+  if [ -z "$ours" ] && { [ -f "$hook" ] || [ -n "$custom" ]; }; then
     echo "NodFirst: $dir already has its own commit checks: they were not touched."
-    echo "Add this line at the end of $hook (create it if missing):"
+    echo "Add this line at the end of $hook (create it if missing; it replaces an older one that names check.sh):"
     echo "  $line"
     return 1
   fi
   mkdir -p "$(dirname "$hook")" && printf '#!/bin/sh\n# Added by NodFirst; delete this file to turn the checks off.\n%s\n' "$line" > "$hook" && chmod +x "$hook" || return 1
-  echo "NodFirst: checks on in $dir"
+  cmd=$(cd "$dir" && git config nodfirst.check)
+  echo "NodFirst: checks on in $dir; tests at every commit: ${cmd:-none yet}"
 }
 
 commit() {
   msg=$1
   top=$(git rev-parse --show-toplevel) || exit 1
   cd "$top" || exit 1
-  tag=$(tr -d '\r' < "$msg" | grep -v '^#' | grep -E '^NodFirst: ' | tail -1 | sed 's/ *$//')
+  said=$(tr -d '\r' < "$msg" | grep -v '^#')
   files=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
 
   # 1. Secrets, in every commit.
@@ -99,31 +98,44 @@ commit() {
       n++}')
   [ -n "$found" ] && no "possible secret, value not shown: $(echo "$found" | tr '\n' ' ')- remove it (and change it if it was real); a harmless one: write nodfirst:allow on its line"
 
-  # 2. Only for work done with NodFirst (last line of the message).
-  case $tag in
-  *", feature "[0-9]*)
-    id=$(printf '%s' "$tag" | sed 's/.*feature \([0-9][0-9]*\).*/\1/')
-    dir=$(ls -d "$ROOT/specs/$id-"* 2>/dev/null | head -1)
-    if [ -z "$dir" ]; then no "the message names feature $id, but specs/$id-… does not exist"
-    else
-      grep -Eq "^\|[^|]*[0-9][^|]*\|[^|]*(^|[^0-9])$id([^0-9]|\$)" "$ROOT/project/approvals.md" 2>/dev/null ||
-        no "feature $id has no approval in project/approvals.md: ask the human before building"
-      if [ -f "$dir/plan.md" ]; then
-        grep -Eq "^\|[^|]*\|[^|]*($id[^|]*plan|plan[^|]*$id)" "$ROOT/project/approvals.md" 2>/dev/null ||
-          grep -Eq 'Status:\*\* *Approved' "$dir/plan.md" || no "the plan of feature $id is not approved"
-      fi
-    fi ;;
-  "NodFirst: quick")
-    # LoginForm.tsx is read as login-form.tsx
-    hot=$(printf '%s\n' "$files" | sed 's/\([a-z0-9]\)\([A-Z]\)/\1-\2/g' | grep -Eiv '(^|/)(docs?|specs|project|nodfirst)/|\.(md|css|scss|svg|png|jpe?g)$' |
-          grep -Ei '(^|[^a-z])(o?auth[0-9]?|auth(n|z|entication|enticate|orization|orize)|log-?in|sign-?(in|up)|sessions?|passwords?|permissions?|roles?|guards?|polic(y|ies)|payments?|checkout|billing|invoices?|stripe|webhooks?|migrations?|middleware|users?|accounts?|uploads?|secrets?|tokens?)([^a-z]|$)')
-    [ -n "$hot" ] && no "a quick change touches files that look sensitive: $(echo "$hot" | tr '\n' ' ')- write a page (/nf-idea), or say why it is not: 'NodFirst: quick, not sensitive: <reason>'" ;;
-  esac
+  # Joining, repeating or undoing work already checked: only the secrets are looked at.
+  for f in MERGE_HEAD CHERRY_PICK_HEAD REVERT_HEAD rebase-merge rebase-apply; do
+    [ -e "$(git rev-parse --git-path "$f")" ] && return "$BAD"
+  done
 
-  # 3. Tests, only for NodFirst's commits that hold code.
+  # What a change can touch: code, tests, or neither (texts, styles, pictures, documents, hidden and lock files).
+  all=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMRD |
+        grep -Eiv '\.(md|mdx|txt|rst|adoc|pdf|svg|png|jpe?g|gif|webp|ico|woff2?|ttf|css|scss|less)$|(^|/)\.|(^|/)docs?/|(^|/)(package-lock\.json|pnpm-lock\.yaml|go\.sum|[^/]*\.lock)$')
+  # Are the documents in this repository (also from a second working copy of it), and in which folder?
+  here=$(cd "$(git rev-parse --git-common-dir)" && pwd -P)
+  docs=$(unset $(git rev-parse --local-env-vars); cd "$ROOT" && cd "$(git rev-parse --git-common-dir 2>/dev/null || echo /)" && pwd -P)
+  sub=$(unset $(git rev-parse --local-env-vars); cd "$ROOT" && git rev-parse --show-prefix 2>/dev/null)
+  [ "$here" = "$docs" ] && all=$(printf '%s\n' "$all" | awk -v p="$sub" '{r=$0; if(index(r,p)==1)r=substr(r,length(p)+1); if(r !~ /^(nodfirst|project|specs)\//)print}')
+  istest='(^|/)(tests?|specs?|__tests__|e2e|fixtures)/|[._-](test|spec)s?\.[^/]*$|(^|/)(test|conftest)[_.][^/]*$|[A-Za-z0-9](Test|Tests|Spec)\.[^/]*$'
+  code=$(printf '%s\n' "$all" | grep -Ev "$istest" | grep .)
+  tests=$(printf '%s\n' "$all" | grep -E "$istest")
+
+  # 2. The description of the product changes with it, or the message says that it need not.
+  if [ -n "$code" ] && ! printf '%s\n' "$said" | grep -Eiq '^Behaviou?r: *unchanged'; then
+    if [ "$here" = "$docs" ]; then
+      git -c core.quotePath=false diff --cached --name-only | grep -Fqx "${sub}project/behaviour.md" ||
+        no "the code changes but project/behaviour.md does not. Update the lines on what people will notice; if nothing changes for them, end the message with the line: Behaviour: unchanged"
+    else   # code in a repository of its own: the description is in another one
+      printf '%s\n' "$said" | grep -Eiq '^Behaviou?r: *updated' ||
+        no "the code changes: update $ROOT/project/behaviour.md and end the message with the line: Behaviour: updated (or: Behaviour: unchanged)"
+    fi
+  fi
+
+  # 3. A file that looks sensitive comes with a test, or with a reason. LoginForm.tsx is read as login-form.tsx
+  if [ -z "$tests" ] && ! printf '%s\n' "$said" | grep -Eiq '^Safety: *[^ ]'; then
+    hot=$(printf '%s\n' "$code" | sed 's/\([a-z0-9]\)\([A-Z]\)/\1-\2/g' |
+          grep -Ei '(^|[^a-z])(o?auth[0-9]?|auth(n|z|entication|enticate|orization|orize)|log-?in|sign-?(in|up)|sessions?|passwords?|permissions?|roles?|guards?|polic(y|ies)|payments?|checkout|billing|invoices?|stripe|webhooks?|migrations?|middleware|users?|accounts?|uploads?|secrets?|tokens?)([^a-z]|$)')
+    [ -n "$hot" ] && no "these files look sensitive and come without a test: $(echo "$hot" | tr '\n' ' ')- add a test that tries what must not be possible, or end the message with the line: Safety: <why it is not needed>"
+  fi
+
+  # 4. The tests, when code or tests change.
   cmd=$(git config nodfirst.check)
-  code=$(printf '%s\n' "$files" | grep -Ev '\.md$|^$')
-  if [ -n "$tag" ] && [ -n "$cmd" ] && [ -n "$code" ] && [ "$BAD" = 0 ]; then
+  if [ -n "$cmd" ] && [ -n "$code$tests" ] && [ "$BAD" = 0 ]; then
     out=$(mktemp "${TMPDIR:-/tmp}/nodfirst.XXXXXX") || exit 1
     if ( unset $(git rev-parse --local-env-vars); sh -c "$cmd" ) >"$out" 2>&1 </dev/null; then rm -f "$out"
     else no "the tests do not pass ($cmd). Last lines:"; tail -15 "$out" >&2; rm -f "$out"; fi

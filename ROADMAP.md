@@ -3,6 +3,32 @@
 Update this file whenever a step is done or a new one appears; record finished work in `CHANGELOG.md`.
 Status: `[ ]` to do · `[~]` in progress · `[x]` done.
 
+## Direction (decided 2026-12-25)
+NodFirst does not lead the building. It keeps the human's yes, tries the delicate parts, and keeps the description of the product true. Reasons and numbers: `CHANGELOG.md`, 0.15.0.
+- **Do not add** commands, phases, documents or rules for a kind of project. A rule enters only after a fault really seen, and if possible in place of another.
+- **Before every release** an agent that did not write the change does the birthday list from start to end. 0.14.0 went out without it, with a fault that ten minutes would have shown.
+
+## Next: the trials that decide
+- [x] **0. The birthday list with Claude Code** (2026-12-25), before publishing: passed, with four small corrections.
+- [ ] **1. The birthday list with 0.15.0,** in Codex, same model and request as the plan-mode run (1.2 million tokens, 31 calls, 5% of five hours). Targets: at most 2.4 million with `/nf-safe`; it asks what is missing, builds what was meant, makes hostile attempts. Above the target: cut before anything else.
+- [ ] **2. A delicate change on a real app** (a copy of the live SaaS), from the same commit and request, once with plan mode and once with NodFirst: tokens, faults found, things broken.
+- [ ] **3. A later change in a new chat, with and without the three files:** does the description help whoever comes later?
+- [ ] **4. Someone who does not write code,** alone, from the README to a small app.
+- [ ] **5. Windows,** husky, several repositories: the commit checks.
+
+**If 2 finds no more faults than a plain "check the safety", and 3 shows no help,** NodFirst becomes only `/nf-safe` and the commit checks.
+
+## Later, only if the trials go well
+- [ ] An English example made with the current version, in place of the old ones.
+- [ ] A new demo video.
+- [ ] Grok Build: skills instead of `.cursor/commands/` (the old folder still worked on 2026-12-23); its question window, when it no longer hides the text.
+- [ ] 1.0: trials 1 to 5 done, and three months without a change to the format of `project/`.
+
+---
+
+# Before 0.15 (history)
+What follows was written for the earlier, larger NodFirst. Open items are closed by the new direction, unless they appear above.
+
 ## Toward 1.0 (criteria)
 - [ ] Used end to end on at least one real web project and one real library, with lessons applied.
 - [ ] A non-technical person follows the manual alone in the Guided profile and completes `init` and one feature up to `verify`.

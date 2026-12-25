@@ -2,6 +2,17 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.15.0
+**NodFirst is much smaller.** It no longer leads the building (lanes, specs, plans, reviews): build with your tool. It keeps the agreement, the delicate parts and the description of the product. Nothing in `project/` or `specs/` is deleted.
+- **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files. Four commands remain: `nf`, `nf-start`, `nf-docs` (new), `nf-safe`. **Remove** the others (list: `nodfirst/adapters/README.md`). In Claude Code, the rule that asks before `project/approvals.md` changes may be removed from `.claude/settings.json`.
+- **New file:** `project/decisions.md`. Records already in `docs/decisions/` stay there: name them in it, one line each.
+- **Profile:** it is now read before every change, so a long one costs at every piece of work. Offer to write it again on the new one-page form (`https://raw.githubusercontent.com/kaylit/nodfirst/v0.15.0/kit/project/profile.md`), keeping every fact that is still true; Git keeps the old one. Until then the old one works.
+- **No longer used:** `project/approvals.md`, `business.md`, `roadmap.md`, `lessons.md`. Keep them as history. With the human's yes, carry over what is still open: features and follow-ups to "Next", duties and risks to "Before real people use it", lessons that are still rules to the human's own part of `AGENTS.md` (outside the block).
+- **`project/behaviour.md`** stays, with its IDs. After a line, a new note says how it is known; add it when a line is touched, not all at once.
+- **Commit checks** (same script, no new installation): a commit that changes code must also change `project/behaviour.md`, or end with `Behaviour: unchanged`; a file that looks sensitive needs a test in the same commit, or `Safety: <why>`; the tests run at every commit that changes code, **the human's own included** (before, only those with a `NodFirst:` line). Tell the human. Approvals are no longer checked, and the `NodFirst:` line is no longer needed.
+- **Work in progress:** a page or a spec already approved stays agreed. Build its open steps as they are written, then: with something delicate, `/nf-safe` in a new chat; otherwise the human tries it. Its lines go to `behaviour.md`, and the page is history. A large feature halfway through a plan may also be finished first with the old version.
+- **Rule numbers and modules** named in old documents (`C5`, `W3`) are in version 0.14.1 of the kit.
+
 ## 0.14.1
 - **Replace:** `nodfirst/` and the NodFirst block of `AGENTS.md`. No change to the command files, to `project/` or to the profile.
 - **Short set-up:** it asks how the product will be used before deciding, and the summary says what it will not do. A project set up with 0.14.0: check once that what was settled about who sees what is what the human meant.

@@ -5,7 +5,7 @@ title: ""
 labels: bug
 ---
 
-**File and section:** <!-- e.g. kit/nodfirst/manual.md, Part 7.4 -->
+**File and section:** <!-- e.g. kit/nodfirst/manual.md, "Check if your app is safe" -->
 
 **What is wrong:**
 

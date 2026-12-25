@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-labelledby="t d">
-  <title id="t">The three lanes of NodFirst</title>
-  <desc id="d">Quick, for a bug or one clear change: say it, yes, built and tested, done. One page, for most features: idea, one page to approve, built in one run, a safety check if it is delicate, you try it, closed. Full, for payments, a new way to sign in, a new role or moving stored data: spec, plan, built, independent review, you try it, closed.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 226" width="762" height="226" role="img" aria-labelledby="t d">
+  <title id="t">How NodFirst works</title>
+  <desc id="d">You say what you want. You agree in a few lines and say yes. Your agent builds in its own way, with tests. What the product does, and why, is written down. For sign-in, people's data or money there is also one page to agree on before building, and afterwards a fresh chat tries what must not be possible.</desc>
   <style>
     .box{fill:#ffffff;stroke:#1B4A7A;stroke-width:2}
     .opt{fill:#ffffff;stroke:#1B4A7A;stroke-width:2;stroke-dasharray:5 4}
@@ -8,48 +8,24 @@
     .lbl{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#0D2240;text-anchor:middle}
     .lblw{font:600 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#ffffff;text-anchor:middle}
     .sub{font:12px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#4a5568;text-anchor:middle}
-    .head{font:700 14px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#1B4A7A;letter-spacing:.04em}
+    .head{font:700 12px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#1B4A7A;letter-spacing:.04em}
     .nod{fill:#177A4F}
     .arr{stroke:#1B4A7A;stroke-width:2;fill:none;marker-end:url(#a)}
   </style>
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1B4A7A"/></marker></defs>
-  <text x="20" y="24" class="head">QUICK</text><text x="84" y="24" class="sub" style="text-anchor:start">a bug, or one clear change</text>
-  <rect x="20" y="36" width="164" height="46" rx="10" class="box"/><text x="102" y="57" class="lbl">Say it</text><text x="102" y="73" class="sub">/nf-fix</text>
+  <rect width="762" height="226" fill="#ffffff"/>
+  <rect x="20" y="30" width="164" height="58" rx="10" class="box"/><text x="102" y="55" class="lbl">You say it</text><text x="102" y="73" class="sub">in your own words</text>
   <path d="M184,59 H202" class="arr"/>
-  <rect x="206" y="36" width="164" height="46" rx="10" class="box"/><text x="287" y="57" class="lbl">A few lines</text><text x="287" y="73" class="sub">in the chat</text>
-  <circle cx="369" cy="36" r="9" class="nod"/><path d="M364,36 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
-  <path d="M369,59 H387" class="arr"/>
-  <rect x="391" y="36" width="164" height="46" rx="10" class="box"/><text x="473" y="57" class="lbl">Built</text><text x="473" y="73" class="sub">with its test</text>
-  <path d="M554,59 H572" class="arr"/>
-  <rect x="576" y="36" width="164" height="46" rx="10" class="end"/><text x="658" y="57" class="lblw">Done</text><text x="658" y="73" class="sub" style="fill:#e6f4ec">you look at it</text>
-  <text x="20" y="112" class="head">ONE PAGE</text><text x="114" y="112" class="sub" style="text-anchor:start">most features</text>
-  <rect x="20" y="124" width="102" height="46" rx="10" class="box"/><text x="71" y="145" class="lbl">Say it</text><text x="71" y="161" class="sub">/nf-idea</text>
-  <path d="M122,147 H140" class="arr"/>
-  <rect x="144" y="124" width="102" height="46" rx="10" class="box"/><text x="195" y="145" class="lbl">One page</text><text x="195" y="161" class="sub">what changes</text>
-  <circle cx="245" cy="124" r="9" class="nod"/><path d="M240,124 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
-  <path d="M245,147 H263" class="arr"/>
-  <rect x="267" y="124" width="102" height="46" rx="10" class="box"/><text x="318" y="145" class="lbl">Built</text><text x="318" y="161" class="sub">in one run</text>
-  <path d="M369,147 H387" class="arr"/>
-  <rect x="391" y="124" width="102" height="46" rx="10" class="opt"/><text x="442" y="145" class="lbl">/nf-safe</text><text x="442" y="161" class="sub">if delicate</text>
-  <path d="M493,147 H511" class="arr"/>
-  <rect x="515" y="124" width="102" height="46" rx="10" class="box"/><text x="566" y="145" class="lbl">You try it</text><text x="566" y="161" class="sub">a few lines</text>
-  <path d="M616,147 H634" class="arr"/>
-  <rect x="638" y="124" width="102" height="46" rx="10" class="end"/><text x="689" y="145" class="lblw">Closed</text><text x="689" y="161" class="sub" style="fill:#e6f4ec">written down</text>
-  <text x="20" y="200" class="head">FULL</text><text x="74" y="200" class="sub" style="text-anchor:start">payments, sign-in, roles, stored data at risk, or very large</text>
-  <rect x="20" y="212" width="102" height="46" rx="10" class="box"/><text x="71" y="233" class="lbl">Spec</text><text x="71" y="249" class="sub">/nf-idea</text>
-  <circle cx="122" cy="212" r="9" class="nod"/><path d="M117,212 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
-  <path d="M122,235 H140" class="arr"/>
-  <rect x="144" y="212" width="102" height="46" rx="10" class="box"/><text x="195" y="233" class="lbl">Plan</text><text x="195" y="249" class="sub">with its steps</text>
-  <circle cx="245" cy="212" r="9" class="nod"/><path d="M240,212 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
-  <path d="M245,235 H263" class="arr"/>
-  <rect x="267" y="212" width="102" height="46" rx="10" class="box"/><text x="318" y="233" class="lbl">Built</text><text x="318" y="249" class="sub">/nf-build</text>
-  <path d="M369,235 H387" class="arr"/>
-  <rect x="391" y="212" width="102" height="46" rx="10" class="box"/><text x="442" y="233" class="lbl">Review</text><text x="442" y="249" class="sub">in a new chat</text>
-  <path d="M493,235 H511" class="arr"/>
-  <rect x="515" y="212" width="102" height="46" rx="10" class="box"/><text x="566" y="233" class="lbl">You try it</text><text x="566" y="249" class="sub">a few lines</text>
-  <path d="M616,235 H634" class="arr"/>
-  <rect x="638" y="212" width="102" height="46" rx="10" class="end"/><text x="689" y="233" class="lblw">Closed</text><text x="689" y="249" class="sub" style="fill:#e6f4ec">written down</text>
-  <circle cx="30" cy="284" r="9" class="nod"/><path d="M25,284 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
-  <text x="46" y="288" class="sub" style="text-anchor:start">your yes: nothing is built without it</text>
-  <text x="420" y="288" class="sub" style="text-anchor:start">The agent chooses the lane · Lost? /nf</text>
+  <rect x="206" y="30" width="164" height="58" rx="10" class="box"/><text x="288" y="55" class="lbl">You agree</text><text x="288" y="73" class="sub">a few lines, your yes</text>
+  <circle cx="369" cy="30" r="9" class="nod"/><path d="M364,30 l3.5,3.5 l6,-7" stroke="#fff" stroke-width="2.2" fill="none"/>
+  <path d="M370,59 H388" class="arr"/>
+  <rect x="392" y="30" width="164" height="58" rx="10" class="box"/><text x="474" y="55" class="lbl">Your agent builds</text><text x="474" y="73" class="sub">its way, with tests</text>
+  <path d="M556,59 H574" class="arr"/>
+  <rect x="578" y="30" width="164" height="58" rx="10" class="end"/><text x="660" y="55" class="lblw">Written down</text><text x="660" y="73" class="sub" style="fill:#e6f4ec">what it does, and why</text>
+  <text x="20" y="136" class="head">SIGN-IN, PEOPLE’S DATA, MONEY</text>
+  <rect x="206" y="150" width="164" height="58" rx="10" class="opt"/><text x="288" y="175" class="lbl">One page</text><text x="288" y="193" class="sub">who may, who may not</text>
+  <path d="M288,88 V146" class="arr"/>
+  <path d="M370,179 H380 Q386,179 386,173 V120 Q386,114 392,114 H474 V92" class="arr"/>
+  <rect x="578" y="150" width="164" height="58" rx="10" class="opt"/><text x="660" y="175" class="lbl">A fresh chat tries</text><text x="660" y="193" class="sub">what must not work</text>
+  <path d="M660,88 V146" class="arr"/>
 </svg>

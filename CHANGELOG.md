@@ -7,6 +7,24 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.15.0] — 2026-12-25 — smaller, and only where it helps
+
+**Updating from any version:** paste the installation sentence of the README, then `/nf-start update`. Nothing in `project/` or `specs/` is deleted; the commit checks change (below). Going back: tag `v0.14.1`.
+
+NodFirst stops leading the building and keeps three things: the agreement, the attempts on the delicate parts, a description that stays true. Why: on the same small prototype 0.13.0 used 7.8 million tokens against 1.2 of plan mode, without building better, and 0.14.0 showed that a shorter road still depended on many rules being followed. Research read on 2026-12-25 agrees: instruction files raise the cost by over 20% and in general do not improve results (arXiv 2602.11988); heavier harnesses change mostly the cost (2612.05657); agents follow outdated instructions instead of the code nine times out of ten, and one sentence reverses it (2610.30571); broken access control is the most common fault of apps made this way (2606.23130). The kit an agent can read goes from about 30,000 words to about 5,300, the manual from 24,000 to 5,000, `AGENTS.md` from 950 to about 450.
+
+- **Changed** `AGENTS.md`: six rules instead of lanes. Kept: the yes before building, the questions about who does what, the search on the web, tests, trying is the human's, nothing destructive. New: when the description and the code disagree, the code shows what happens today, and the human is told.
+- **Added** `playbooks/delicate.md` (one page, and what must always hold), `document.md` (`/nf-docs`), `start.md`, `status.md`; `project/decisions.md`.
+- **Changed** `playbooks/safe.md` (0.4): another person's data first; every point gets a hostile attempt; the attempts stay as tests in the project's check command; the report is committed even when nothing is fixed; products without a server.
+- **Changed** `tools/check.sh`: a commit that changes code also changes `project/behaviour.md`, or says `Behaviour: unchanged`; a file that looks sensitive comes with a test, or `Safety: <why>`; the tests run at every commit that changes code, the human's included; merges, rebases, cherry-picks and reverts are looked at only for secrets; second working copies, a kit in a subfolder and moved projects are handled; `install` says which test command is on. **Removed:** the check of approvals (which accepted a line whatever its decision). 95 tests, with three shells.
+- **Changed** `project/profile.md`: one page, with "Next" and "Before real people use it". Old profiles still work.
+- **Removed** `constitution.md`, `modules/`, `templates/`, the other playbooks, nine commands, `project/approvals.md`, `business.md`, `lessons.md`, `docs/decisions/`.
+- **Changed** `manual.md`, `README.md`, `INSTALL.md`, the drawing and the site. The demo video, which shows an earlier way of working, is no longer in the README.
+- **What is less than before:** no guided steps for a large feature, no independent review of the whole code, no register of approvals.
+- **Tried:** the birthday list from start to end, twice. By the maintainer's agent, which also wrote the kit; then by Claude Code (Sonnet 5.6, medium) used by the author, with the short request that had misled 0.14.0: it asked who does what, said what the app will not do, built what was agreed with 15 tests and its description in the same commit, and `/nf-safe` found three things to improve, among them the two that the maintainer's agent had already seen and not told (`maintainers/trials/gift-list-0.15-2026-12-25.md`). The update, on copies of three projects.
+- **Changed after that trial, not yet tried:** `start.md`: what the agent decided that can lose something goes in the summary (it was only in a file), and the words for a new chat are in the human's language; `AGENTS.md`: choices made while building are told in the chat; "commit message" where it said "message" (the line `Behaviour: unchanged` had ended up in the chat).
+- **Not tried:** the page for delicate work, Codex and other tools, a product in use, someone who does not write code, Windows. The cost is not measured: in Claude Code the set-up and the building took at most two points each of a five-hour allowance, another long chat included.
+
 ## [0.14.1] — 2026-12-24 — ask how it will be used
 
 **Updating from 0.14.0:** paste the installation sentence of the README, then `/nf-start update`. No change to the command files or to `project/`.

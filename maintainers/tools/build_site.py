@@ -3,9 +3,9 @@
 
 Run from the repository root:  python3 maintainers/tools/build_site.py
 Standard library only. The site is built from the repository's own files, so it is never out of sync:
-  README.md            -> Home and "Compare with Spec Kit"
+  README.md            -> Home
   kit/nodfirst/manual.md -> Manual (one page per "# " heading; a heading followed by "<!-- section -->" starts a menu group)
-  kit/nodfirst/*       -> Reference (constitution, playbooks, modules, templates, command files)
+  kit/*                -> Reference (the rules, playbooks, project files, command files)
   examples/            -> Examples
   CHANGELOG.md, ROADMAP.md, CONTRIBUTING.md -> project pages
 Static files (configuration, colours, includes) live in site/.
@@ -23,30 +23,17 @@ BASE = "{{ site.baseurl }}"
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_adapters import COMMANDS, CMD  # noqa: E402
+from build_adapters import COMMANDS  # noqa: E402
 
-# Menu labels for the playbooks, in plain words (the exact command is shown on each page).
+# Playbooks: menu label, and the manual page that explains each to people.
 LABELS = {
-    "init": "Init: start a new project",
-    "adopt": "Adopt: start from existing code",
-    "specify": "Specify: describe a feature",
-    "clarify": "Clarify: remove doubts",
-    "design-system": "Design system: look and feel",
-    "design": "Design: screens of a feature",
-    "plan": "Plan: how it will be built",
-    "analyze": "Analyze: a second reading",
-    "implement": "Implement: build the steps",
-    "verify": "Verify: independent check",
-    "safe": "Safe: who can do what they should not",
-    "fix": "Fix: quick changes",
-    "next": "Next: where are we?",
+    "status": ("Status: where are we?", "commands"),
+    "start": ("Start: set up or update", "your-first-ten-minutes"),
+    "document": ("Document: what it does, and why", "keep-the-description-true"),
+    "safe": ("Safe: who can do what they should not", "check-if-your-app-is-safe"),
+    "delicate": ("Delicate work: one page", "delicate-work"),
 }
 
-# Playbook files without a command of their own -> the manual page that explains them.
-PARTS = {"close": "check-and-close-a-feature", "small": "say-what-you-want", "specify-modes": "say-what-you-want"}
-
-# Menu titles that would clash with other pages of the site.
-MANUAL_TITLES = {"Modules": "Modules explained"}
 # Labelled blockquotes in the manual become coloured callouts (site/_config.yml).
 CALLOUTS = {"Note": "note", "Your part": "you", "Example": "example", "Stop the agent if": "stop", "Not yet proven": "warning", "Partly proven": "warning"}
 
@@ -183,15 +170,10 @@ def plan_urls():
     SOURCE_TO_URL.update({
         "README.md": "/",
         "kit/nodfirst/manual.md": "/manual/",
-        "kit/nodfirst/constitution.md": "/reference/constitution/",
         "kit/nodfirst/playbooks": "/reference/playbooks/",
-        "kit/nodfirst/modules": "/reference/modules/",
-        "kit/nodfirst/modules/README.md": "/reference/modules/",
-        "kit/nodfirst/templates": "/reference/templates/",
         "kit/nodfirst/adapters/README.md": "/reference/command-files/",
-        "kit/project/profile.md": "/reference/templates/profile/",
-        "kit/project/business.md": "/reference/templates/business/",
-        "kit/project/approvals.md": "/reference/templates/approvals/",
+        "kit/AGENTS.md": "/reference/rules/",
+        "kit/project": "/reference/project-files/",
         "examples": "/examples/",
         "examples/README.md": "/examples/",
         "examples/shortz": "/examples/shortz/",
@@ -231,11 +213,6 @@ def plan_urls():
     })
     for p in sorted((ROOT / "kit/nodfirst/playbooks").glob("*.md")):
         SOURCE_TO_URL[f"kit/nodfirst/playbooks/{p.name}"] = f"/reference/playbooks/{p.stem}/"
-    for p in sorted((ROOT / "kit/nodfirst/modules").glob("*.md")):
-        if p.name != "README.md":
-            SOURCE_TO_URL[f"kit/nodfirst/modules/{p.name}"] = f"/reference/modules/{p.stem}/"
-    for p in sorted((ROOT / "kit/nodfirst/templates").glob("*.md")):
-        SOURCE_TO_URL[f"kit/nodfirst/templates/{p.name}"] = f"/reference/templates/{p.stem}/"
 
 
 # ---------------------------------------------------------------- pages
@@ -243,32 +220,19 @@ def home():
     text = read("README.md")
     sections = split_sections(text, 2)
     head, rest = sections[0][1], sections[1:]
-    keep = [body for title, body in rest if title not in ("NodFirst and GitHub Spec Kit", "What makes it different", "Repository layout")]
+    keep = [body for title, body in rest if title != "Repository layout"]
     links = (
         "\n## Where to go next\n\n"
-        f"- New here? Read [What NodFirst is]({BASE}/manual/what-nodfirst-is/), then [Your first ten minutes]({BASE}/manual/your-first-ten-minutes/).\n"
-        f"- See a [real feature from start to finish]({BASE}/examples/shortz/), [a whole small product in the Guided profile]({BASE}/examples/buddysplit/), or [a first draft and its review]({BASE}/examples/book-club/).\n"
-        f"- Keep [the cycle on one page]({BASE}/manual/the-cycle-on-one-page/) at hand.\n"
-        f"- Look up a [command]({BASE}/reference/playbooks/) or the [rules]({BASE}/reference/constitution/).\n"
-        f"- Compare with [GitHub Spec Kit]({BASE}/compare/).\n"
+        f"- New here? [Your first ten minutes]({BASE}/manual/your-first-ten-minutes/).\n"
+        f"- An app already online? [Check if your app is safe]({BASE}/manual/check-if-your-app-is-safe/).\n"
+        f"- What has really been tried: [Status of the kit]({BASE}/manual/status-of-the-kit/).\n"
+        f"- What the agent reads: [the rules]({BASE}/reference/rules/) and [the playbooks]({BASE}/reference/playbooks/).\n"
     )
     head = re.sub(r"\s*<p><a href=\"https://kaylit\.github\.io/nodfirst/\">.*?</a></p>", "", head)  # the site links to itself
     head = re.sub(r"\s*<source media=\"\(prefers-color-scheme: dark\)\"[^>]*>", "", head)  # the site is always light
     body = rewrite_links(head + "\n\n" + "\n\n".join(keep), "README.md") + links
-    # The demo: on GitHub a picture linking here; on the site, the video itself (after link rewriting).
-    body = re.sub(r'<a href="https://kaylit\.github\.io/nodfirst/#see-it-in-one-minute"><img [^>]*></a>',
-                  f'<video controls preload="metadata" playsinline width="100%" poster="{BASE}/assets/images/nodfirst-demo-poster.jpg" src="{BASE}/assets/images/nodfirst-demo.mp4">Your browser cannot play this video: <a href="{BASE}/assets/images/nodfirst-demo.mp4">download it</a>.</video>',
-                  body)
     body = body.replace('href="media/', f'href="{BASE}/assets/images/')  # HTML links to media files
     write_page("/", body, title="Home", layout="home", nav_order=1, description="Nothing gets built until you say yes.")
-
-
-def compare():
-    sections = dict(split_sections(read("README.md"), 2))
-    body = "# Compare\n\n" + "\n\n".join(
-        sections[t].replace("## ", "## ", 1) for t in ("What makes it different", "NodFirst and GitHub Spec Kit") if t in sections
-    )
-    write_page("/compare/", rewrite_links(body, "README.md"), title="Compare with Spec Kit", nav_order=5)
 
 
 def anchor(title):
@@ -314,11 +278,8 @@ def manual():
         order += 1
         toc.append(f"- [{title}]({BASE}{url})")
         page = body
-        if title in ("The cycle on one page", "The cycle"):
-            heading, _, rest = page.partition("\n")
-            page = heading + "\n\n" + CYCLE_IMAGE.format(base=BASE) + rest
         write_page(url, rewrite_links(finish(page), "kit/nodfirst/manual.md"),
-                   title=MANUAL_TITLES.get(title, title), parent=group, grand_parent="Manual", nav_order=order)
+                   title=title, parent=group, grand_parent="Manual", nav_order=order)
     body = rewrite_links(finish(intro_body), "kit/nodfirst/manual.md") + "\n\n## Contents\n" + "\n".join(toc)
     write_page("/manual/", body, title="Manual", nav_order=2, has_children=True, has_toc=False)
 
@@ -332,66 +293,35 @@ def for_agents(manual_page, label=None):
             f"[{label}]({BASE}/manual/{manual_page}/).")
 
 
-CYCLE_IMAGE = "![The NodFirst cycle: set up once with /nf-start or /nf-adopt; then /nf-idea, optional /nf-clarify and /nf-screens, /nf-plan, /nf-steps, /nf-check, /nf-build, /nf-review in a new chat, close. You approve after every step.]({base}/assets/images/nodfirst-cycle.svg)\n\n"
-
-
 def reference():
     write_page("/reference/",
-               "# Reference\n\nThe kit's own files, as they are in `kit/nodfirst/`. Agents read these; you can read them too.\n",
+               "# Reference\n\nThe kit's own files, as agents read them. People can start from the manual.\n",
                title="Reference", nav_order=3, has_children=True)
-    cons = read("kit/nodfirst/constitution.md")
-    c_first, _, c_rest = cons.partition("\n")
-    write_page("/reference/constitution/", rewrite_links(c_first + "\n\n" + for_agents("what-nodfirst-is") + "\n" + c_rest, "kit/nodfirst/constitution.md"),
-               title="Constitution", parent="Reference", nav_order=1)
+    rules = re.sub(r"<!--.*?-->\n?", "", read("kit/AGENTS.md")).replace("# AGENTS.md\n", "")
+    write_page("/reference/rules/", "# The rules every agent reads\n\n" + for_agents("what-nodfirst-is") + "\n" + rewrite_links(rules, "kit/AGENTS.md"),
+               title="The rules", parent="Reference", nav_order=1)
 
-    # Playbooks: an index table from the command list, then one page each.
-    rows = ["| Step | Command | What it does |", "|---|---|---|"]
-    for name, (desc, _hint) in COMMANDS.items():
-        rows.append(f"| [{LABELS[name]}]({BASE}/reference/playbooks/{name}/) | `/{CMD[name]}` | {desc} |")
+    stems = {p.stem for p in (ROOT / "kit/nodfirst/playbooks").glob("*.md")}
+    if stems != set(LABELS):
+        sys.exit(f"build_site: LABELS and the playbooks differ: {stems ^ set(LABELS)}")
+    rows = ["| Playbook | Command | What it does |", "|---|---|---|"]
+    for name, (label, _page) in LABELS.items():
+        cmd, desc = COMMANDS[name][:2] if name in COMMANDS else ("", "One page to agree on, what must always hold, and a check in a new chat. The agent opens it by itself.")
+        rows.append(f"| [{label}]({BASE}/reference/playbooks/{name}/) | {f'`/{cmd}`' if cmd else '–'} | {desc} |")
     write_page("/reference/playbooks/",
-               "# Playbooks and commands\n\nEach phase has one playbook in `nodfirst/playbooks/`. After `init`, your coding tool knows the commands below (in Codex, type `$` instead of `/`).\n\n" + "\n".join(rows),
+               "# Playbooks and commands\n\nOpened by the agent only when they are needed (in Codex, type `$` instead of `/`).\n\n" + "\n".join(rows),
                title="Playbooks", parent="Reference", nav_order=2, has_children=True, has_toc=False)
-    for i, name in enumerate(COMMANDS, 1):
-        src = f"kit/nodfirst/playbooks/{name}.md"
-        body = read(src)
-        first, _, rest = body.partition("\n")
-        intro = (f"\n\n{for_agents(CMD[name], '/' + CMD[name])}"
-                 f"\n\n**Command:** `/{CMD[name]}` (in Codex: `${CMD[name]}`). "
-                 f"Without commands, tell your agent: follow `nodfirst/playbooks/{name}.md`.\n")
-        write_page(f"/reference/playbooks/{name}/", rewrite_links(first + intro + rest, src),
-                   title=LABELS[name], parent="Playbooks", grand_parent="Reference", nav_order=i)
-    # Files a playbook sends the agent to (no command of their own).
-    extra = [p.stem for p in sorted((ROOT / "kit/nodfirst/playbooks").glob("*.md")) if p.stem not in COMMANDS]
-    for i, name in enumerate(extra, len(COMMANDS) + 1):
+    for i, (name, (label, page)) in enumerate(LABELS.items(), 1):
         src = f"kit/nodfirst/playbooks/{name}.md"
         first, _, rest = read(src).partition("\n")
-        write_page(f"/reference/playbooks/{name}/", rewrite_links(first + "\n\n" + for_agents(PARTS[name]) + "\n" + rest, src),
-                   title=first.replace("# Playbook: ", ""), parent="Playbooks", grand_parent="Reference", nav_order=i)
+        write_page(f"/reference/playbooks/{name}/", rewrite_links(first + "\n\n" + for_agents(page) + "\n" + rest, src),
+                   title=label, parent="Playbooks", grand_parent="Reference", nav_order=i)
 
-    write_page("/reference/modules/", rewrite_links(read("kit/nodfirst/modules/README.md"), "kit/nodfirst/modules/README.md"),
-               title="Modules", parent="Reference", nav_order=3, has_children=True)
-    for i, p in enumerate(sorted((ROOT / "kit/nodfirst/modules").glob("*.md")), 1):
-        if p.name == "README.md":
-            continue
-        src = f"kit/nodfirst/modules/{p.name}"
-        title = read(src).splitlines()[0].replace("# Module: ", "")
-        m_first, _, m_rest = read(src).partition("\n")
-        write_page(f"/reference/modules/{p.stem}/", rewrite_links(m_first + "\n\n" + for_agents("modules") + "\n" + m_rest, src),
-                   title=title, parent="Modules", grand_parent="Reference", nav_order=i)
-
-    write_page("/reference/templates/",
-               "# Templates\n\nThe empty forms agents fill in. They are shown as plain text, so you can see the guidance comments the agent reads.\n",
-               title="Templates", parent="Reference", nav_order=4, has_children=True)
-    templates = [("kit/project/profile.md", "profile", "Project profile"), ("kit/project/business.md", "business", "Business and risks"), ("kit/project/approvals.md", "approvals", "Approvals")] + [
-        (f"kit/nodfirst/templates/{p.name}", p.stem, p.stem.replace("-template", "").capitalize() + " template")
-        for p in sorted((ROOT / "kit/nodfirst/templates").glob("*.md"))
-    ]
-    for i, (src, stem, title) in enumerate(templates, 1):
-        write_page(f"/reference/templates/{stem}/", f"# {title}\n\nSource: `{src.replace('kit/', '')}`\n\n" + as_code(read(src)),
-                   title=title, parent="Templates", grand_parent="Reference", nav_order=i)
-
+    files = "\n\n".join(f"## {n}\n\nSource: `project/{n}`\n\n" + as_code(read(f"kit/project/{n}")) for n in ("profile.md", "behaviour.md", "decisions.md"))
+    write_page("/reference/project-files/", "# Project files\n\nThe empty forms, shown as plain text. The agent fills them in and keeps them true.\n\n" + files,
+               title="Project files", parent="Reference", nav_order=3)
     write_page("/reference/command-files/", rewrite_links(read("kit/nodfirst/adapters/README.md"), "kit/nodfirst/adapters/README.md"),
-               title="Command files", parent="Reference", nav_order=5)
+               title="Command files", parent="Reference", nav_order=4)
 
 
 def examples():
@@ -490,7 +420,7 @@ def main():
     for f in (ROOT / "media").iterdir():
         shutil.copy(f, images / f.name)
     plan_urls()
-    home(); manual(); reference(); examples(); compare(); project_pages()
+    home(); manual(); reference(); examples(); project_pages()
     ok = check_links() & check_versions()
     print(f"{len(PAGES)} pages written to {OUT.relative_to(ROOT)}")
     sys.exit(0 if ok else 1)

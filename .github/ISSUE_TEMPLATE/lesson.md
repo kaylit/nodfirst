@@ -5,8 +5,8 @@ title: "Lesson: "
 labels: lesson
 ---
 
-**Phase and playbook:** <!-- e.g. plan (nodfirst/playbooks/plan.md) -->
-**Working profile:** <!-- Guided / Solo / Team -->
+**What you were doing:** <!-- e.g. setting up, a delicate page, /nf-safe -->
+**Do you write code?** <!-- no / yes / in a team -->
 **Coding tool and model:** <!-- e.g. Grok Build with …, Claude Code with … -->
 **Kit version:** <!-- nodfirst/VERSION -->
 

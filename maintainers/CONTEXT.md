@@ -3,8 +3,12 @@
 Read this first, then `README.md` (this folder), `../ROADMAP.md` and `../CHANGELOG.md`.
 **Important:** `kit/AGENTS.md` is part of the **kit** (it is copied into user projects). It is not the instruction file for maintaining this repository. Maintenance rules are in `maintainers/`.
 
-## What NodFirst is
-A Spec-Driven Development kit that works with any AI coding agent: a constitution (core rules and working profiles), playbooks (one per phase), templates, modules (rules by kind of project), command files for coding tools, and a manual. The human decides and approves; the agent writes, checks, reports and stops at every gate.
+## What NodFirst is (since 0.15.0, 2026-12-25)
+A few rules, five playbooks, one shell script and three short project files, for any AI coding agent. The agent builds in its own way; NodFirst keeps the human's yes, tries the delicate parts (`safe.md`), and keeps the description of the product true (`behaviour.md`, `decisions.md`, checked at every commit). For people who do not write code first; usable by developers and teams. No dependency, no language assumed, facts searched on the web when they are used.
+
+**Decided with the author on 2026-12-25,** after measuring 0.13 and 0.14 against plan mode and reading the studies named in the changelog: stop leading the building; documentation stays, short and true; keep the questions, "what it will not do" and the lines to try, because they help people who do not write code; `/nf-safe` attempts become permanent tests. The author chose to publish before other agents had tried it. What would change the direction: `../ROADMAP.md`, "Next: the trials that decide".
+
+> **Everything below was written for earlier versions.** It explains where NodFirst comes from. Still valid: name, licence, language, layout (`kit/`, `nodfirst/`, `project/`), plain language, secrets, honesty about what is proven, easy installation. No longer: specs, plans, profiles by name, modules, constitution, approvals register, phases.
 
 ## Direction (decided with the author, 2026-12-02)
 **NodFirst is the method for people who cannot read the code but must be able to trust what the agent built.** The product is trust, not specs: documents are a means; what counts is the answer to three questions a non-technical person asks: *did it build what I wanted? does it work? what happens when it breaks?*
