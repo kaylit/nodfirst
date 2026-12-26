@@ -5,6 +5,7 @@
 **Careful:** `kit/AGENTS.md` is part of the product, copied into users' projects. It is not the instructions for this repository.
 
 ## Where we are (2026-12-26)
+- **0.16.0, 2026-12-26,** tag `v0.16.0`: the check of the legal duties, `playbooks/duties.md`. Tried on three invented apps (`trials/duties-2026-12-26.md`). The birthday list was not repeated, by the author's choice: do it before the next change to what an agent always reads.
 - **0.15.1 is online:** commit `d97028f`, tag `v0.15.1`. It corrects the commit checks only (`check.sh`), after a review by two agents; 115 tests pass on Linux and on the author's Mac. The birthday list was not repeated for it, by the author's choice. What was agreed for later is in `../ROADMAP.md`, "After trials 1 and 2".
 - **0.15.0, 2026-12-25:** commit `d3bcf22`, tag `v0.15.0`. It is a change of direction, not one more version: see below.
 - **Tried:** the birthday list from start to end, twice (`trials/gift-list-0.15-2026-12-25.md`). Four small corrections came after the second run and nobody has used them yet.
@@ -17,7 +18,7 @@ The user's agent builds, in its own way. NodFirst adds what agents do not do by 
 | Piece | Role |
 |---|---|
 | `kit/AGENTS.md` | the six rules every agent always reads (under 500 words) |
-| `kit/nodfirst/playbooks/` | `start`, `delicate`, `safe`, `document`, `status`: opened only when needed |
+| `kit/nodfirst/playbooks/` | `start`, `delicate`, `safe`, `duties`, `document`, `status`: opened only when needed |
 | `kit/nodfirst/tools/check.sh` | what must happen every time: secrets, description, tests, at every commit |
 | `kit/project/` | empty forms: `profile`, `behaviour`, `decisions` |
 | `INSTALL.md` | what an agent follows to install or update; it downloads the tag it names |
@@ -50,6 +51,8 @@ On the same prototype 0.13 used about six times the tokens of plan mode without 
 - **Existing projects are never broken:** an update deletes nothing in `project/` or `specs/`.
 - Name: NodFirst. Licence: MIT, © Luca Lanzano'. `0.x` until the criteria in the roadmap are met.
 - Published as a normal release, not a beta; if it goes badly, go back to the version before.
+- **Law:** the kit holds no list of laws; it has them searched when needed, never says that an app complies, and sends to an expert. Asked for by the author on 2026-12-26, with the condition that everyday work costs no more.
+- **Design** is the agent's and the human's: no commands or documents in the kit. A line in the profile only if trial 3 shows that the look falls apart.
 
 ## What we learned by getting it wrong
 - **0.14.0 went out untried** and had a fault that ten minutes would have shown. An agent that did not write the change tries it before every release.

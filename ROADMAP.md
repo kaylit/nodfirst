@@ -10,13 +10,18 @@ NodFirst does not lead the building. It keeps the human's yes, tries the delicat
 
 ## Next: the trials that decide
 - [x] **0. The birthday list with Claude Code** (2026-12-25), before publishing: passed, with four small corrections.
-- [ ] **1. The birthday list with 0.15.1,** in Codex, same model and request as the plan-mode run (1.2 million tokens, 31 calls, 5% of five hours). Targets: at most 2.4 million with `/nf-safe`; it asks what is missing, builds what was meant, makes hostile attempts. Above the target: cut before anything else.
+- [ ] **1. The birthday list with the current version** (skipped for 0.15.1 and 0.16.0, by the author's choice: the cost since 0.15 is still not measured), in Codex, same model and request as the plan-mode run (1.2 million tokens, 31 calls, 5% of five hours). Targets: at most 2.4 million with `/nf-safe`; it asks what is missing, builds what was meant, makes hostile attempts. Above the target: cut before anything else.
 - [ ] **2. A delicate change on a real app** (a copy of the live SaaS), from the same commit and request, once with plan mode and once with NodFirst: tokens, faults found, things broken. *Suggested on 2026-12-26, to be decided by the author:* a third copy checked with the security tool that comes with the agent, the real alternative to `/nf-safe`.
 - [ ] **3. A later change in a new chat, with and without the three files:** does the description help whoever comes later?
 - [ ] **4. Someone who does not write code,** alone, from the README to a small app.
 - [ ] **5. Windows,** husky, several repositories: the commit checks.
 
 **If 2 finds no more faults than a plain "check the safety", and 3 shows no help,** NodFirst becomes only `/nf-safe` and the commit checks.
+
+## The check of the legal duties (0.16.0)
+`playbooks/duties.md` was asked for by the author, against "do not add" above: a check of the legal duties, only when asked, at no cost to everyday work.
+- [ ] Use it on a real app; then a second time after a change (does it look only at what changed?).
+- [ ] If on a real app it invents duties, or costs too much: keep only "search the legal duties, and list them for an expert".
 
 ## After trials 1 and 2 (agreed 2026-12-26, from a review by two agents)
 Small changes to what the agent reads, each paid for by a cut:

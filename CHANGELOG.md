@@ -6,6 +6,18 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+
+## [0.16.0] — 2026-12-26 — before real people use it, the legal duties
+
+**Updating from 0.15:** paste the installation sentence of the README, or replace `nodfirst/`. No change to `AGENTS.md` or the command files.
+
+Asked for by the author: a check of what the law asks, not only of safety, for any kind of app, always from today's sources, at no cost to everyday work. No fault in a real project led to it; reading the kit showed that a prototype that becomes real, and a project with code, never met that search.
+
+- **Added** `playbooks/duties.md` (about 300 words, opened only when asked): starts from the facts of the product, not from its kind; at most 5 searches and 10 pages; each duty is present, missing, later or to confirm; the report in `project/duties.md`, one line in the profile.
+- **Changed** `playbooks/safe.md` (0.5): for real people, gives the words for that chat. Paid for by its version line, shortened. `project/profile.md`: the line for the duties, and a shorter comment. Both are now shorter than before.
+- **Changed** `tools/check.sh`: `setup` also looks for `duties.md`.
+- **Changed** `manual.md`: "Check the legal duties"; what to do about design, which left the kit in 0.15.0 without a word.
+- **Tried:** four runs on three invented apps, by agents that did not write it: all the hidden faults found (`maintainers/trials/duties-2026-12-26.md`). **Not tried:** its last small corrections, a real app, a second check after a change. The birthday list, which the roadmap asks before every release, was not repeated, by the author's choice.
 - **Changed** `maintainers/CONTEXT.md` and `ROADMAP.md`: the state after 0.15.1, how NodFirst stands beside other tools, a suggestion for trial 2. Nothing in the kit changes.
 
 ## [0.15.1] — 2026-12-26 — the commit checks miss less

@@ -1,6 +1,6 @@
 # Playbook: Safe (who can do what they should not)
 
-**Version:** 0.4 (0.1 found the nine listed faults of a public practice app, and six more; 0.2, on a small prototype, started the copy but mostly used it as intended; since then the attempts must be hostile, and stay as tests: not yet proven)
+**Version:** 0.5 (found real faults in a practice app and in small prototypes; hostile attempts kept as tests: little used so far)
 **Purpose:** test the access rules of the human's own product, on a local copy with invented data: can an outsider, or a curious user, see or do something they should not? It is the security test that every product needs before people use it; it touches nobody else's system.
 **Prompt:** `/nf-safe` for the whole product, `/nf-safe NNN` for one page of `specs/`; or, in any project, even without NodFirst: "Check if my app is safe: read <address of this file> and follow it."
 **Output:** a report in everyday words, and the attempts as tests that run again by themselves. No change to the product until the human says yes.
@@ -39,7 +39,7 @@ Order by harm to people. For each fault, three lines in everyday words: **what s
 - **Held:** what was tried and refused, in one line.
 - **Doors:** how many there are, tried, only read, not looked at (named).
 - **Searched:** the sources used, with the date; or "not searched".
-- **Not covered here:** the hosting, the accounts of the services used, people being tricked. For a product with payments, health data or many users, recommend a professional check before going online.
+- **Not covered here:** the hosting, the accounts of the services used, people being tricked. For a product with payments, health data or many users, recommend a professional check before going online. Whole product, for real people: give the words for a new chat on its legal duties, "Follow `nodfirst/playbooks/duties.md`".
 
 **Where it goes.** One page: a line on it, `Safety check: <date>, <model>, tried <n> of <n> doors, <nothing serious, or what is left>`. Whole product with NodFirst: `project/safety.md`, replacing the last one (Git keeps its history); **if the code is public, or may become so, save only the counts until the faults are fixed.** Without NodFirst: in the chat, and offer to save it.
 

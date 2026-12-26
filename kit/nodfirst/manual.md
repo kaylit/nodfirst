@@ -1,12 +1,13 @@
 # NodFirst manual
 
-**Version:** 0.15.1 · for any AI coding agent that can read and edit files in a folder.
+**Version:** 0.16.0 · for any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Words you may not know are in the [Glossary](#glossary). In a hurry, read [What NodFirst is](#what-nodfirst-is) and [Your first ten minutes](#your-first-ten-minutes): the rest is there for when you need it.
 
 | You want to… | Go to |
 |---|---|
 | know if an app you already have is safe | [Check if your app is safe](#check-if-your-app-is-safe) |
+| know what the law asks, before people use it | [Check the legal duties](#check-the-legal-duties) |
 | start something new | [Your first ten minutes](#your-first-ten-minutes) |
 | see how it goes, before trying | [An example from start to end](#an-example-from-start-to-end) |
 | use NodFirst on a project that already has code | [Start from existing code](#start-from-existing-code) |
@@ -146,6 +147,7 @@ There is no special command. Write it as you would to a person:
 - **An exact request is done at once.** "Change the title to *Luca's presents*" needs no question.
 - **Anything else starts with a few lines:** what will change, what it will not do, how you will see it. Correct it, or say yes. You can use your tool's plan mode for this: NodFirst does not mind.
 - **Something delicate** gets one page instead ([Delicate work](#delicate-work)).
+- **How it looks is between you and your agent:** NodFirst has no steps for design. Ask for two proposals before building, and have your choices (colours, letters, buttons) saved in a file; then write in `AGENTS.md`, outside NodFirst's part, to read it before changing a screen.
 - **At the end** you get at most three things to try with your own hands. Trying is yours: a minute with the real thing finds what tests do not.
 
 You can hand the agent anything you have: notes, a drawing, screenshots, a document. Remove real people's data first.
@@ -198,6 +200,25 @@ Check if my app is safe: read https://raw.githubusercontent.com/kaylit/nodfirst/
 **What it cannot do.** It never says "your app is safe": it says what it tried. It does not see your hosting or the accounts you use. With payments, health data or many users, have a professional look too.
 
 > **Partly proven:** on a public practice app made with faults on purpose it found all nine that its authors list, and six more. On two small prototypes of the author it found a real error in one, and in the other it mostly used the app the normal way. The version that asks for hostile attempts was tried first by the maintainer's agent, on an app it had just written: it found two faults that the app's own tests had missed. Then by Claude Code on another version of the same app: it found three things to improve, among them the two that the maintainer's agent had already seen, and had not told.
+
+---
+
+# Check the legal duties
+An app can be safe and still break the law: a box already ticked, a chat that hides that it is a program, a part whose licence does not allow you to sell. Do this **before real people use the app**, and again when something important changes: new data, a new country, payments, AI. A prototype with invented data does not need it.
+
+In a new chat, write:
+```
+Follow nodfirst/playbooks/duties.md
+```
+**What happens.** The agent starts from the facts of your app, whatever kind it is, and searches the web for the duties that they bring today. For each one it says: **present**, **missing**, **later** (a law that starts on a date) or **to confirm**. The whole report, with sources and dates, is in `project/duties.md`. Then you choose what to fix.
+
+> **Example:** *Missing, stops the launch.* The box "send me your offers" is already ticked, so the yes is not valid. Fix: leave it empty.
+
+> **Your part:** answer its questions, and take the points "to confirm" to an expert. With health data, minors, payments, or a program that decides about people, do it in any case.
+
+**What it cannot do.** It is not legal advice, and it never says that you comply: contracts, notices and how you run the business are not in the code. It looks for ten duties at most, and names what it left out.
+
+> **Partly proven:** on three small invented apps it found all fifteen faults hidden on purpose. Nobody has used it on a real app yet.
 
 ---
 
@@ -293,7 +314,7 @@ In Codex type `$` instead of `/`; the command runs even if no list appears. In a
 | `/nf-docs` | compares the description with the code; `/nf-docs payments` for one area; `/nf-docs handover` before someone takes over | `document.md` |
 | `/nf-start` | sets up a project; `/nf-start update` after a new version | `start.md` |
 
-Building has no command: say what you want.
+Building has no command: say what you want. Nor has the check of the [legal duties](#check-the-legal-duties): write "Follow `nodfirst/playbooks/duties.md`".
 
 ---
 
@@ -306,6 +327,7 @@ project/             yours, never replaced by an update
   behaviour.md       what the product does today
   decisions.md       why it is made that way
   safety.md          the last safety check of the whole product
+  duties.md          the last check of the legal duties
 specs/               one page for each delicate change; history, once done
 nodfirst/            the kit, replaced by an update: do not edit it
   playbooks/         instructions for the agent, opened only when needed
@@ -340,6 +362,7 @@ The commands go into folders whose name starts with a dot (for example `.claude`
 |---|---|
 | The whole of 0.15: agreement in the chat, one page for delicate work, the description checked at each copy | **new.** Tried twice from start to end on the birthday list: by the maintainer's agent, and by Claude Code (Sonnet 5.6) used by the author. The page for delicate work has not been used yet; nothing has been tried on a product in use |
 | `/nf-safe` | used on a practice app and four small prototypes, with mixed results ([details](#check-if-your-app-is-safe)) |
+| The check of the legal duties | tried on three small invented apps; not on a real one, and its last small corrections not at all |
 | The checks at each saved copy | 115 automatic tests, on Linux with three shells and on a Mac; **not tried on Windows** |
 | `/nf-docs`, handover, starting from existing code | not yet used in this form; an earlier, longer form was used on one live product |
 | Update from earlier versions | tried on copies of three projects (0.12, 0.13, 0.14) |
@@ -350,6 +373,9 @@ The commands go into folders whose name starts with a dot (for example `.claude`
 ---
 
 # What's new
+
+## 0.16.0 — before real people use it, the legal duties
+A new check, only when you ask for it: [what the law asks](#check-the-legal-duties) of your app today, what is missing, what an expert must confirm. `/nf-safe` reminds you of it. Everyday work costs no more. And a thing that 0.15.0 had not said: NodFirst no longer guides the design of screens ([what to do](#say-what-you-want)).
 
 ## 0.15.1 — the commit checks miss less
 The small program that looks at each saved copy now also stops: a delicate change whose test was deleted, new versions of the parts that make the tests fail, a file saved only in part, a description "updated" with an empty line. What the agent reads has not changed.

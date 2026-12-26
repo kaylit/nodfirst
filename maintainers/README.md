@@ -10,7 +10,7 @@ Files here are about **evolving NodFirst**. They are not copied into user projec
 - Next steps live in `ROADMAP.md`.
 
 ## Rules for editing the kit
-- **Small is the feature.** In 0.15.0 everything an agent can read, manual and `CHANGES.md` apart, is 5316 words, and what it always reads (`AGENTS.md`) 470. An addition is paid for by something removed, or its reason is in the changelog. The cost comes first from the number of calls and the length of the chat, then from the words (Codex writes both in `~/.codex/sessions`).
+- **Small is the feature.** In 0.15.0 everything an agent can read, manual and `CHANGES.md` apart, is 5316 words, and what it always reads (`AGENTS.md`) 470; 0.16.0 adds `duties.md` (about 300), read only when asked. An addition is paid for by something removed, or its reason is in the changelog. The cost comes first from the number of calls and the length of the chat, then from the words (Codex writes both in `~/.codex/sessions`).
 - **An agent tries it before it goes out:** the birthday list from start to end (`trials/`), by an agent that did not write the change.
 - **Going back** to an earlier version for new installations: `git revert` the release commit and push `main`, so that `INSTALL.md`, `VERSION` and the manual agree again; tags are never moved or deleted. A project that already updated: replace `nodfirst/` and the NodFirst block of `AGENTS.md` with those of the earlier tag, and its command files.
 - No language, framework or platform is assumed: the agent looks up the project's own technology.

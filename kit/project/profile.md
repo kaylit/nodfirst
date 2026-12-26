@@ -19,6 +19,7 @@
 1. 
 
 ## Before real people use it
-<!-- Legal duties and risks of this kind of product, one line each: what, what it means for you, source and date; "confirm with an expert" where a mistake costs money or rights. Or "Not researched yet: prototype". -->
+<!-- What is still open, one line each. Legal duties: "Not researched yet: prototype", or the line that `duties.md` leaves here. -->
 - [ ] Safety check of the whole product (`safe.md`)
+- [ ] Legal duties (`duties.md`)
 - [ ] Copies of the data are made, and one was restored to prove it

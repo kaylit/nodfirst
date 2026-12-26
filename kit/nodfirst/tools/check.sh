@@ -13,7 +13,7 @@ no() { printf 'NodFirst: %s\n' "$1" >&2; BAD=1; }
 setup() {
   cd "$ROOT" || exit 1
   for f in AGENTS.md CLAUDE.md nodfirst/VERSION nodfirst/playbooks/start.md nodfirst/playbooks/delicate.md \
-           nodfirst/playbooks/safe.md nodfirst/playbooks/document.md nodfirst/playbooks/status.md \
+           nodfirst/playbooks/safe.md nodfirst/playbooks/document.md nodfirst/playbooks/status.md nodfirst/playbooks/duties.md \
            project/profile.md project/behaviour.md project/decisions.md; do
     [ -s "$f" ] || no "missing or empty: $f"
   done

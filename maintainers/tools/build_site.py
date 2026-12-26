@@ -32,6 +32,7 @@ LABELS = {
     "document": ("Document: what it does, and why", "keep-the-description-true"),
     "safe": ("Safe: who can do what they should not", "check-if-your-app-is-safe"),
     "delicate": ("Delicate work: one page", "delicate-work"),
+    "duties": ("Duties: what the law asks", "check-the-legal-duties"),
 }
 
 # Labelled blockquotes in the manual become coloured callouts (site/_config.yml).

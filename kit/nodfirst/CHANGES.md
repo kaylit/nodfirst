@@ -2,6 +2,13 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.16.0
+- **Replace:** `nodfirst/`. No change to the NodFirst block of `AGENTS.md` or to the command files.
+- **New:** `playbooks/duties.md`, the legal duties of the product, before real people use it. `/nf-safe` suggests it.
+- **Profile:** if real people use the product, or are about to, propose the line `- [ ] Legal duties (`duties.md`)` under "Before real people use it". Duties already written there stay until the first check, then move to `project/duties.md`. A prototype: nothing.
+- **Design:** since 0.15.0 the kit does not read `project/design-system.md` or the design pages in `specs/`. If they exist, propose a line in the human's own part of `AGENTS.md`: "Before changing a screen, read project/design-system.md".
+- **Work in progress:** goes on as it is.
+
 ## 0.15.1
 - **Replace:** `nodfirst/`. No change to the NodFirst block of `AGENTS.md`, to the command files, to `project/` or to the profile. The commit checks need no new installation.
 - **Commit checks stop more:** a sensitive change whose test was deleted; `*.rules`, `schema.sql` and names with `admin` without a test; a `project/behaviour.md` changed only in spaces or empty lines. The tests also run when only a lock file changes, and a file staged only in part is stopped, unless the message ends with `Partial: <why>`. Tell the human.
