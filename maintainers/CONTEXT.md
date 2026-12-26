@@ -5,7 +5,7 @@
 **Careful:** `kit/AGENTS.md` is part of the product, copied into users' projects. It is not the instructions for this repository.
 
 ## Where we are (2026-12-26)
-- **0.15.1 corrects the commit checks only** (`check.sh`), after a review by two agents. The birthday list was not repeated for it, by the author's choice. What was agreed for later is in `../ROADMAP.md`, "After trials 1 and 2".
+- **0.15.1 is online:** commit `d97028f`, tag `v0.15.1`. It corrects the commit checks only (`check.sh`), after a review by two agents; 115 tests pass on Linux and on the author's Mac. The birthday list was not repeated for it, by the author's choice. What was agreed for later is in `../ROADMAP.md`, "After trials 1 and 2".
 - **0.15.0, 2026-12-25:** commit `d3bcf22`, tag `v0.15.0`. It is a change of direction, not one more version: see below.
 - **Tried:** the birthday list from start to end, twice (`trials/gift-list-0.15-2026-12-25.md`). Four small corrections came after the second run and nobody has used them yet.
 - **Not tried:** the page for delicate work, a product in use, someone who does not write code, Windows, Codex with this version. The cost is not measured.
@@ -32,6 +32,13 @@ On the same prototype 0.13 used about six times the tokens of plan mode without 
 | 0.14.0, same tool and model | 2.2 million, 63 | asked nothing, built less than was meant: not comparable |
 | 0.15.0, Claude Code, Sonnet 5.6, medium | not measured; at most 7 points of a five-hour allowance, another long chat included | asked, built what was meant, `/nf-safe` found three things |
 
+## Beside other tools (looked up on 2026-12-26; look again before using it)
+- **[Spec Kit](https://github.com/github/spec-kit), [OpenSpec](https://github.com/Fission-AI/OpenSpec):** for developers, very large communities; specifications lead the work. OpenSpec also keeps living specifications.
+- **The security tools of the agents' makers** ([Claude Security](https://stackhawk.com/blog/claude-code-security), [Codex Security](https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security)): a deeper analysis, with a second look at what they find. The hardest comparison, never made.
+- **Scanners for apps made with AI:** quick, many since 2026; some sign in with a test user.
+- **What NodFirst has:** the combination, for people who do not write code: an agreement in plain words, attempts that stay as tests, a description checked at every commit, any agent, no account. No single part is unique, and nobody has shown that it works better: do not claim it.
+- The maintainer's agent suggests to present it as "you know what you approved, and it stays true", with `/nf-safe` as the proof. The author has not decided.
+
 ## Decided with the author (keep unless he changes them)
 - **No dependencies,** no account, no program to install. Markdown and one POSIX shell script. Installing must stay possible for someone who does not write code: one sentence.
 - **Language and technology agnostic.** Facts, versions and security advice are searched on the web when used, never from memory.
@@ -51,6 +58,8 @@ On the same prototype 0.13 used about six times the tokens of plan mode without 
 - **Using the app is not testing it:** the attempts must be named, and hostile.
 - **Rules are followed most of the time, scripts every time.** If it must never be missed, it goes in `check.sh`.
 - **The chat costs more than the documents:** every call processes all of it again.
+
+- **A check can be satisfied by the wrong thing.** A deleted test counted as a test, an empty line as a description: when a check is written, try to pass it without doing what it asks.
 
 ## The next trials
 Order, and what each decides: `../ROADMAP.md`. How to run them:

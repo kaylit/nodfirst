@@ -6,6 +6,7 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
+- **Changed** `maintainers/CONTEXT.md` and `ROADMAP.md`: the state after 0.15.1, how NodFirst stands beside other tools, a suggestion for trial 2. Nothing in the kit changes.
 
 ## [0.15.1] — 2026-12-26 — the commit checks miss less
 
