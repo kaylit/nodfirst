@@ -2,6 +2,11 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.16.1
+- **Replace:** `nodfirst/`. No change to the NodFirst block of `AGENTS.md`, to the command files, to `project/` or to the profile.
+- **Safety check:** if the last `project/safety.md` is partial, or the product has visitors without an account or live connections, suggest running `/nf-safe` again.
+- **Work in progress:** goes on as it is.
+
 ## 0.16.0
 - **Replace:** `nodfirst/`. No change to the NodFirst block of `AGENTS.md` or to the command files.
 - **New:** `playbooks/duties.md`, the legal duties of the product, before real people use it. `/nf-safe` suggests it.

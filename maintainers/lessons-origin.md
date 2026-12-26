@@ -268,3 +268,8 @@ The whole product as one feature, from `init` to closing in 1 h 23 min: twelve t
 - **What happened:** the profile of an engine that rebuilds small business websites covered security well but named no business risk (search rankings when addresses change, rights on reused images and fonts, cookie consent on generated sites, legal details of a business site). The `web` module was declined, dropping its privacy checks without a word. The document language was set to English without asking.
 - **Cause:** `init` asked about technology, not about the business; the goal was one topic among many; a 15-question cap pushed the language question into a silent default; declining a module said nothing of what was lost.
 - **Change:** **applied in 0.7**: goal first, web research into `project/business.md`, no fixed question count (defaults with reasons approved in one list), language always shown, declined modules say what is lost; `specify` and `verify` read the file.
+
+## 2026-12-26 · Real app (0.16.0) · A partial safety check that missed the main thing
+- **What happened:** the check ran a few tests on sign-in and operator access and said "Partial". Reading the code later showed that one visitor could reach another's things. A later fix first missed a second screen calling the same address.
+- **Cause:** "two ordinary users" did not include visitors without an account; live connections were not named among the doors; "partial" did not have to say what mattered.
+- **Change:** `safe.md` 0.6.

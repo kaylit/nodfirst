@@ -7,6 +7,13 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
 
+## [0.16.1] — 2026-12-26 — the safety check looks first at one person against another
+
+**Updating from 0.16.0:** paste the installation sentence of the README, or replace `nodfirst/`. No change to `AGENTS.md`, the command files or `project/`.
+
+- **Changed** `playbooks/safe.md` (0.6), after a real app: a partial report named what it had run, not that nobody had tried one visitor against another. Visitors without an account are tried too; live connections count as doors; a visible identifier is not proof; without that attempt the first line says so; after a fix, every screen that calls the door is tried. About 90 words more, only in a page opened on request.
+- **Not tried:** these changes, on any app. The birthday list was not repeated: what an agent always reads has not changed.
+
 ## [0.16.0] — 2026-12-26 — before real people use it, the legal duties
 
 **Updating from 0.15:** paste the installation sentence of the README, or replace `nodfirst/`. No change to `AGENTS.md` or the command files.

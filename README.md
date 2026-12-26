@@ -10,7 +10,7 @@
   and that the description of your app stays true.</p>
 
   <p>
-    <img alt="Version 0.16.0" src="https://img.shields.io/badge/version-0.16.0-1B4A7A">
+    <img alt="Version 0.16.1" src="https://img.shields.io/badge/version-0.16.1-1B4A7A">
     <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-177A4F">
     <img alt="Install with one sentence" src="https://img.shields.io/badge/install-one%20sentence-0D2240">
   </p>
@@ -68,7 +68,7 @@ Four commands, when you need them (in Codex, `$` instead of `/`): `/nf` where ar
 
 ## What we know, and what we do not
 
-Version **0.16.0**, a young project by one person.
+Version **0.16.1**, a young project by one person.
 - **Tried:** the whole path twice on the same small prototype, by the maintainer's agent and by Claude Code (Sonnet 5.6) used by the author; the checks at each saved copy (115 automatic tests, on Linux and on a Mac). `/nf-safe` found all nine known faults of a practice app and real errors in three small prototypes; in a fourth, an earlier version made only weak attempts. The check of the legal duties found all fifteen faults hidden in three small invented apps; never used on a real one.
 - **Measured:** on one small prototype, version 0.13 cost about six times an agent's own plan mode, and did not build better. That is why 0.15 stopped leading the work. Its own cost is not measured yet; our estimate is one and a half to two times plan mode for a first version, safety check included.
 - **Not known yet:** whether, on a real app, it finds more than asking your agent to check; how much the description helps whoever comes later; how someone who does not write code gets on alone. Not tried on Windows.

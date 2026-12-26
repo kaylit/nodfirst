@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.16.0 · for any AI coding agent that can read and edit files in a folder.
+**Version:** 0.16.1 · for any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Words you may not know are in the [Glossary](#glossary). In a hurry, read [What NodFirst is](#what-nodfirst-is) and [Your first ten minutes](#your-first-ten-minutes): the rest is there for when you need it.
 
@@ -373,6 +373,9 @@ The commands go into folders whose name starts with a dot (for example `.claude`
 ---
 
 # What's new
+
+## 0.16.1 — the safety check looks first at one person against another
+On a real app, a partial check passed by what one visitor can reach of another's. Now `/nf-safe` tries it also for visitors without an account and on live connections, and if it did not, the report says so in its first line. After a fix, every screen that uses it is tried. Everyday work costs no more.
 
 ## 0.16.0 — before real people use it, the legal duties
 A new check, only when you ask for it: [what the law asks](#check-the-legal-duties) of your app today, what is missing, what an expert must confirm. `/nf-safe` reminds you of it. Everyday work costs no more. And a thing that 0.15.0 had not said: NodFirst no longer guides the design of screens ([what to do](#say-what-you-want)).
