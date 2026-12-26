@@ -5,12 +5,12 @@
 **Careful:** `kit/AGENTS.md` is part of the product, copied into users' projects. It is not the instructions for this repository.
 
 ## Where we are (2026-12-26)
-- **0.16.1, 2026-12-26,** tag `v0.16.1`: `safe.md` 0.6, after a safety check on a real app. **The new lines have not been tried.** Also seen there: an agent upgraded the framework without opening the screens, against rule 4, which already says it: no rule added.
+- **0.16.1, 2026-12-26,** tag `v0.16.1`: `safe.md` 0.6, after a safety check on a real app. Tried once on that app, after publication (`trials/safety-2026-12-26.md`): real faults found; the tests were not saved and the web was not searched. Wait for a second case before changing the kit. Also seen there: an agent upgraded the framework without opening the screens, against rule 4, which already says it: no rule added.
 - **0.16.0, 2026-12-26,** tag `v0.16.0`: the check of the legal duties, `playbooks/duties.md`. Tried on three invented apps (`trials/duties-2026-12-26.md`). The birthday list was not repeated, by the author's choice: do it before the next change to what an agent always reads.
 - **0.15.1 is online:** commit `d97028f`, tag `v0.15.1`. It corrects the commit checks only (`check.sh`), after a review by two agents; 115 tests pass on Linux and on the author's Mac. The birthday list was not repeated for it, by the author's choice. What was agreed for later is in `../ROADMAP.md`, "After trials 1 and 2".
 - **0.15.0, 2026-12-25:** commit `d3bcf22`, tag `v0.15.0`. It is a change of direction, not one more version: see below.
 - **Tried:** the birthday list from start to end, twice (`trials/gift-list-0.15-2026-12-25.md`). Four small corrections came after the second run and nobody has used them yet.
-- **Not tried:** the page for delicate work, a product in use, someone who does not write code, Windows, Codex with this version. The cost is not measured.
+- **Not tried:** the page for delicate work from start to finish, someone who does not write code, Windows, Codex with this version. The cost is not measured.
 - **The next step is a trial, not a change.**
 
 ## What it is
