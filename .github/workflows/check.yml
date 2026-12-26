@@ -1,0 +1,28 @@
+# Runs the tests of kit/nodfirst/tools/check.sh and checks that the site can be generated. Publishes nothing.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v6
+      - name: Test the commit checks
+        run: sh maintainers/tools/test_check.sh
+      - name: Test them with bash
+        run: CHECK_SH=bash sh maintainers/tools/test_check.sh
+      - name: Generate the site (links and version numbers)
+        run: python3 maintainers/tools/build_site.py

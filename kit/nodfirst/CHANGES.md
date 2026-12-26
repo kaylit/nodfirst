@@ -2,6 +2,11 @@
 
 Read by `/nf-start update` after the human replaces `nodfirst/`. Newest first. For each version: the files to replace, profile changes, and what affects a feature in progress. The full history is `CHANGELOG.md` in the NodFirst repository.
 
+## 0.15.1
+- **Replace:** `nodfirst/`. No change to the NodFirst block of `AGENTS.md`, to the command files, to `project/` or to the profile. The commit checks need no new installation.
+- **Commit checks stop more:** a sensitive change whose test was deleted; `*.rules`, `schema.sql` and names with `admin` without a test; a `project/behaviour.md` changed only in spaces or empty lines. The tests also run when only a lock file changes, and a file staged only in part is stopped, unless the message ends with `Partial: <why>`. Tell the human.
+- **Work in progress:** goes on as it is.
+
 ## 0.15.0
 **NodFirst is much smaller.** It no longer leads the building (lanes, specs, plans, reviews): build with your tool. It keeps the agreement, the delicate parts and the description of the product. Nothing in `project/` or `specs/` is deleted.
 - **Replace:** `nodfirst/`, the NodFirst block of `AGENTS.md`, and the command files. Four commands remain: `nf`, `nf-start`, `nf-docs` (new), `nf-safe`. **Remove** the others (list: `nodfirst/adapters/README.md`). In Claude Code, the rule that asks before `project/approvals.md` changes may be removed from `.claude/settings.json`.

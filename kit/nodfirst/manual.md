@@ -1,6 +1,6 @@
 # NodFirst manual
 
-**Version:** 0.15.0 · for any AI coding agent that can read and edit files in a folder.
+**Version:** 0.15.1 · for any AI coding agent that can read and edit files in a folder.
 
 This manual assumes **no technical knowledge**. Words you may not know are in the [Glossary](#glossary). In a hurry, read [What NodFirst is](#what-nodfirst-is) and [Your first ten minutes](#your-first-ten-minutes): the rest is there for when you need it.
 
@@ -247,10 +247,11 @@ Nothing leaves your computer unless you ask for it.
 
 ## The automatic checks
 Before each copy is saved, a small program of NodFirst (`nodfirst/tools/check.sh`) looks at it. It does not let the copy be saved when it finds:
-- **secrets:** files that usually hold them, and keys of kinds it knows. A plain password written in the code is **not** recognised;
+- **secrets:** files that usually hold them, and keys of kinds it knows. A plain password, or a signed token (JWT), written in the code is **not** recognised;
 - **a change to the code, and none to the description.** If people will notice nothing, the agent writes `Behaviour: unchanged` in the note that goes with the copy;
-- **files that look delicate** (sign-in, payments, permissions…) and no test. If none is needed, the agent writes why: `Safety: …`;
-- **tests that fail.**
+- **files that look delicate** (sign-in, payments, permissions…) and no test, or their test deleted. If none is needed, the agent writes why: `Safety: …`;
+- **a file saved only in part,** because the tests would try something else. If it is on purpose, the agent writes why: `Partial: …`;
+- **tests that fail.** They run when the code changes, and also when only the versions of its parts do.
 
 It costs no tokens and works with any tool. It also looks at the copies *you* save. If your project already has checks of its own they are not touched: the agent tells you which line to add.
 
@@ -269,7 +270,7 @@ Paste the [installation sentence](#your-first-ten-minutes) again. The agent repl
 - **It stays out of the way.** No phases, no required documents for ordinary work, no dependency: Markdown and one POSIX shell script. Use your own plan mode, skills, linters and review.
 - **What an agent always reads:** about 450 words of `AGENTS.md`, and your one-page profile. The rest is opened only when asked for.
 - **Your rules** go in `AGENTS.md`, outside the NodFirst block: updates do not touch them.
-- **Commits:** the check runs in the `commit-msg` hook. Two lines matter, `Behaviour: unchanged` and `Safety: <why>`. Merges, rebases, cherry-picks and reverts are looked at only for secrets. With husky or another tool, add the line that `check.sh install` prints. If your tests are slow, give it a quick subset: `sh nodfirst/tools/check.sh install . "<command>"`.
+- **Commits:** the check runs in the `commit-msg` hook. Three lines matter: `Behaviour: unchanged`, `Safety: <why>` and, for a file staged only in part, `Partial: <why>`. The tests run on the working folder, not on a clean copy: a file you forgot to add is not noticed. Merges, rebases, cherry-picks and reverts are looked at only for secrets. With husky or another tool, add the line that `check.sh install` prints. If your tests are slow, give it a quick subset: `sh nodfirst/tools/check.sh install . "<command>"`.
 - **Several repositories:** the documents live in one; in the others the message says `Behaviour: updated` or `unchanged`. The program cannot verify it there.
 - **Teams:** the profile says who agrees to what; a delicate page is a good first file of a pull request. Each person turns on the checks on their own computer.
 - **Honest comparison:** with good tests, code review and a habit of writing decisions down, you already have most of this. What you gain is that any agent, and any colleague, finds it ready.
@@ -339,7 +340,7 @@ The commands go into folders whose name starts with a dot (for example `.claude`
 |---|---|
 | The whole of 0.15: agreement in the chat, one page for delicate work, the description checked at each copy | **new.** Tried twice from start to end on the birthday list: by the maintainer's agent, and by Claude Code (Sonnet 5.6) used by the author. The page for delicate work has not been used yet; nothing has been tried on a product in use |
 | `/nf-safe` | used on a practice app and four small prototypes, with mixed results ([details](#check-if-your-app-is-safe)) |
-| The checks at each saved copy | 95 automatic tests on Linux, with three shells; earlier versions used on a Mac; **not tried on Windows** |
+| The checks at each saved copy | 115 automatic tests, on Linux with three shells and on a Mac; **not tried on Windows** |
 | `/nf-docs`, handover, starting from existing code | not yet used in this form; an earlier, longer form was used on one live product |
 | Update from earlier versions | tried on copies of three projects (0.12, 0.13, 0.14) |
 | Someone who does not write code, alone | **not yet** |
@@ -349,6 +350,9 @@ The commands go into folders whose name starts with a dot (for example `.claude`
 ---
 
 # What's new
+
+## 0.15.1 — the commit checks miss less
+The small program that looks at each saved copy now also stops: a delicate change whose test was deleted, new versions of the parts that make the tests fail, a file saved only in part, a description "updated" with an empty line. What the agent reads has not changed.
 
 ## 0.15.0 — smaller, and only where it helps
 Trials with 0.13 and 0.14 showed that leading the whole work cost far more than an agent's own plan mode, without building better. Research points the same way: in a 2026 study, instruction files for agents raised the cost by over 20% and in general [did not improve the results](https://arxiv.org/abs/2602.11988). So NodFirst stopped doing what agents now do well.

@@ -6,7 +6,23 @@ Categories: **Added**, **Changed**, **Fixed**, **Removed**. Each entry names the
 
 ## [Unreleased]
 <!-- Add entries here as you work; move them under a version when you tag it. -->
-- **Changed** `maintainers/CONTEXT.md`, written again for the current direction; **added** `AGENTS.md` and `CLAUDE.md` in the repository root, so that an agent opened here finds it. Nothing in the kit changes.
+
+## [0.15.1] — 2026-12-26 — the commit checks miss less
+
+**Updating from 0.15.0:** paste the installation sentence of the README, or replace `nodfirst/`. No change to `AGENTS.md`, the playbooks, the command files or `project/`.
+
+Two agents reviewed 0.15.0; each fault below was reproduced on a copy before it was corrected. Nothing an agent reads has grown.
+
+- **Fixed** `tools/check.sh`: a deleted test counted as the test of a sensitive change.
+- **Fixed** `tools/check.sh`: the tests did not run when only a lock file changed.
+- **Fixed** `tools/check.sh`: the tests run on the folder, so a file staged in one form and different in the folder was saved untried. Such a file now stops the commit; `Partial: <why>` says it is on purpose. Other files still being changed do not stop it.
+- **Fixed** `tools/check.sh`: an empty line, or spaces, in `project/behaviour.md` counted as a description.
+- **Changed** `tools/check.sh`: `*.rules`, `schema.sql` and names with `admin` are sensitive. General names (`customers`, `orders`) are not: too many false alarms.
+- **Changed** `manual.md`: the above, and two limits (signed tokens are not recognised, a forgotten new file is not noticed).
+- **Added** `.github/workflows/check.yml`: the tests of the script and the generation of the site at every push and pull request, on Linux and macOS. `test_check.sh`: 115 tests (95).
+- **Considered and left out:** stopping every commit when the kit is missing (a branch older than NodFirst could no longer be saved); recognising every JWT (public ones and test data would be stopped).
+- **Tried:** the 115 tests, on Linux with three shells and on the author's Mac. **Not tried:** Windows; the birthday list, which the roadmap asks before every release, was not repeated, by the author's choice: only the script changed, not what an agent reads. The rest as in 0.15.0.
+- **Changed** `maintainers/CONTEXT.md`, written again for the current direction; **added** `AGENTS.md` and `CLAUDE.md` in the repository root, so that an agent opened here finds it.
 
 ## [0.15.0] — 2026-12-25 — smaller, and only where it helps
 

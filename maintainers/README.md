@@ -29,7 +29,7 @@ Tell users which files changed (the changelog lists them). They paste the instal
 - `CONTEXT.md`: what NodFirst is, decisions taken with the author, how it was built, and a starting prompt for a new agent.
 - `lessons-origin.md`: lessons from the two proving projects that shaped the rules.
 - `tools/build_adapters.py`: regenerates `kit/nodfirst/adapters/` (standard library only).
-- `tools/test_check.sh`: tests of `kit/nodfirst/tools/check.sh`; run it after every change to that script (`sh maintainers/tools/test_check.sh`).
+- `tools/test_check.sh`: tests of `kit/nodfirst/tools/check.sh`; run it after every change to that script (`sh maintainers/tools/test_check.sh`); `.github/workflows/check.yml` runs it at every push, on Linux and macOS.
 - `tools/build_site.py`: generates the documentation site (`.site-build/`) from README, manual, kit, examples and project files; run by `.github/workflows/pages.yml` on every push to `main`. The site's configuration and colours are in `site/`. It fails if a page links to a site page that does not exist.
 - `releases/`: release notes, one file per version, to paste into the GitHub release.
 - `trials/`: notes of trial runs (a maintainer playing a user); confirmed items move to `lessons-origin.md`.

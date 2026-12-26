@@ -42,6 +42,8 @@ f src/a.js 4; yes_ "Windows line endings in the message" c "$(printf 'x\r\n\r\nB
 f src/a.js 5; no_ "the words inside a sentence do not count" "behaviour.md does not" c "x, Behaviour: unchanged"; undo
 f src/a.js 6; no_ "'updated' does not replace the update" "behaviour.md does not" c "$(m x 'Behaviour: updated')"; undo
 git rm -q src/a.js; no_ "code deleted" "behaviour.md does not" git commit -qm x; undo
+f src/a.js 7; echo >> project/behaviour.md; no_ "an empty line is not a description" "behaviour.md does not" c "x"; undo
+f src/a.js 7; sed 's/^- /-  /' project/behaviour.md > b && cat b > project/behaviour.md; rm b; no_ "spaces are not a description" "behaviour.md does not" c "x"; undo
 for n in README.md docs/a.js src/a.css logo.svg .github/ci.yml tests/a.js src/a.test.js test_a.py src/ATest.java package-lock.json specs/001-a.md project/decisions.md; do f "$n" "$n"; yes_ "no description needed: $n" c "x"; done
 f project/tool.py 1; yes_ "NodFirst's own folder is not code" c "x"
 f app/project/settings.py 1; no_ "a folder of the code called project" "behaviour.md does not" c "x"; undo
@@ -51,7 +53,10 @@ for n in src/auth/label.js LoginForm.tsx src/authService.ts src/UserRoles.tsx db
 f src/auth/label.js 1; yes_ "sensitive, with a reason" c "$(printf 'x\n\nBehaviour: unchanged\nSafety: only a label')"
 f src/auth/label.js 2; no_ "an empty reason" "look sensitive" c "$(printf 'x\n\nBehaviour: unchanged\nSafety: ')"; undo
 f src/auth/label.js 3; f tests/label.js 1; yes_ "sensitive, with a test" c "$(m x "$U")"
-for n in src/author.js src/Authors.tsx src/Tokenizer.ts src/BlogCard.tsx docs/login.md; do f "$n" "$n"; yes_ "harmless: $n" c "$(m x "$U")"; done
+for n in firestore.rules supabase/schema.sql src/admin.ts src/AdminPage.tsx; do f "$n" "$n"; no_ "access rules, no test: $n" "look sensitive" c "$(m x "$U")"; undo; done
+f src/auth/label.js 4; git rm -q tests/label.js; no_ "sensitive, and its test deleted" "look sensitive" c "$(m x "$U")"; undo
+f src/auth/label.js 5; git mv tests/label.js tests/label2.js; yes_ "sensitive, with a test moved" c "$(m x "$U")"
+for n in src/administration.js src/schema.js src/customers.ts src/author.js src/Authors.tsx src/Tokenizer.ts src/BlogCard.tsx docs/login.md; do f "$n" "$n"; yes_ "harmless: $n" c "$(m x "$U")"; done
 # both reasons at once are named in one message
 f src/login.js 1; no_ "two reasons" "behaviour.md does not" c x; says "both named" "look sensitive"; undo
 # git operations
@@ -72,6 +77,16 @@ f o.js 1; yes_ "work begun with an older kit" c "$(printf 'x\n\nBehaviour: uncha
 f t.js 1; touch broken; no_ "tests fail" "tests do not pass" c "$(m x "$U")"
 git rm -q --cached broken t.js 2>/dev/null; f note.md 1; git add note.md; yes_ "tests fail, only a document" git commit -qm "note"; rm -f broken t.js
 f tests/b.js 1; touch broken; no_ "only a test, and it fails" "tests do not pass" c "$(m x "$U")"; undo
+f package-lock.json 9; touch broken; git add package-lock.json; no_ "only the versions of the dependencies, and tests fail" "tests do not pass" git commit -qm x; rm broken
+yes_ "only the versions of the dependencies" git commit -qm x
+# what is saved is what was tried
+f half.js bad; git add half.js; f half.js good; no_ "a file saved in part" "different in the folder.*half.js" git commit -qm "$(m x "$U")"
+no_ "in part, an empty reason" "different in the folder" git commit -qm "$(printf 'x\n\nBehaviour: unchanged\nPartial: ')"
+yes_ "in part, with a reason" git commit -qm "$(printf 'x\n\nBehaviour: unchanged\nPartial: the rest is another change')"; undo
+f gone.js 1; git add gone.js; rm gone.js; no_ "saved, but no longer in the folder" "different in the folder" git commit -qm "$(m x "$U")"; undo
+f half.js 2; git add half.js; echo mine >> README.md; echo mine >> o.js; yes_ "other files still being changed" git commit -qm "$(m x "$U")"; undo
+f half.js 3; echo mine >> o.js; yes_ "one file named in the commit" git commit -qm "$(m x "$U")" half.js; undo
+f half.js 4; yes_ "all changes at once" git commit -qam "$(m x "$U")"
 # a second working copy, the kit in a subfolder, a project reached through a link
 git worktree add -q ../w -b w; cd ../w; f w.js 1; no_ "second working copy" "behaviour.md does not" c "x"
 line "People can do W"; yes_ "second working copy, described" c "x"; cd ../p; git worktree remove --force ../w

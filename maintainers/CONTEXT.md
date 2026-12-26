@@ -4,11 +4,12 @@
 
 **Careful:** `kit/AGENTS.md` is part of the product, copied into users' projects. It is not the instructions for this repository.
 
-## Where we are (2026-12-25)
-- **0.15.0 is online:** commit `d3bcf22`, tag `v0.15.0`, site updated. It is a change of direction, not one more version: see below.
+## Where we are (2026-12-26)
+- **0.15.1 corrects the commit checks only** (`check.sh`), after a review by two agents. The birthday list was not repeated for it, by the author's choice. What was agreed for later is in `../ROADMAP.md`, "After trials 1 and 2".
+- **0.15.0, 2026-12-25:** commit `d3bcf22`, tag `v0.15.0`. It is a change of direction, not one more version: see below.
 - **Tried:** the birthday list from start to end, twice (`trials/gift-list-0.15-2026-12-25.md`). Four small corrections came after the second run and nobody has used them yet.
 - **Not tried:** the page for delicate work, a product in use, someone who does not write code, Windows, Codex with this version. The cost is not measured.
-- **Nothing is half done.** The next step is a trial, not a change.
+- **The next step is a trial, not a change.**
 
 ## What it is
 The user's agent builds, in its own way. NodFirst adds what agents do not do by themselves: an agreement before (with what the app will *not* do), hostile attempts on the delicate parts, a description of the product that stays true, facts searched on the web when they are used. First for people who do not write code; usable by developers and teams.

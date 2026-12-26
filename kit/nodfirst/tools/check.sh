@@ -104,8 +104,9 @@ commit() {
   done
 
   # What a change can touch: code, tests, or neither (texts, styles, pictures, documents, hidden and lock files).
-  all=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMRD |
-        grep -Eiv '\.(md|mdx|txt|rst|adoc|pdf|svg|png|jpe?g|gif|webp|ico|woff2?|ttf|css|scss|less)$|(^|/)\.|(^|/)docs?/|(^|/)(package-lock\.json|pnpm-lock\.yaml|go\.sum|[^/]*\.lock)$')
+  lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|go\.sum|[^/]*\.lock)$'
+  all=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMRD | grep -Eiv "$lock" |
+        grep -Eiv '\.(md|mdx|txt|rst|adoc|pdf|svg|png|jpe?g|gif|webp|ico|woff2?|ttf|css|scss|less)$|(^|/)\.|(^|/)docs?/')
   # Are the documents in this repository (also from a second working copy of it), and in which folder?
   here=$(cd "$(git rev-parse --git-common-dir)" && pwd -P)
   docs=$(unset $(git rev-parse --local-env-vars); cd "$ROOT" && cd "$(git rev-parse --git-common-dir 2>/dev/null || echo /)" && pwd -P)
@@ -114,11 +115,13 @@ commit() {
   istest='(^|/)(tests?|specs?|__tests__|e2e|fixtures)/|[._-](test|spec)s?\.[^/]*$|(^|/)(test|conftest)[_.][^/]*$|[A-Za-z0-9](Test|Tests|Spec)\.[^/]*$'
   code=$(printf '%s\n' "$all" | grep -Ev "$istest" | grep .)
   tests=$(printf '%s\n' "$all" | grep -E "$istest")
+  kept=$(printf '%s\n' "$tests" | grep -Fx "$files")   # a deleted test proves nothing
+  locks=$(git -c core.quotePath=false diff --cached --name-only | grep -Ei "$lock")
 
   # 2. The description of the product changes with it, or the message says that it need not.
   if [ -n "$code" ] && ! printf '%s\n' "$said" | grep -Eiq '^Behaviou?r: *unchanged'; then
     if [ "$here" = "$docs" ]; then
-      git -c core.quotePath=false diff --cached --name-only | grep -Fqx "${sub}project/behaviour.md" ||
+      ! git diff --cached --quiet -w --ignore-blank-lines -- "${sub}project/behaviour.md" ||   # spaces and empty lines say nothing
         no "the code changes but project/behaviour.md does not. Update the lines on what people will notice; if nothing changes for them, end the message with the line: Behaviour: unchanged"
     else   # code in a repository of its own: the description is in another one
       printf '%s\n' "$said" | grep -Eiq '^Behaviou?r: *updated' ||
@@ -127,15 +130,20 @@ commit() {
   fi
 
   # 3. A file that looks sensitive comes with a test, or with a reason. LoginForm.tsx is read as login-form.tsx
-  if [ -z "$tests" ] && ! printf '%s\n' "$said" | grep -Eiq '^Safety: *[^ ]'; then
+  if [ -z "$kept" ] && ! printf '%s\n' "$said" | grep -Eiq '^Safety: *[^ ]'; then
     hot=$(printf '%s\n' "$code" | sed 's/\([a-z0-9]\)\([A-Z]\)/\1-\2/g' |
-          grep -Ei '(^|[^a-z])(o?auth[0-9]?|auth(n|z|entication|enticate|orization|orize)|log-?in|sign-?(in|up)|sessions?|passwords?|permissions?|roles?|guards?|polic(y|ies)|payments?|checkout|billing|invoices?|stripe|webhooks?|migrations?|middleware|users?|accounts?|uploads?|secrets?|tokens?)([^a-z]|$)')
+          grep -Ei '(^|[^a-z])(o?auth[0-9]?|auth(n|z|entication|enticate|orization|orize)|log-?in|sign-?(in|up)|sessions?|passwords?|permissions?|roles?|guards?|polic(y|ies)|payments?|checkout|billing|invoices?|stripe|webhooks?|migrations?|middleware|users?|accounts?|uploads?|secrets?|tokens?|admin)([^a-z]|$)|\.rules$|(^|/)schema\.sql$')
     [ -n "$hot" ] && no "these files look sensitive and come without a test: $(echo "$hot" | tr '\n' ' ')- add a test that tries what must not be possible, or end the message with the line: Safety: <why it is not needed>"
   fi
 
-  # 4. The tests, when code or tests change.
+  # 4. The tests, when code, tests or the versions of the dependencies change. They run on the files of the folder:
+  # a file saved only in part would be saved in a form that nobody tried.
   cmd=$(git config nodfirst.check)
-  if [ -n "$cmd" ] && [ -n "$code$tests" ] && [ "$BAD" = 0 ]; then
+  if [ -n "$cmd" ] && [ -n "$code$tests$locks" ] && [ "$BAD" = 0 ] && ! printf '%s\n' "$said" | grep -Eiq '^Partial: *[^ ]'; then
+    part=$(git -c core.quotePath=false diff --name-only | grep -Fx "$(printf '%s\n' "$code" "$tests" "$locks")")
+    [ -n "$part" ] && no "these files are different in the folder and in what is being saved, so the tests would try something else: $(echo "$part" | tr '\n' ' ')- add them again (git add), or end the message with the line: Partial: <why>"
+  fi
+  if [ -n "$cmd" ] && [ -n "$code$tests$locks" ] && [ "$BAD" = 0 ]; then
     out=$(mktemp "${TMPDIR:-/tmp}/nodfirst.XXXXXX") || exit 1
     if ( unset $(git rev-parse --local-env-vars); sh -c "$cmd" ) >"$out" 2>&1 </dev/null; then rm -f "$out"
     else no "the tests do not pass ($cmd). Last lines:"; tail -15 "$out" >&2; rm -f "$out"; fi
